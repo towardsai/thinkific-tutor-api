@@ -1,6 +1,7 @@
 """Find published figures for the current lesson without generating images."""
 
 import re
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 import requests
@@ -59,6 +60,40 @@ class Figures(HTMLParser):
             self.rows.append({"caption": label[:300], "url": src})
 
 
+def read_source(url, max_bytes):
+    try:
+        with requests.get(
+            url, timeout=(2, 4), allow_redirects=False, stream=True
+        ) as response:
+            if response.status_code != 200:
+                return b""
+            data = bytearray()
+            for block in response.iter_content(65536):
+                data.extend(block)
+                if len(data) > max_bytes:
+                    return b""
+            return bytes(data)
+    except requests.RequestException:
+        return b""
+
+
+def numbered_lesson_urls(host, number):
+    if not host:
+        return []
+    if host == SUPER_HOSTS["agentic_ai_engineering"] and number == "0":
+        return [INTRO]
+    try:
+        sitemap = ET.fromstring(read_source(f"https://{host}/sitemap.xml", 1_000_000))
+    except ET.ParseError:
+        return []
+    pattern = rf"https://{re.escape(host)}/lesson-{number}-[a-z0-9-]+/?"
+    return [
+        node.text
+        for node in sitemap.findall(".//{*}loc")
+        if node.text and re.fullmatch(pattern, node.text)
+    ][:3]
+
+
 def lesson_visuals(query, lesson, captions):
     figures = [
         {"caption": caption, "index": i}
@@ -77,26 +112,22 @@ def lesson_visuals(query, lesson, captions):
             r"https://" + re.escape(host) + r"/[a-zA-Z0-9_-]+/?", url
         ):
             urls.append(url)
-    for url in dict.fromkeys(urls):
-        try:
-            with requests.get(
-                url, timeout=(2, 4), allow_redirects=False, stream=True
-            ) as response:
-                if (
-                    response.status_code != 200
-                    or "text/html" not in response.headers.get("Content-Type", "")
-                ):
-                    continue
-                body = response.raw.read(3_000_001, decode_content=True)
-                if len(body) > 3_000_000:
-                    continue
-            parser = Figures()
-            parser.feed(body.decode("utf-8", errors="replace"))
+    requested = re.search(r"\blesson\s*#?\s*(\d{1,3})\b", query, re.I)
+    other = requested and not re.search(
+        rf"\blesson\s*0*{requested[1]}\b", lesson.lesson_title, re.I
+    )
+    where = f"Lesson {requested[1]}" if other else "this lesson"
+    if other:
+        figures = []
+        urls = numbered_lesson_urls(host, requested[1])
+    source_url = None
+    for url in dict.fromkeys(urls[:3]):
+        parser = Figures()
+        parser.feed(read_source(url, 3_000_000).decode("utf-8", errors="replace"))
+        if parser.rows:
             figures.extend(parser.rows)
-            if parser.rows:
-                break
-        except requests.RequestException:
-            continue
+            source_url = url
+            break
     generic = set(
         "show draw create generate make please image images figure figures diagram diagrams this lesson course want need existing would could about system".split()
     )
@@ -118,14 +149,22 @@ def lesson_visuals(query, lesson, captions):
             selected.append(figure)
     if not selected:
         return (
-            CAPABILITY + " I couldn’t retrieve a labeled figure from this lesson.",
+            CAPABILITY
+            + f" I couldn’t retrieve a labeled figure from {where}."
+            + (
+                " Open that lesson and ask again so I can check its visible figures."
+                if other
+                else ""
+            ),
             [],
         )
-    answer = CAPABILITY + " Here’s what I found in this lesson:"
+    answer = CAPABILITY + f" Here’s what I found in {where}:"
     if lesson.lesson_id == "74998057" and any(
         "whole multi-agent system" in f["caption"].lower() for f in selected
     ):
         answer += " The orchestrator calls the research agent through MCP. Its research feeds the writing workflow, which drafts, reviews and edits the article."
     for f in selected:
         answer += "\n\n" + f["caption"]
+    if source_url and any("url" in f for f in selected):
+        answer += f"\n\n[Open the source lesson]({source_url})"
     return answer, selected
