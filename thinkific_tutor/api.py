@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from contextlib import asynccontextmanager
+from functools import lru_cache
 from typing import Any, AsyncIterator
 from urllib.parse import urlparse
 from uuid import uuid4
@@ -310,23 +311,32 @@ def widget() -> FileResponse:
     )
 
 
-def record_lesson_sender(event: LessonEngagement, origin: str) -> str:
+@lru_cache(maxsize=4096)
+def confirm_daily_lesson_sender(day: str, visitor: str, origin: str) -> None:
     # Same rotating browser token as the direct event: D1 upserts the highest stage.
     for _ in range(2):
         try:
             response = requests.post(
                 "https://tutor-engagement.bouchard-lf.workers.dev/event",
-                json={**event.model_dump(), "surface": "lessons", "stage": 3},
+                json={"day": day, "visitor": visitor, "surface": "lessons", "stage": 3},
                 headers={"Origin": origin, "Content-Type": "text/plain"},
                 timeout=(2, 3),
             )
         except requests.RequestException:
             continue
         if response.status_code == 204:
-            return "confirmed"
+            return
         if response.status_code < 500:
             break
-    return "unconfirmed"
+    raise requests.RequestException("Sender acknowledgement unavailable")
+
+
+def record_lesson_sender(event: LessonEngagement, origin: str) -> str:
+    try:
+        confirm_daily_lesson_sender(event.day, event.visitor, origin)
+        return "confirmed"
+    except requests.RequestException:
+        return "unconfirmed"
 
 
 @app.post("/api/thinkific/chat")

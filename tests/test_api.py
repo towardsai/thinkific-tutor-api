@@ -310,3 +310,18 @@ def test_thinkific_post_endpoints_require_allowed_browser_origin() -> None:
     response = client.post("/api/thinkific/resolve", json=payload)
 
     assert response.status_code == 403
+
+def test_daily_sender_only_reuses_successful_receipts(monkeypatch):
+    from thinkific_tutor import api
+    from thinkific_tutor.schemas import LessonEngagement
+
+    statuses = iter([503, 503, 204])
+    class Response:
+        def __init__(self):
+            self.status_code = next(statuses)
+    monkeypatch.setattr(api.requests, "post", lambda *args, **kwargs: Response())
+    api.confirm_daily_lesson_sender.cache_clear()
+    event = LessonEngagement(day="2026-11-30", visitor="00000000-0000-4000-8000-000000000002")
+    for expected in ("unconfirmed", "confirmed", "confirmed"):
+        assert api.record_lesson_sender(event, "https://academy.towardsai.net") == expected
+    api.confirm_daily_lesson_sender.cache_clear()
