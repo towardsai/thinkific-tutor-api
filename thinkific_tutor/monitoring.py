@@ -108,6 +108,8 @@ class OpikTurnMonitor:
     configured: Settings = settings
     opik_module: Any | None = None
     started_at: float = field(default_factory=time.monotonic)
+    conversation_id: str = ""
+    engagement_status: str = ""
     thread_id: str = ""
     message_id: str = ""
     answer_chunks: list[str] = field(default_factory=list)
@@ -171,6 +173,8 @@ class OpikTurnMonitor:
                 "lesson_title": self.resolved.lesson_title,
                 "lesson_kind": self.resolved.lesson_kind,
                 "student_id": self.resolved.student_id,
+                "conversation_id": self.conversation_id or self.thread_id,
+                "engagement_status": self.engagement_status,
                 "thread_id": self.thread_id or getattr(self.chat_request, "thread_id", ""),
                 "message_id": self.message_id,
                 "origin": self.origin,

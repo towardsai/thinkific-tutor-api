@@ -22,6 +22,7 @@
     open: false,
     context: null,
     threadId: "",
+    conversationId: "",
     messages: [],
     streaming: false,
     resolveAbort: null,
@@ -165,15 +166,17 @@
         var ackKey = key + ":ack";
         var marker = token + ":" + highest;
         var ack = localStorage.getItem(ackKey) || "";
-        if ((ack.slice(0,-2) === token && +ack.slice(-1) >= highest) || inFlight.has(marker)) return;
+        var event = {surface:surface, visitor:token.slice(11),day:day,stage:highest};
+        if ((ack.slice(0,-2) === token && +ack.slice(-1) >= highest) || inFlight.has(marker)) return event;
         inFlight.add(marker);
         fetch(endpoint, {method:"POST", credentials:"omit", referrerPolicy:"no-referrer", keepalive:true,
-          headers:{"Content-Type":"text/plain"}, body:JSON.stringify({surface:surface, visitor:token.slice(11),day:day,stage:highest})})
+          headers:{"Content-Type":"text/plain"}, body:JSON.stringify(event)})
           .then(function(response) {
             if (!response.ok || localStorage.getItem(key) !== token) return;
             var latest = localStorage.getItem(ackKey) || "";
             if (latest.slice(0,-2) !== token || +latest.slice(-1) < +marker.slice(-1)) localStorage.setItem(ackKey,marker);
           }).catch(noop).finally(function(){inFlight.delete(marker);});
+        return event;
       } catch (_) { /* Storage and analytics failures must never interrupt chat. */ }
     }
     function visibleStage() {
@@ -850,6 +853,7 @@
   function resetConversation() {
     state.requestId += 1;
     state.threadId = "";
+    state.conversationId = "";
     state.messages = [];
     state.streaming = false;
     sendBtn.disabled = false;
@@ -880,6 +884,7 @@
   function handleStreamPart(part, assistantText) {
     if (part.type === "data-thread" && part.data && part.data.threadId) {
       state.threadId = part.data.threadId;
+      if (!state.conversationId) state.conversationId = state.threadId;
     } else if (part.type === "data-course-visuals" && Array.isArray(part.data)) {
       var message = state.messages[state.messages.length - 1];
       if (message && message.role === "assistant") {
@@ -899,7 +904,7 @@
 
   async function sendQuestion(question) {
     if (state.streaming || !question.trim() || !state.context) return;
-    recordEngagement(3);
+    var engagement = recordEngagement(3);
     var requestId = ++state.requestId;
     state.streaming = true;
     sendBtn.disabled = true;
@@ -917,6 +922,8 @@
           visualCaptions: assistantText.figures.map(function (figure) { return figure.caption; }),
           history: historyForRequest().slice(0, -2).map(function (turn) { return { role: turn.role, content: turn.content }; }),
           threadId: state.threadId,
+          conversationId: state.conversationId,
+          engagement: engagement ? {day: engagement.day, visitor: engagement.visitor} : undefined,
           context: state.context,
         }),
       });

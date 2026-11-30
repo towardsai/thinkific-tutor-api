@@ -7,6 +7,8 @@ from typing import Any, AsyncIterator
 from urllib.parse import urlparse
 from uuid import uuid4
 
+import requests
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
@@ -21,7 +23,7 @@ from .helper_settings import helper_settings
 from .monitoring import OpikRateLimitMonitor, OpikTurnMonitor
 from .lesson_rag import evidence_prompt, is_lesson_overview, retrieve_lesson_evidence
 from .rate_limiter import FixedWindowRateLimiter, RateLimit
-from .schemas import ChatTurnIn, ResolveRequest, ThinkificChatRequest
+from .schemas import LessonEngagement, ChatTurnIn, ResolveRequest, ThinkificChatRequest
 from .settings import settings
 
 ensure_ai_tutor_importable()
@@ -308,6 +310,20 @@ def widget() -> FileResponse:
     )
 
 
+def record_lesson_sender(event: LessonEngagement, origin: str) -> str:
+    # Same rotating browser token as the direct event: D1 upserts the highest stage.
+    try:
+        r = requests.post(
+            "https://tutor-engagement.bouchard-lf.workers.dev/event",
+            json={**event.model_dump(), "surface": "lessons", "stage": 3},
+            headers={"Origin": origin, "Content-Type": "text/plain"},
+            timeout=(2, 3),
+        )
+        return "confirmed" if r.status_code == 204 else "unconfirmed"
+    except requests.RequestException:
+        return "unconfirmed"
+
+
 @app.post("/api/thinkific/chat")
 async def chat(request: Request, payload: ThinkificChatRequest) -> StreamingResponse:
     _require_allowed_browser_origin(request)
@@ -377,6 +393,14 @@ async def chat(request: Request, payload: ThinkificChatRequest) -> StreamingResp
         origin=request.headers.get("origin", ""),
         referer=request.headers.get("referer", ""),
     )
+
+    monitor.conversation_id = payload.conversationId
+    monitor.engagement_status = "unmeasured"
+    sender_check = None
+    if payload.engagement and request.headers.get("dnt") != "1" and request.headers.get("sec-gpc") != "1":
+        sender_check = asyncio.create_task(asyncio.to_thread(
+            record_lesson_sender, payload.engagement, request.headers.get("origin", "")
+        ))
 
     async def program_events():
         answer, links = guide
@@ -492,6 +516,8 @@ async def chat(request: Request, payload: ThinkificChatRequest) -> StreamingResp
                 slot.lock.release()
             if slot is not None:
                 await _release_thread_slot(chat_request.thread_id, slot)
+            if sender_check is not None:
+                monitor.engagement_status = await sender_check
             _flush_monitor_later(monitor, error_message)
         yield sse_frame("[DONE]")
 
