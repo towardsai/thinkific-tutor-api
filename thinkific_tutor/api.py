@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from .academy_guidance import guidance_answer
 from .bootstrap import ensure_ai_tutor_importable, repo_root
 from .course_mapper import ResolvedLesson, build_augmented_query, resolve_lesson_context
+from .lesson_visuals import lesson_visuals, wants_visual
 from .helper_router import router as helper_router
 from .helper_settings import helper_settings
 from .monitoring import OpikRateLimitMonitor, OpikTurnMonitor
@@ -321,6 +322,11 @@ async def chat(request: Request, payload: ThinkificChatRequest) -> StreamingResp
         )
     _check_rate_limits(request, payload, resolved)
     guide = await asyncio.to_thread(guidance_answer, payload.query, [t.content for t in payload.history if t.role == "user"])
+    visuals = []
+    visual_request = wants_visual(payload.query)
+    if visual_request:
+        answer, visuals = await asyncio.to_thread(lesson_visuals, payload.query, resolved, payload.visualCaptions)
+        guide = answer, [{"url": resolved.current_url, "title": resolved.lesson_title}]
     evidence = None
     if not guide and settings.lesson_prefetch_enabled:
         try:
@@ -378,7 +384,7 @@ async def chat(request: Request, payload: ThinkificChatRequest) -> StreamingResp
         yield ChatEvent("message_started", {"message_id": uuid4().hex})
         yield ChatEvent("text_delta", {"text": answer})
         for link in links:
-            yield ChatEvent("source_match", {**link, "doc_id": link["url"], "source_key": "academy_guidance", "source_label": "Towards AI Academy", "score": 1.0})
+            yield ChatEvent("source_match", {**link, "doc_id": link["url"], "source_key": resolved.source_key if visual_request else "academy_guidance", "source_label": "Towards AI Academy", "score": 1.0})
         yield ChatEvent("message_completed", {"answer": answer})
 
     async def event_stream():
@@ -438,6 +444,8 @@ async def chat(request: Request, payload: ThinkificChatRequest) -> StreamingResp
                         continue
                     raise
                 monitor.observe_event(event)
+                if visuals and event.type == "text_delta":
+                    yield sse_frame({"type": "data-course-visuals", "data": visuals})
                 if event.type == "text_delta" and evidence and not emitted_lesson_sources:
                     emitted_lesson_sources = True
                     for document in evidence.documents:
