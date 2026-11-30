@@ -3,12 +3,12 @@ from __future__ import annotations
 import asyncio
 import logging
 from contextlib import asynccontextmanager
-from functools import lru_cache
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from typing import Any, AsyncIterator
 from urllib.parse import urlparse
 from uuid import uuid4
 
-import requests
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,7 +21,7 @@ from .course_mapper import ResolvedLesson, build_augmented_query, resolve_lesson
 from .lesson_visuals import lesson_visuals, wants_visual
 from .helper_router import router as helper_router
 from .helper_settings import helper_settings
-from .monitoring import OpikRateLimitMonitor, OpikTurnMonitor
+from .monitoring import OpikRateLimitMonitor, OpikTurnMonitor, record_daily_sender
 from .lesson_rag import evidence_prompt, is_lesson_overview, retrieve_lesson_evidence
 from .rate_limiter import FixedWindowRateLimiter, RateLimit
 from .schemas import LessonEngagement, ChatTurnIn, ResolveRequest, ThinkificChatRequest
@@ -311,31 +311,16 @@ def widget() -> FileResponse:
     )
 
 
-@lru_cache(maxsize=4096)
-def confirm_daily_lesson_sender(day: str, visitor: str, origin: str) -> None:
-    # Same rotating browser token as the direct event: D1 upserts the highest stage.
-    for _ in range(2):
-        try:
-            response = requests.post(
-                "https://tutor-engagement.bouchard-lf.workers.dev/event",
-                json={"day": day, "visitor": visitor, "surface": "lessons", "stage": 3},
-                headers={"Origin": origin, "Content-Type": "text/plain"},
-                timeout=(2, 3),
-            )
-        except requests.RequestException:
-            continue
-        if response.status_code == 204:
-            return
-        if response.status_code < 500:
-            break
-    raise requests.RequestException("Sender acknowledgement unavailable")
-
-
-def record_lesson_sender(event: LessonEngagement, origin: str) -> str:
+def record_lesson_sender(event: LessonEngagement) -> str:
+    now = datetime.now(ZoneInfo("America/Toronto"))
+    edition = now.date() + timedelta(days=int(now.hour >= 4))
+    if event.day != edition.isoformat():
+        return "unconfirmed"
     try:
-        confirm_daily_lesson_sender(event.day, event.visitor, origin)
-        return "confirmed"
-    except requests.RequestException:
+        record_daily_sender(event.day, event.visitor)
+        return "recorded"
+    except Exception:
+        logger.warning("Could not record anonymous lesson funnel receipt", exc_info=False)
         return "unconfirmed"
 
 
@@ -414,7 +399,7 @@ async def chat(request: Request, payload: ThinkificChatRequest, background_tasks
     sender_check = None
     if payload.engagement and request.headers.get("dnt") != "1" and request.headers.get("sec-gpc") != "1":
         sender_check = asyncio.create_task(asyncio.to_thread(
-            record_lesson_sender, payload.engagement, request.headers.get("origin", "")
+            record_lesson_sender, payload.engagement
         ))
 
     async def program_events():

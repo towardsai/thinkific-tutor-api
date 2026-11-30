@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import lru_cache
 import logging
 import os
 import time
@@ -84,6 +85,19 @@ def _configure_opik(opik: Any, configured: Settings) -> None:
         configure(**kwargs)
 
     _OPIK_CONFIGURED_FOR = signature
+
+
+@lru_cache(maxsize=4096)
+def record_daily_sender(day: str, visitor: str) -> None:
+    if not settings.opik_enabled or not settings.opik_api_key:
+        raise RuntimeError("Funnel recovery monitoring unavailable")
+    opik = _import_opik()
+    _configure_opik(opik, settings)
+    with opik.start_as_current_span(
+        name="lesson_sender", type="general", project_name="towards-ai-funnel-receipts",
+        input={"day": day, "visitor": visitor}, flush=True,
+    ):
+        pass
 
 
 def _usage_from_stats(stats: dict[str, Any]) -> dict[str, Any]:
