@@ -607,6 +607,25 @@
     return safeString(candidate && candidate.innerText).replace(/\s+\n/g, "\n").trim().slice(0, 12000);
   }
 
+  // Signed lesson media stays in the browser. The tutor ranks only the captions.
+  function visibleLessonFigures() {
+    var container = document.querySelector("[data-lesson-content], .course-player__content, main");
+    if (!container) return [];
+    var figures = [];
+    container.querySelectorAll("figure img, img[alt]").forEach(function (img) {
+      if (figures.length >= 40) return;
+      var figure = img.closest("figure");
+      var captionNode = figure && figure.querySelector("figcaption");
+      var caption = ((captionNode && captionNode.textContent) || img.alt || "").trim().slice(0, 300);
+      var url = img.currentSrc || img.src || "";
+      if (caption && !/^(?:image|logo|avatar|icon)$/i.test(caption) && /^https:\/\//i.test(url)
+          && !img.closest("nav, header, footer, button") && img.getClientRects().length) {
+        figures.push({ caption: caption, url: url });
+      }
+    });
+    return figures;
+  }
+
   function buildContext(hookData) {
     hookData = hookData || {};
     return {
@@ -736,6 +755,20 @@
           el.innerHTML = "<i></i><i></i><i></i>";
         } else {
           el.innerHTML = renderMarkdown(message.content);
+          (message.visuals || []).forEach(function (figure) {
+            var link = document.createElement("a");
+            link.href = figure.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Open full-size figure";
+            var image = document.createElement("img");
+            image.src = figure.url;
+            image.alt = figure.caption;
+            image.referrerPolicy = "no-referrer";
+            image.style.cssText = "display:block;max-width:100%;height:auto;margin:8px 0";
+            link.appendChild(image);
+            el.appendChild(link);
+          });
         }
       } else {
         el.textContent = message.content || "";
@@ -847,6 +880,14 @@
   function handleStreamPart(part, assistantText) {
     if (part.type === "data-thread" && part.data && part.data.threadId) {
       state.threadId = part.data.threadId;
+    } else if (part.type === "data-course-visuals" && Array.isArray(part.data)) {
+      var message = state.messages[state.messages.length - 1];
+      if (message && message.role === "assistant") {
+        message.visuals = part.data.map(function (item) {
+          if (Number.isInteger(item.index)) return assistantText.figures[item.index];
+          if (/^https:\/\/assets\.super\.so\/[\w-]+\/images\//.test(item.url)) return item;
+        }).filter(Boolean);
+      }
     } else if (part.type === "text-delta") {
       assistantText.value += part.delta || "";
       setLastAssistantContent(assistantText.value);
@@ -865,7 +906,7 @@
     addMessage("user", question);
     setLastAssistantContent("");
 
-    var assistantText = { value: "" };
+    var assistantText = { value: "", figures: visibleLessonFigures() };
     var response;
     try {
       response = await fetch(apiBase + "/api/thinkific/chat", {
@@ -873,7 +914,8 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           query: question,
-          history: historyForRequest().slice(0, -2),
+          visualCaptions: assistantText.figures.map(function (figure) { return figure.caption; }),
+          history: historyForRequest().slice(0, -2).map(function (turn) { return { role: turn.role, content: turn.content }; }),
           threadId: state.threadId,
           context: state.context,
         }),

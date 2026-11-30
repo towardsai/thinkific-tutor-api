@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from typing import Any
+from typing import Annotated, Any
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -87,6 +87,7 @@ class ThinkificChatRequest(BaseModel):
     history: list[ChatTurnIn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
     threadId: str = Field(default="", max_length=128)
     studentId: str = Field(default="", max_length=128)
+    visualCaptions: list[Annotated[str, Field(max_length=300)]] = Field(default_factory=list, max_length=40)
     context: ThinkificLessonContext
 
 
