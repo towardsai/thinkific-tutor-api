@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "https://towardsai.com/pages-sitemap.xml",
-  "generated_at": "2026-11-30T12:36:48.356056+00:00",
+  "generated_at": "2026-11-30T12:41:03.430679+00:00",
   "authority": "official_site",
   "status_counts": {
     "excluded": 3,
@@ -686,7 +686,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "af89a6dde4e497b1e214203f13da0e2befbffff01ecbc3aededa41d43629ab0e",
       "content_hash": "af89a6dde4e497b1e214203f13da0e2befbffff01ecbc3aededa41d43629ab0e",
       "authority": "official_site",
@@ -699,7 +699,7 @@
         "https://towardsai.com/"
       ],
       "excluded_reason": "homepage offer summaries can conflict with canonical detail pages",
-      "evidence_hash": "1b50c17a60970bcc1b097c7e7a02dc7450d6450e737ca2b350380f55d25699aa"
+      "evidence_hash": "decda717a295a8c23631e985bf6d59fd608f13a2f5c1348717a5e030d54b3bba"
     },
     {
       "discovered_url": "https://towardsai.com/community/",
@@ -1232,7 +1232,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "da174b3d4f4e2f49e489f7c82ad1f3a30760a596eedfbca4f40c758b212dc1d1",
       "content_hash": "da174b3d4f4e2f49e489f7c82ad1f3a30760a596eedfbca4f40c758b212dc1d1",
       "authority": "official_site",
@@ -1244,7 +1244,7 @@
       "redirect_chain": [
         "https://towardsai.com/community/"
       ],
-      "evidence_hash": "cb8574810dd71682425211b50c18b55d1e9b5fcda7786453cf082c749925ae62"
+      "evidence_hash": "4bb266d6cee8caa869fd1b4ad3992be3f1c0099be38b7402c7cd34e2b4e35586"
     },
     {
       "discovered_url": "https://towardsai.com/academy/",
@@ -1682,7 +1682,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "9011694b342cf4fac018c85c8604ffd26cb18614e89777218bc52d63d39bc4a5",
       "content_hash": "9011694b342cf4fac018c85c8604ffd26cb18614e89777218bc52d63d39bc4a5",
       "authority": "official_site",
@@ -1695,7 +1695,7 @@
         "https://towardsai.com/academy/"
       ],
       "excluded_reason": "catalog summary can conflict with canonical offer detail pages",
-      "evidence_hash": "3b7551ec3b4facf8d9e35ddf5bd5593e165e5c2bea0a5cda3afd40efd505d5e1"
+      "evidence_hash": "860802688329a297e35560157a150eb8cca4f90fa2f9ce0da648fa5d86fa346d"
     },
     {
       "discovered_url": "https://towardsai.com/academy/full-stack-ai-engineering/",
@@ -2898,7 +2898,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "ba8fedc4e33254e28e7bbd2802353ff293c170969f08ca7d1bd3aca4e5237078",
       "content_hash": "ba8fedc4e33254e28e7bbd2802353ff293c170969f08ca7d1bd3aca4e5237078",
       "authority": "official_site",
@@ -2910,7 +2910,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/full-stack-ai-engineering/"
       ],
-      "evidence_hash": "c9681c37b7ef5e78a998101737a254cd03b8d2ecb0293283d78707f1e5bbb0bf"
+      "evidence_hash": "470108ea5e0bf7e99c76dfd79397f40c5989fac9927651b0545023f0b0f4164c"
     },
     {
       "discovered_url": "https://towardsai.com/academy/agent-engineering/",
@@ -3952,7 +3952,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "430eb0253889602950b590caedb7238667452b47583a67c95dbf31fc146c5ad0",
       "content_hash": "430eb0253889602950b590caedb7238667452b47583a67c95dbf31fc146c5ad0",
       "authority": "official_site",
@@ -3964,7 +3964,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/agent-engineering/"
       ],
-      "evidence_hash": "1fb2b327601675243ed0fe1cf9d78781b65b2530fbe8e259c467e60ebe736f1a"
+      "evidence_hash": "d10f0ae2b8b9efea47540bfb209662a2a4debeaad52d4319e2a5e007371fef87"
     },
     {
       "discovered_url": "https://towardsai.com/academy/llm-primer/",
@@ -4423,7 +4423,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "439e0d2d3f6d17e1c25ae3834fef3ee44894f3d69e884a8017cc100504794642",
       "content_hash": "439e0d2d3f6d17e1c25ae3834fef3ee44894f3d69e884a8017cc100504794642",
       "authority": "official_site",
@@ -4435,7 +4435,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/llm-primer/"
       ],
-      "evidence_hash": "14ab43fa866de2bec0f8cc8335915f4dfe95af1fd483fc305c38ff746b0ba78c"
+      "evidence_hash": "a938ee1ac5345583cb58e440c403a21bff02b42a3867b5eb0e3e2182e3ce4871"
     },
     {
       "discovered_url": "https://towardsai.com/academy/python-for-ai-engineering/",
@@ -4967,7 +4967,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "de56d91cb2c90d211fc0b866dd8c599ccc25fdfd44820e80c8c8422801f4cbb4",
       "content_hash": "de56d91cb2c90d211fc0b866dd8c599ccc25fdfd44820e80c8c8422801f4cbb4",
       "authority": "official_site",
@@ -4979,7 +4979,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/python-for-ai-engineering/"
       ],
-      "evidence_hash": "8d20bf8627adf1bcb57683e9a07960fe4de4b99a2626cf8db0d1581ace8c0de4"
+      "evidence_hash": "db01e55dc189250c06f44b1ffd5801e044f00e293743c00db1a6ea25dc9102a6"
     },
     {
       "discovered_url": "https://towardsai.com/academy/ai-for-work/",
@@ -5573,7 +5573,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "634ad9d70c4ba8df2cc99d5675bfa12b9df9b95c494b4fc3b421ccd239b7b851",
       "content_hash": "634ad9d70c4ba8df2cc99d5675bfa12b9df9b95c494b4fc3b421ccd239b7b851",
       "authority": "official_site",
@@ -5585,7 +5585,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/ai-for-work/"
       ],
-      "evidence_hash": "c0ff10f159812d89ef362db17bf63d92ff277161024827d90c167d6e0c13eddf"
+      "evidence_hash": "0b6ef37480b24b12e8a471eeb5915557b1d54220b05509fa55c7a858891b9d89"
     },
     {
       "discovered_url": "https://towardsai.com/academy/building-llms-for-production/",
@@ -6342,7 +6342,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "051a3b60653cfeed027eee111fdfebba08bd3f46901aa05144dc64a8874a4389",
       "content_hash": "051a3b60653cfeed027eee111fdfebba08bd3f46901aa05144dc64a8874a4389",
       "authority": "official_site",
@@ -6354,7 +6354,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/building-llms-for-production/"
       ],
-      "evidence_hash": "5143b7e399ad3da216c5c29c39617b65fdf8bda8da77dc79f4a2ceac7156f722"
+      "evidence_hash": "fac1d2906d940bcfeb284690e1f877e54a5d12db2abbf2d010ee47526ba9d301"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/",
@@ -6748,7 +6748,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "a61198fc560c731755fc91b891a82c56bd26bb052e57f6a8532a7af949d27a11",
       "content_hash": "a61198fc560c731755fc91b891a82c56bd26bb052e57f6a8532a7af949d27a11",
       "authority": "official_site",
@@ -6761,7 +6761,7 @@
         "https://towardsai.com/academy/bundles/"
       ],
       "excluded_reason": "catalog summary can conflict with canonical bundle detail pages",
-      "evidence_hash": "b4fde6691c60ece5c685ceef8f312d571a9d48a645d12d68ff78d163b614a431"
+      "evidence_hash": "0406e9e9eefbcbd1e599db6753f40baa70054b378a80def74494b306110796cc"
     },
     {
       "discovered_url": "https://towardsai.com/academy/mentorship/",
@@ -7601,7 +7601,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "f4233d3a60bcac64c38cb2a49db73bbfdee77fb07d0aabacf2f90f39b2b02a92",
       "content_hash": "f4233d3a60bcac64c38cb2a49db73bbfdee77fb07d0aabacf2f90f39b2b02a92",
       "authority": "official_site",
@@ -7613,7 +7613,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/mentorship/"
       ],
-      "evidence_hash": "e28f18f4af4deee06a8f3a6fce335501ce3f473bed613c5a86a2ac815de8fb17"
+      "evidence_hash": "bba3dee77739f4f83b77a602c3de1dbee04db362814b858a3ac9cd55ea583896"
     },
     {
       "discovered_url": "https://towardsai.com/academy/about/",
@@ -7913,7 +7913,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "7598f153c14db5c51268b1d992710fd8991a9b47a65c4309eccc261dafcc9469",
       "content_hash": "7598f153c14db5c51268b1d992710fd8991a9b47a65c4309eccc261dafcc9469",
       "authority": "official_site",
@@ -7925,7 +7925,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/about/"
       ],
-      "evidence_hash": "e7f8e99c921e0e2002d191fb8f799fb39ea88ad29afcfbbaaf51142262aed7a9"
+      "evidence_hash": "49e302459a47b4497e000b4ccf129aeceb1547d29947954de64132eddf0af116"
     },
     {
       "discovered_url": "https://towardsai.com/academy/contact/",
@@ -8090,7 +8090,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "0e933b49599fb19635f8e3abb28baf286d842074ace2bfe5232272e9fef5bc17",
       "content_hash": "0e933b49599fb19635f8e3abb28baf286d842074ace2bfe5232272e9fef5bc17",
       "authority": "official_site",
@@ -8102,7 +8102,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/contact/"
       ],
-      "evidence_hash": "cdb7c40db73f80292c81f349ec0f4f3c18666253af0ad4da060bf689ebadfb13"
+      "evidence_hash": "93e7ffba5566ae36dd04a84426217d669954ffc891b8c8a38aa369c2706286d5"
     },
     {
       "discovered_url": "https://towardsai.com/contribute/",
@@ -8531,7 +8531,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "00825d1d58dacbb82006c418ebe855ed2e8e8cea9f1c21831b9e96a49bcfa56a",
       "content_hash": "00825d1d58dacbb82006c418ebe855ed2e8e8cea9f1c21831b9e96a49bcfa56a",
       "authority": "official_site",
@@ -8543,7 +8543,7 @@
       "redirect_chain": [
         "https://towardsai.com/contribute/"
       ],
-      "evidence_hash": "c632c9ef0d69d4ac896ffe4739ae10a1688d9307bbe5ef00b7afa3da51e8ed1a"
+      "evidence_hash": "bacb0047d62239f8c55595cdd9b540d8a6c0ee690485a4802411a3257fa6ec01"
     },
     {
       "discovered_url": "https://towardsai.com/enterprise/software-developer-to-ai-engineer/",
@@ -9444,7 +9444,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "86de4e780ace9674c8d8fc64c3096d5b86bfdd9d300efc9875ce1977ddc58ecc",
       "content_hash": "86de4e780ace9674c8d8fc64c3096d5b86bfdd9d300efc9875ce1977ddc58ecc",
       "authority": "official_site",
@@ -9456,7 +9456,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterprise/software-developer-to-ai-engineer/"
       ],
-      "evidence_hash": "f2d2a551bb8dd1b055d8b104ee227efa609948b50e269b1e9c0b9ca509d68b1a"
+      "evidence_hash": "ce85a086fb03ecd663bbca2eed13b91fcaa8356a64ce0c8a11bb8086730bbcb5"
     },
     {
       "discovered_url": "https://towardsai.com/enterprise/agentic-developer-conversion/",
@@ -10621,7 +10621,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "49945ed32fe994d6ec0917cb6dff42aed4129df9386841c8edaf801faa2e880d",
       "content_hash": "49945ed32fe994d6ec0917cb6dff42aed4129df9386841c8edaf801faa2e880d",
       "authority": "official_site",
@@ -10633,7 +10633,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterprise/agentic-developer-conversion/"
       ],
-      "evidence_hash": "224cc15925a975bb46e9b95882af1d20b37df9f79928fc7c397fd3c036383a76"
+      "evidence_hash": "6f98516a2a66966381da40d9ef5f56614e1cf5346b90e5bb9bc156f521d68d81"
     },
     {
       "discovered_url": "https://towardsai.com/academy/affiliate/",
@@ -10954,7 +10954,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "fcc79ed06736130d9c37c3ee352ec3a1b3592d0774a34221fc3b549ac3815caa",
       "content_hash": "fcc79ed06736130d9c37c3ee352ec3a1b3592d0774a34221fc3b549ac3815caa",
       "authority": "official_site",
@@ -10966,7 +10966,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/affiliate/"
       ],
-      "evidence_hash": "9c4736b628c5d563b17591a09abe969405305c24d082bafa6354cfaafaf2c8d9"
+      "evidence_hash": "381b5e34354f422f3b26b928a2aaadfe2e21e1bd6ac365d5cbdf17cb42e44635"
     },
     {
       "discovered_url": "https://towardsai.com/academy/agent-engineering-free-preview/",
@@ -11090,7 +11090,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "71a195950d7605b943174178b7b38208a690f242faa120544cd6207a8dfb0aa8",
       "content_hash": "71a195950d7605b943174178b7b38208a690f242faa120544cd6207a8dfb0aa8",
       "authority": "official_site",
@@ -11102,7 +11102,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/agent-engineering-free-preview/"
       ],
-      "evidence_hash": "8fb918b81a262cae46f669582217592ef413a2780a7f0be2b7c65bbf742b6c0f"
+      "evidence_hash": "f3aaf7cabd71d70975422d7f4be23cf681daefba5f3ea3939cb44c2b8fc30f47"
     },
     {
       "discovered_url": "https://towardsai.com/academy/full-stack-ai-engineering-free-preview/",
@@ -11185,7 +11185,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "b4aa5e13bf7e1d8a54995a3cb08e91653c85fee896e3713bd538241f1c0a5ff7",
       "content_hash": "b4aa5e13bf7e1d8a54995a3cb08e91653c85fee896e3713bd538241f1c0a5ff7",
       "authority": "official_site",
@@ -11197,7 +11197,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/full-stack-ai-engineering-free-preview/"
       ],
-      "evidence_hash": "02c0b6dfcfb82bf7300abcba03927e7be7af7f6038b8a8b060a7f284baf00a82"
+      "evidence_hash": "b7eb1fc578f33519a5ec8bfd2a36b8863d6770f498f7a8e3f245ecb128aad7c4"
     },
     {
       "discovered_url": "https://towardsai.com/academy/book/",
@@ -13415,7 +13415,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "a7f19a0b336257bdaca5e02ccccf8a6aa491322e9db51701a0b1c3687de904ff",
       "content_hash": "a7f19a0b336257bdaca5e02ccccf8a6aa491322e9db51701a0b1c3687de904ff",
       "authority": "official_site",
@@ -13427,7 +13427,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/book/"
       ],
-      "evidence_hash": "5acbbe6fbb6b3c384fedae59a94feda6533c6b982d7a0b7b9aebddbed055676b"
+      "evidence_hash": "bad3c99c38f5c227d48d67c394eac43cd72ff9ab24c4aebe636e0e90e250c6d1"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/get-it-all/",
@@ -13732,7 +13732,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "4c8498fd6dea071fca2b00a12bf05b3c9bd01ab5c380f2bd95404ef97534a4ca",
       "content_hash": "4c8498fd6dea071fca2b00a12bf05b3c9bd01ab5c380f2bd95404ef97534a4ca",
       "authority": "official_site",
@@ -13744,7 +13744,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/get-it-all/"
       ],
-      "evidence_hash": "4077987b1432109a42b2a956821ed19e29b6083f19c0c5fdcd1dfd750ffa0f09"
+      "evidence_hash": "a48e8300cf6d55907dfb4917a3c104a82cef45e842ae8f0c44a255ddfa6391cd"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/from-coding-novice-to-advanced-llm-developer/",
@@ -14079,7 +14079,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "8e298edd3528004e1244bb7c8a5cfa10a64af7c16734b2931780b7db9ec6b918",
       "content_hash": "8e298edd3528004e1244bb7c8a5cfa10a64af7c16734b2931780b7db9ec6b918",
       "authority": "official_site",
@@ -14091,7 +14091,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/from-coding-novice-to-advanced-llm-developer/"
       ],
-      "evidence_hash": "1ca2d5e4456ce8cbe781ab0c1b2ee113d50f4bbcbe5479062968a4bc62b9b552"
+      "evidence_hash": "2d399be45141fee000a31dd8035e3a0c99280725a6f751825d51899afe92761b"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/",
@@ -14387,7 +14387,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "8e0d55af65317ce092f63d4f6e4fc72c930deae16bae1c0e6daebb36a856bdb1",
       "content_hash": "8e0d55af65317ce092f63d4f6e4fc72c930deae16bae1c0e6daebb36a856bdb1",
       "authority": "official_site",
@@ -14399,7 +14399,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/"
       ],
-      "evidence_hash": "d713228791e89f3e4b741c118070b1e359fa442159038c9c72761c81895e0e98"
+      "evidence_hash": "36dbfb131c1fefb5a58ffc499b2cb64202fc36b616f524ac88c595ebfb327d48"
     },
     {
       "discovered_url": "https://towardsai.com/enterpriseenablement/",
@@ -15151,7 +15151,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "d2dcad86e47c4cac9642f488f66f5632bc8d7705596b959afb564a03c3b3edad",
       "content_hash": "d2dcad86e47c4cac9642f488f66f5632bc8d7705596b959afb564a03c3b3edad",
       "authority": "official_site",
@@ -15163,7 +15163,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterpriseenablement/"
       ],
-      "evidence_hash": "5713d610c5ad67dffb68f4dbce707ac7e459baccd17cc5710ed0bfc2921bd1fd"
+      "evidence_hash": "6037f03220cf500514ad23776b26b1881549b9a63e78155c816f845aeb792942"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/",
@@ -15586,7 +15586,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "81044f30b96c5a3047fdb665f7a0226fa32e59e30a401ea8bc42973cd00415ae",
       "content_hash": "81044f30b96c5a3047fdb665f7a0226fa32e59e30a401ea8bc42973cd00415ae",
       "authority": "official_site",
@@ -15598,7 +15598,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/"
       ],
-      "evidence_hash": "f91afd0bcb8d0c629a8928f7263279ed66cbd8c26f1db496d81bdacdfc4e8f09"
+      "evidence_hash": "d916c8c79472059f96b15a29b87c74b29f388afd0c4e3aeec9dab5e656dc4653"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/careers/",
@@ -16262,7 +16262,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "e881f3c8144e0535ccb0e35d6192ce7112dc7ff443b7e2e6ed2a50bf9caae6e5",
       "content_hash": "e881f3c8144e0535ccb0e35d6192ce7112dc7ff443b7e2e6ed2a50bf9caae6e5",
       "authority": "official_site",
@@ -16274,7 +16274,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/careers/"
       ],
-      "evidence_hash": "9c487e9f0586573aa6aa145348680182c69ef3ac1d35403f4b940b6c07f840b9"
+      "evidence_hash": "487d2cd5bd66e96c97aaf67b3cbe7405e7596f23c74ae09bfe9ab111ddcada7f"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/deployment-strategist/",
@@ -16754,7 +16754,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "b21e448079551dc6442683375435309073cbb7fc5145ff1927e72742159ef729",
       "content_hash": "b21e448079551dc6442683375435309073cbb7fc5145ff1927e72742159ef729",
       "authority": "official_site",
@@ -16766,7 +16766,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/deployment-strategist/"
       ],
-      "evidence_hash": "39b7f9cbaef4e76d2939419742d954ab3b0e3c98c330ae89a029b03782c0dd44"
+      "evidence_hash": "af835edada58b01f96c0daf972c5e7d8e1f754714a749b2975b6f10a95cec444"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/junior-ai-engineer/",
@@ -17354,7 +17354,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "f623c6b05acb4f3b09219f69508037c53e64206b3bdc94e3b9e7989d96db6160",
       "content_hash": "f623c6b05acb4f3b09219f69508037c53e64206b3bdc94e3b9e7989d96db6160",
       "authority": "official_site",
@@ -17366,7 +17366,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/junior-ai-engineer/"
       ],
-      "evidence_hash": "e625b703c6832823ca28f0d1ba9f9ddc214555a91e70fa25063f2efcb0f521e7"
+      "evidence_hash": "0e73bec8b4bd9f9a5c5c650f41441d29c1fcea94faf5c0f7333415f933c6038c"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/senior-ai-engineer/",
@@ -17830,7 +17830,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "2e3e7fcf92bb91a47250cee772509f732c62c72f1d632edeb30109a390448a3f",
       "content_hash": "2e3e7fcf92bb91a47250cee772509f732c62c72f1d632edeb30109a390448a3f",
       "authority": "official_site",
@@ -17842,7 +17842,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/senior-ai-engineer/"
       ],
-      "evidence_hash": "c62ee3b5ed3f0a1b757006c14c9ed2d106eba9ad7e765c9dd40956a36726cac2"
+      "evidence_hash": "ae23671941df3f66bd6a1c43c449d6cdb5b0edde682c35768c6b4bb5c0e37931"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/technical-lead-platform-security/",
@@ -18318,7 +18318,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "f734d10a393d7a1fdde3347dde22dca8c30d971ead30fe9e2ff725f7b525d4af",
       "content_hash": "f734d10a393d7a1fdde3347dde22dca8c30d971ead30fe9e2ff725f7b525d4af",
       "authority": "official_site",
@@ -18330,7 +18330,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/technical-lead-platform-security/"
       ],
-      "evidence_hash": "755250b153db92cf8d57f1f487a1e63920255d51401f42321d37dca3e8128b2e"
+      "evidence_hash": "82608480d28b7eadf7e941657c1a1b420395b48749f5051f710509eb47c95254"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/senior-full-stack-software-engineer/",
@@ -18989,7 +18989,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "27f12365897c7cbfe79e0f0b2b40ff48608aa2cddcc1626f75a6c192dc544240",
       "content_hash": "27f12365897c7cbfe79e0f0b2b40ff48608aa2cddcc1626f75a6c192dc544240",
       "authority": "official_site",
@@ -19001,7 +19001,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/senior-full-stack-software-engineer/"
       ],
-      "evidence_hash": "dcc8cf0e0a0b6d591ef5cf5fa9be0b94fff578b2c5a483f9de5d2244428d3003"
+      "evidence_hash": "6827e978317a36abdc00db45b6ddbd0481ed308100bbd0b053e12c66028f43f3"
     },
     {
       "discovered_url": "https://towardsai.com/theaitastegap/",
@@ -20004,7 +20004,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "88250ede364979699b70788f8ae076b8f7d1255c43103e3fc36159a13fbac729",
       "content_hash": "88250ede364979699b70788f8ae076b8f7d1255c43103e3fc36159a13fbac729",
       "authority": "official_site",
@@ -20016,7 +20016,7 @@
       "redirect_chain": [
         "https://towardsai.com/theaitastegap/"
       ],
-      "evidence_hash": "e13c57ca531fd33eb34e9394c074baef994acecf7c424024d6fab944490887bd"
+      "evidence_hash": "2ec86ffcb4893ca24ce2ebcebffa79f926993181be5c17ef35407a78303f9ebd"
     },
     {
       "discovered_url": "https://towardsai.com/webinars/agentengineering/",
@@ -20474,7 +20474,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-30T12:36:48.356056+00:00",
+      "fetched_at": "2026-11-30T12:41:03.430679+00:00",
       "content_sha256": "8f9ea21e3b843ac95e05b9e7bea50231f69841c892ea807c1420b991338c4f16",
       "content_hash": "8f9ea21e3b843ac95e05b9e7bea50231f69841c892ea807c1420b991338c4f16",
       "authority": "official_site",
@@ -20486,7 +20486,7 @@
       "redirect_chain": [
         "https://towardsai.com/webinars/agentengineering/"
       ],
-      "evidence_hash": "4dde6704f2b7dd7a7094f6a1e8bbd87dd830480088d85eadca5e17af34280cfb"
+      "evidence_hash": "ca1229126f0466885994bfc7470ca25b5cece83650b32b5e5979712eea5fa982"
     }
   ]
 }
