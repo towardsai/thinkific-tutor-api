@@ -89,6 +89,8 @@ def test_opik_monitor_writes_usage_metadata_without_page_text() -> None:
     monitor = OpikTurnMonitor(
         resolved=resolved_lesson(),
         user_query="What should I focus on?",
+        conversation_id="conversation-before-branch",
+        engagement_status="confirmed",
         chat_request=chat_request,
         origin="https://academy.towardsai.net",
         configured=configured,
@@ -128,6 +130,9 @@ def test_opik_monitor_writes_usage_metadata_without_page_text() -> None:
     assert span.kwargs["output"]["answer"] == "Focus on tool calling."
     assert span.kwargs["metadata"]["course_source_key"] == "agentic_ai_engineering"
     assert span.kwargs["metadata"]["lesson_title"] == "Intro"
+    assert span.kwargs["metadata"]["conversation_id"] == "conversation-before-branch"
+    assert span.kwargs["metadata"]["thread_id"] == "thread-1"
+    assert span.kwargs["metadata"]["engagement_status"] == "confirmed"
     assert "page_text" not in span.kwargs["metadata"]
     assert span.usage == {
         "prompt_tokens": 10,

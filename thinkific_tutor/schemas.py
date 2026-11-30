@@ -82,10 +82,17 @@ class ThinkificLessonContext(BaseModel):
         return value
 
 
+class LessonEngagement(BaseModel):
+    day: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    visitor: str = Field(pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+
 class ThinkificChatRequest(BaseModel):
     query: str = Field(max_length=MAX_QUERY_CHARS)
     history: list[ChatTurnIn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
     threadId: str = Field(default="", max_length=128)
+    conversationId: str = Field(default="", max_length=128)
+    engagement: LessonEngagement | None = None
     studentId: str = Field(default="", max_length=128)
     visualCaptions: list[Annotated[str, Field(max_length=300)]] = Field(default_factory=list, max_length=40)
     context: ThinkificLessonContext
