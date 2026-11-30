@@ -312,16 +312,28 @@ def test_thinkific_post_endpoints_require_allowed_browser_origin() -> None:
     assert response.status_code == 403
 
 def test_daily_sender_only_reuses_successful_receipts(monkeypatch):
-    from thinkific_tutor import api
-    from thinkific_tutor.schemas import LessonEngagement
+    from types import SimpleNamespace
+    from contextlib import nullcontext
+    from thinkific_tutor import monitoring
 
-    statuses = iter([503, 503, 204])
-    class Response:
-        def __init__(self):
-            self.status_code = next(statuses)
-    monkeypatch.setattr(api.requests, "post", lambda *args, **kwargs: Response())
-    api.confirm_daily_lesson_sender.cache_clear()
-    event = LessonEngagement(day="2026-11-30", visitor="00000000-0000-4000-8000-000000000002")
-    for expected in ("unconfirmed", "confirmed", "confirmed"):
-        assert api.record_lesson_sender(event, "https://academy.towardsai.net") == expected
-    api.confirm_daily_lesson_sender.cache_clear()
+    calls = []
+    def write(**kwargs):
+        calls.append(kwargs)
+        if len(calls) == 1:
+            raise RuntimeError("collector unavailable")
+        return nullcontext()
+    monkeypatch.setattr(monitoring, "settings", SimpleNamespace(opik_enabled=True, opik_api_key="test"))
+    monkeypatch.setattr(monitoring, "_configure_opik", lambda *args: None)
+    monkeypatch.setattr(monitoring, "_import_opik", lambda: SimpleNamespace(start_as_current_span=write))
+    store = monitoring.record_daily_sender
+    store.cache_clear()
+    args = ("2026-11-30", "00000000-0000-4000-8000-000000000002")
+    try:
+        store(*args)
+    except RuntimeError:
+        pass
+    store(*args)
+    store(*args)
+    assert len(calls) == 2
+    assert calls[-1]["input"] == dict(zip(("day", "visitor"), args))
+    store.cache_clear()
