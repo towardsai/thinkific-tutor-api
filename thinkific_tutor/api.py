@@ -9,7 +9,7 @@ from uuid import uuid4
 
 import requests
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -312,20 +312,25 @@ def widget() -> FileResponse:
 
 def record_lesson_sender(event: LessonEngagement, origin: str) -> str:
     # Same rotating browser token as the direct event: D1 upserts the highest stage.
-    try:
-        r = requests.post(
-            "https://tutor-engagement.bouchard-lf.workers.dev/event",
-            json={**event.model_dump(), "surface": "lessons", "stage": 3},
-            headers={"Origin": origin, "Content-Type": "text/plain"},
-            timeout=(2, 3),
-        )
-        return "confirmed" if r.status_code == 204 else "unconfirmed"
-    except requests.RequestException:
-        return "unconfirmed"
+    for _ in range(2):
+        try:
+            response = requests.post(
+                "https://tutor-engagement.bouchard-lf.workers.dev/event",
+                json={**event.model_dump(), "surface": "lessons", "stage": 3},
+                headers={"Origin": origin, "Content-Type": "text/plain"},
+                timeout=(2, 3),
+            )
+        except requests.RequestException:
+            continue
+        if response.status_code == 204:
+            return "confirmed"
+        if response.status_code < 500:
+            break
+    return "unconfirmed"
 
 
 @app.post("/api/thinkific/chat")
-async def chat(request: Request, payload: ThinkificChatRequest) -> StreamingResponse:
+async def chat(request: Request, payload: ThinkificChatRequest, background_tasks: BackgroundTasks) -> StreamingResponse:
     _require_allowed_browser_origin(request)
     resolved = resolve_lesson_context(
         payload.context,
@@ -516,9 +521,15 @@ async def chat(request: Request, payload: ThinkificChatRequest) -> StreamingResp
                 slot.lock.release()
             if slot is not None:
                 await _release_thread_slot(chat_request.thread_id, slot)
-            if sender_check is not None:
-                monitor.engagement_status = await sender_check
-            _flush_monitor_later(monitor, error_message)
+            if sender_check is None:
+                _flush_monitor_later(monitor, error_message)
+            elif error_message == "client disconnected before the tutor stream completed":
+                _flush_monitor_later(monitor, error_message)
+            else:
+                async def finish_monitor():
+                    monitor.engagement_status = await sender_check
+                    await asyncio.to_thread(monitor.flush, error_message)
+                background_tasks.add_task(finish_monitor)
         yield sse_frame("[DONE]")
 
     return StreamingResponse(
