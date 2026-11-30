@@ -41,3 +41,27 @@ def test_only_labelled_published_media_can_be_previewed():
         f'<img alt="Diagram" src="{trusted}"><img alt="Logo" src="https://other.test/logo.png"><img alt="Figure" src="https://other.test/figure.png">'
     )
     assert parser.rows == [{"caption": "Diagram", "url": trusted}]
+
+
+def test_named_lesson_never_uses_current_page_images(monkeypatch):
+    from thinkific_tutor import lesson_visuals as module
+
+    lesson = SimpleNamespace(
+        source_key="agentic_ai_engineering",
+        lesson_id="1",
+        lesson_title="Lesson 12: Scope",
+        content_urls=[],
+    )
+    asset = "https://assets.super.so/site/images/block/diagram.png"
+    monkeypatch.setattr(
+        module,
+        "read_source",
+        lambda url, limit: (
+            f'<img alt="Whole system architecture" src="{asset}">'.encode()
+        ),
+    )
+    answer, figures = lesson_visuals(
+        "Show the architecture diagram from Lesson 0", lesson, ["Unrelated page figure"]
+    )
+    assert figures == [{"caption": "Whole system architecture", "url": asset}]
+    assert "Lesson 0" in answer and module.INTRO in answer
