@@ -135,7 +135,7 @@ def test_every_evidence_page_has_fresh_provenance_and_real_chunks() -> None:
     [
         (
             "https://towardsai.com/academy/full-stack-ai-engineering/",
-            ("$349 one-time", "92 lessons", "60+ hrs"),
+            ("$499 one-time", "92 lessons", "60+ hrs"),
         ),
         (
             "https://towardsai.com/academy/agent-engineering/",
@@ -167,21 +167,21 @@ def test_every_evidence_page_has_fresh_provenance_and_real_chunks() -> None:
         ),
         (
             "https://towardsai.com/academy/bundles/get-it-all/",
-            ("6 products in the bundle", "$1,625 combined price"),
+            ("6 products in the bundle", "$1,774.99 combined price"),
         ),
         (
             (
                 "https://towardsai.com/academy/bundles/"
                 "from-coding-novice-to-advanced-llm-developer/"
             ),
-            ("$599 bundle price, was $727", "4 products"),
+            ("$749 bundle price, was $876.99", "4 products"),
         ),
         (
             (
                 "https://towardsai.com/academy/bundles/"
                 "10-hour-crash-course-into-llm-developer-expert/"
             ),
-            ("$948 bundle price, was $1,078", "4 products"),
+            ("$1,098 bundle price, was $1,226.99", "4 products"),
         ),
         (
             "https://towardsai.com/academy/agent-engineering-free-preview/",
