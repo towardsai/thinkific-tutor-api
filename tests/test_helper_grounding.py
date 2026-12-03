@@ -80,7 +80,7 @@ def test_mentorship_table_supports_two_separate_correcting_claims() -> None:
         "What Full price As a member 10-Hour LLM Fundamentals video course "
         "Five in-depth 2-hour video sessions $199 Included from day one "
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     table_page = {
         "chunk_id": "mentorship-curriculum-table",
@@ -96,7 +96,7 @@ def test_mentorship_table_supports_two_separate_correcting_claims() -> None:
     )
     discount_quote = (
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     raw = json.dumps(
         {
@@ -133,7 +133,7 @@ def test_invalid_claim_text_is_replaced_by_its_exact_table_row_quotes() -> None:
     )
     discount_quote = (
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     table_page = {
         "chunk_id": "mentorship-table",
@@ -417,7 +417,7 @@ def test_claim_cannot_recombine_words_from_a_table_chunk(claim: str) -> None:
         "Two live Q&A calls every week Course Full price As a member "
         "10-Hour LLM Fundamentals video course $199 Included from day one "
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     page = {
         **MENTORSHIP_PAGE,
