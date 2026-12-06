@@ -337,3 +337,18 @@ def test_daily_sender_only_reuses_successful_receipts(monkeypatch):
     assert len(calls) == 2
     assert calls[-1]["input"] == dict(zip(("day", "visitor"), args))
     store.cache_clear()
+
+
+def test_lesson_forum_invitation_for_unresolved_followups():
+    from thinkific_tutor.api import _forum_footer, _needs_forum_invitation
+    from thinkific_tutor.schemas import ChatTurnIn
+
+    first = 'How do I score an answer that leaves out a detail?'
+    history = [ChatTurnIn(role='user', content=first), ChatTurnIn(role='assistant', content='Compare its substance.')]
+    assert _needs_forum_invitation('Could you explain again how to score it?', history)
+    assert _needs_forum_invitation(first, history)
+    assert not _needs_forum_invitation(first, [])
+    assert not _needs_forum_invitation('What is the next lesson?', history)
+    assert '48 hours' in _forum_footer('An example in English.')
+    assert '48 heures' in _forum_footer('Voici une réponse.')
+    assert not _forum_footer('Comment in the lesson forum for a reply in 48 hours.')

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
+from difflib import SequenceMatcher
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -151,6 +153,32 @@ def _history(turns: list[ChatTurnIn]) -> tuple[ChatTurn, ...]:
         for turn in turns
         if turn.role in {"user", "assistant"} and turn.content.strip()
     )
+
+
+def _needs_forum_invitation(query: str, history: list[ChatTurnIn]) -> bool:
+    if not any(turn.role == "assistant" for turn in history):
+        return False
+    if re.search(
+        r"\b(?:unclear|not clear|not being clear|still (?:unclear|confused|don.t understand|cannot tell)"
+        r"|repeat(?:ing|ed) (?:yourself|the same|same)|explain (?:that |it )?again"
+        r"|pas clair|toujours pas compris|réexpliqu\w*)\b",
+        query, re.IGNORECASE,
+    ):
+        return True
+    question = " ".join(query.casefold().split())
+    return len(question.split()) >= 4 and any(
+        turn.role == "user"
+        and SequenceMatcher(None, question, " ".join(turn.content.casefold().split())).ratio() >= 0.85
+        for turn in history[-8:]
+    )
+
+
+def _forum_footer(answer: str) -> str:
+    if "48" in answer and re.search(r"forum|discussion", answer, re.IGNORECASE):
+        return ""
+    if re.search(r"\b(?:vous|pour|dans|avec|cette|une|les)\b", answer, re.IGNORECASE):
+        return "\n\nVous pouvez laisser un commentaire dans le forum de discussion de cette leçon. Notre équipe vous répondra sous 48 heures."
+    return "\n\nYou can leave a comment in the discussion forum on this lesson page. Our team will reply within 48 hours."
 
 
 def _rate_key(request: Request, payload: ThinkificChatRequest, student_id: str) -> str:
@@ -467,6 +495,15 @@ async def chat(request: Request, payload: ThinkificChatRequest, background_tasks
                         next_event = asyncio.ensure_future(anext(events))
                         continue
                     raise
+                if event.type == "message_completed" and _needs_forum_invitation(payload.query, payload.history):
+                    answer = event.data.get("answer", "")
+                    footer = _forum_footer(answer) if answer else ""
+                    if footer:
+                        extra = ChatEvent("text_delta", {"text": footer})
+                        monitor.observe_event(extra)
+                        for part in encoder.encode(extra):
+                            yield sse_frame(part)
+                        event = ChatEvent(event.type, {**event.data, "answer": answer + footer})
                 monitor.observe_event(event)
                 if visuals and event.type == "text_delta":
                     yield sse_frame({"type": "data-course-visuals", "data": visuals})
