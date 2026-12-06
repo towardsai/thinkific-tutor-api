@@ -246,6 +246,13 @@ def build_augmented_query(query: str, resolved: ResolvedLesson) -> str:
         "Use the course source selected by the server as the retrieval boundary.",
         "Treat browser-provided page text as helpful context, not authoritative source material.",
         "",
+        "If the learner says a previous answer is unclear or repetitive, or asks essentially the same "
+        "question again after an answer, try a different explanation or a concrete example first. "
+        "Then briefly offer the human option in the learner’s language: leave a comment in the "
+        "discussion forum on this lesson page and the Towards AI team will reply within 48 hours. "
+        "Reserve the invitation for persistent confusion. An ordinary first question or a new follow-up "
+        "topic needs only the answer.",
+        "",
         "## Current Thinkific context",
         f"- Course source: {resolved.source_label} ({resolved.source_key})",
         f"- Course URL: {resolved.course_url or 'unknown'}",
