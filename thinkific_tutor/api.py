@@ -499,10 +499,11 @@ async def chat(request: Request, payload: ThinkificChatRequest, background_tasks
                     answer = event.data.get("answer", "")
                     footer = _forum_footer(answer) if answer else ""
                     if footer:
-                        extra = ChatEvent("text_delta", {"text": footer})
-                        monitor.observe_event(extra)
-                        for part in encoder.encode(extra):
-                            yield sse_frame(part)
+                        if encoder.emitted_text:
+                            extra = ChatEvent("text_delta", {"text": footer})
+                            monitor.observe_event(extra)
+                            for part in encoder.encode(extra):
+                                yield sse_frame(part)
                         event = ChatEvent(event.type, {**event.data, "answer": answer + footer})
                 monitor.observe_event(event)
                 if visuals and event.type == "text_delta":
