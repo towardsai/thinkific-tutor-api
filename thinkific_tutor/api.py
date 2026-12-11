@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from .academy_guidance import guidance_answer
 from .bootstrap import ensure_ai_tutor_importable, repo_root
 from .course_mapper import ResolvedLesson, build_augmented_query, resolve_lesson_context
+from .course_reference import reference_answer
 from .lesson_visuals import lesson_visuals, wants_visual
 from .helper_router import router as helper_router
 from .helper_settings import helper_settings
@@ -366,6 +367,10 @@ async def chat(request: Request, payload: ThinkificChatRequest, background_tasks
         )
     _check_rate_limits(request, payload, resolved)
     guide = await asyncio.to_thread(guidance_answer, payload.query, [t.content for t in payload.history if t.role == "user"])
+    reference_guide = not guide
+    if reference_guide:
+        guide = await asyncio.to_thread(reference_answer, payload.query, resolved.source_key,
+                                        [t.content for t in payload.history if t.role == "user"])
     visuals = []
     visual_request = wants_visual(payload.query)
     if visual_request:
@@ -436,7 +441,7 @@ async def chat(request: Request, payload: ThinkificChatRequest, background_tasks
         yield ChatEvent("message_started", {"message_id": uuid4().hex})
         yield ChatEvent("text_delta", {"text": answer})
         for link in links:
-            yield ChatEvent("source_match", {**link, "doc_id": link["url"], "source_key": resolved.source_key if visual_request else "academy_guidance", "source_label": "Towards AI Academy", "score": 1.0})
+            yield ChatEvent("source_match", {**link, "doc_id": link["url"], "source_key": resolved.source_key if visual_request or reference_guide else "academy_guidance", "source_label": "Towards AI Academy", "score": 1.0})
         yield ChatEvent("message_completed", {"answer": answer})
 
     async def event_stream():

@@ -1,0 +1,5133 @@
+{
+ "revision": "6249131445cc2b3c72f40cad0a4bb68e1197a772",
+ "notebooks": {
+  "notebooks/01-Basic_Tutor.ipynb": [
+   [
+    6,
+    [
+     "OpenAI"
+    ],
+    [
+     "Defining the \"client\" object that enables",
+     "us to connect to OpenAI API endpoints."
+    ]
+   ],
+   [
+    9,
+    [
+     "output_text"
+    ],
+    [
+     "System instructions for the AI tutor specialized in AI-related questions",
+     "Call the OpenAI Responses API",
+     "Return the AI's response using the output_text helper"
+    ]
+   ],
+   [
+    10,
+    [
+     "ask_ai_tutor"
+    ],
+    [
+     "Ask the AI-related question."
+    ]
+   ],
+   [
+    11,
+    [
+     "ask_ai_tutor"
+    ],
+    [
+     "Ask the unrelated question."
+    ]
+   ],
+   [
+    13,
+    [
+     "output_text"
+    ],
+    []
+   ]
+  ],
+  "notebooks/02-Basic_RAG.ipynb": [
+   [
+    5,
+    [
+     "get_ipython",
+     "load_dotenv",
+     "run_line_magic"
+    ],
+    [
+     "============================================================",
+     "⚙️ Setup — environment, dependencies, API keys, provider",
+     "============================================================",
+     "Pick your model providers (dropdowns in Colab; edit the values locally)",
+     "Pick a model for the selected provider — or TYPE any newer model ID into the",
+     "box (the dropdown is editable thanks to allow-input):",
+     "Shared install profile, pinned course-wide (July 2026).",
+     "In Colab: Secrets tab (🔑 icon) → Add new secret → e.g. GOOGLE_API_KEY",
+     "Locally: dependencies are installed once from the repo's requirements.",
+     "Keys live in a .env file at the repo root."
+    ]
+   ],
+   [
+    7,
+    [
+     "Anthropic",
+     "Client",
+     "Content",
+     "EmbedContentConfig",
+     "GenerateContentConfig",
+     "OpenAI",
+     "Part",
+     "ValueError",
+     "anthropic_client",
+     "embed_content",
+     "from_text",
+     "gemini_client",
+     "genai_types",
+     "generate_content",
+     "openai_client"
+    ],
+    [
+     "📎 generate() was built in the \"How To Use LLMs via API\" notebook.",
+     "embed() is NEW in this notebook — and reused for the rest of the course.",
+     "Course-standard default models per provider (July 2026)",
+     "The setup-cell form selection (or any typed model ID) overrides the default:",
+     "Create only the clients we actually need",
+     "Embedding models work best on single-line inputs",
+     "Embedding 2 has no task_type: the task goes into the text as a prefix.",
+     "Documents carry a title slot (\"none\" when we have no title to give).",
+     "Embedding 2 is multimodal: a plain list in `contents` is read as ONE",
+     "document of several parts and returns ONE aggregated vector. Each input",
+     "must be its own Content object to get one vector per input.",
+     "Trust nothing: if the batch still collapsed, embed one at a time.",
+     "Embedding 001 and earlier: an explicit task_type, and a plain list of",
+     "strings already returns one vector per string.",
+     "dimensions= is redundant for text-embedding-3-small (1536 natively) but",
+     "keeps the 1536 contract if you type a different OpenAI model into the picker."
+    ]
+   ],
+   [
+    11,
+    [
+     "DATA_PATH",
+     "Path",
+     "write_bytes"
+    ],
+    [
+     "Course dataset (to be moved to the towardsai org repos; same file either way)"
+    ]
+   ],
+   [
+    14,
+    [
+     "split_into_chunks"
+    ],
+    [
+     "Load the file as a CSV and chunk every article body (column 1)"
+    ]
+   ],
+   [
+    15,
+    [
+     "DataFrame"
+    ],
+    [
+     "Keep the chunks in a DataFrame — our tiny, in-memory \"knowledge base\""
+    ]
+   ],
+   [
+    19,
+    [
+     "BATCH_SIZE",
+     "CACHE_PATH",
+     "EMBED_MODELS",
+     "EMBED_PROVIDER",
+     "Path",
+     "read_csv",
+     "to_csv"
+    ],
+    [
+     "The cache key includes the MODEL and dimension, not just the provider: two",
+     "embedding models produce incomparable vectors, so they must never share a file.",
+     "Stored vectors are JSON lists — parse with json.loads (never eval() on data!)",
+     "Guardrail: whatever we are about to search must be the same shape as the vector",
+     "we will embed the question into. A silent mismatch here is the classic \"no answer\" bug."
+    ]
+   ],
+   [
+    24,
+    [
+     "BAD_SOURCE_emb",
+     "GOOD_SOURCE_emb",
+     "QUESTION_emb",
+     "cosine_similarity"
+    ],
+    []
+   ],
+   [
+    27,
+    [
+     "cosine_similarity",
+     "to_numpy"
+    ],
+    [
+     "Similarity between the question and every chunk in the knowledge base",
+     "Indices of the top-k highest-scoring chunks",
+     "Always LOOK at what you retrieved — chunks and scores — before trusting it"
+    ]
+   ],
+   [
+    30,
+    [
+     "PROMPT_TEMPLATE"
+    ],
+    [
+     "Course-standard augmentation template: context inside explicit boundary tags."
+    ]
+   ],
+   [
+    34,
+    [
+     "PROMPT_TEMPLATE"
+    ],
+    [
+     "--- With augmentation: same question, grounded in the notes ---"
+    ]
+   ]
+  ],
+  "notebooks/03-RAG_with_LlamaIndex.ipynb": [
+   [
+    12,
+    [
+     "Document"
+    ],
+    [
+     "Convert the texts to Document objects so the LlamaIndex framework can process them."
+    ]
+   ],
+   [
+    14,
+    [
+     "OpenAIEmbedding",
+     "SentenceSplitter",
+     "VectorStoreIndex",
+     "from_documents"
+    ],
+    [
+     "Build index / generate embeddings using OpenAI embedding model"
+    ]
+   ],
+   [
+    17,
+    [
+     "GenerateContentConfig",
+     "GoogleGenAI",
+     "ThinkingConfig",
+     "as_query_engine"
+    ],
+    [
+     "# Define a query engine that is responsible for retrieving related pieces of text,",
+     "# and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    18,
+    [
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    19,
+    [
+     "query_engine"
+    ],
+    []
+   ]
+  ],
+  "notebooks/04-RAG_with_VectorStore.ipynb": [
+   [
+    14,
+    [
+     "Document"
+    ],
+    [
+     "Convert the chunks to Document objects so the LlamaIndex framework can process them."
+    ]
+   ],
+   [
+    16,
+    [
+     "PersistentClient",
+     "chroma_client",
+     "create_collection"
+    ],
+    [
+     "create client and a new collection",
+     "chromadb.EphemeralClient saves data in-memory."
+    ]
+   ],
+   [
+    17,
+    [
+     "ChromaVectorStore",
+     "StorageContext",
+     "from_defaults"
+    ],
+    [
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    18,
+    [
+     "OpenAIEmbedding",
+     "VectorStoreIndex",
+     "from_documents"
+    ],
+    [
+     "Build index / generate embeddings using OpenAI embedding model"
+    ]
+   ],
+   [
+    20,
+    [
+     "GoogleGenAI",
+     "as_query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    21,
+    [
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    23,
+    [
+     "Document"
+    ],
+    [
+     "Convert the chunks to Document objects so the LangChain framework can process them."
+    ]
+   ],
+   [
+    25,
+    [
+     "Chroma",
+     "OpenAIEmbeddings",
+     "from_documents"
+    ],
+    [
+     "Add the documents to chroma DB and create Index / embeddings"
+    ]
+   ],
+   [
+    27,
+    [
+     "ChatGoogleGenerativeAI"
+    ],
+    [
+     "Initializing the LLM model"
+    ]
+   ],
+   [
+    28,
+    [
+     "RetrievalQA",
+     "as_retriever",
+     "chroma_db",
+     "from_chain_type"
+    ],
+    [
+     "Define a RetrievalQA chain that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ]
+  ],
+  "notebooks/05-Improve_Prompts_+_Add_Source.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    6,
+    [
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    8,
+    [
+     "PersistentClient",
+     "chroma_client",
+     "create_collection"
+    ],
+    [
+     "create client and a new collection",
+     "chromadb.EphemeralClient saves data in-memory."
+    ]
+   ],
+   [
+    9,
+    [
+     "ChromaVectorStore"
+    ],
+    [
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    17,
+    [
+     "Document"
+    ],
+    [
+     "Convert the chunks to Document objects so the LlamaIndex framework can process them."
+    ]
+   ],
+   [
+    21,
+    [
+     "TokenTextSplitter"
+    ],
+    [
+     "Define the splitter object that split the text into segments with 512 tokens,",
+     "with a 128 overlap between the segments."
+    ]
+   ],
+   [
+    22,
+    [
+     "IngestionPipeline",
+     "OpenAIEmbedding"
+    ],
+    [
+     "Create the pipeline to apply the transformation (splitting and embedding) on each chunk,",
+     "and store the transformed text in the chroma vector store.",
+     "Run the transformation pipeline."
+    ]
+   ],
+   [
+    24,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    25,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    26,
+    [
+     "GenerateContentConfig",
+     "GoogleGenAI",
+     "ThinkingConfig",
+     "as_query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    27,
+    [
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    32,
+    [
+     "as_query_engine"
+    ],
+    []
+   ],
+   [
+    33,
+    [
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    37,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    []
+   ]
+  ],
+  "notebooks/06-Evaluate_RAG.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    6,
+    [
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    8,
+    [
+     "PersistentClient",
+     "chroma_client",
+     "create_collection"
+    ],
+    [
+     "create client and a new collection",
+     "chromadb.EphemeralClient saves data in-memory."
+    ]
+   ],
+   [
+    9,
+    [
+     "ChromaVectorStore"
+    ],
+    [
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    17,
+    [
+     "Document"
+    ],
+    [
+     "Convert the chunks to Document objects so the LlamaIndex framework can process them.",
+     "By default, the node/chunks ids are set to random uuids. To ensure same id's per run, we manually se"
+    ]
+   ],
+   [
+    20,
+    [
+     "TokenTextSplitter",
+     "unique_identifier"
+    ],
+    []
+   ],
+   [
+    21,
+    [
+     "IngestionPipeline",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    24,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create your index"
+    ]
+   ],
+   [
+    25,
+    [
+     "GenerateContentConfig",
+     "GoogleGenAI",
+     "ThinkingConfig",
+     "as_query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    26,
+    [
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    31,
+    [
+     "EmbeddingQAFinetuneDataset",
+     "GoogleGenAI",
+     "generate_question_context_pairs",
+     "get_content",
+     "node_dict",
+     "qa_generate_prompt_tmpl",
+     "rag_eval_dataset",
+     "save_json"
+    ],
+    [
+     "Free Tier-Gemini API key",
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer.",
+     "Save the dataset as a json file for later use"
+    ]
+   ],
+   [
+    33,
+    [
+     "EmbeddingQAFinetuneDataset",
+     "from_json"
+    ],
+    [
+     "We can also load the dataset from a previously saved json file."
+    ]
+   ],
+   [
+    35,
+    [
+     "DataFrame",
+     "full_df",
+     "hit_rate",
+     "metric_dicts"
+    ],
+    []
+   ],
+   [
+    36,
+    [
+     "RetrieverEvaluator",
+     "aevaluate_dataset",
+     "as_retriever",
+     "display_results_retriever",
+     "from_metric_names",
+     "retriever_evaluator"
+    ],
+    [
+     "We can evaluate the retievers with different top_k values."
+    ]
+   ],
+   [
+    38,
+    [
+     "BatchEvalRunner",
+     "FaithfulnessEvaluator",
+     "OpenAI",
+     "RelevancyEvaluator",
+     "VectorStoreIndex",
+     "aevaluate_queries",
+     "as_query_engine",
+     "from_vector_store",
+     "rag_eval_dataset"
+    ],
+    [
+     "Create your index",
+     "Define an LLM as a judge",
+     "Initiate the faithfulnes and relevancy evaluator objects",
+     "Extract the questions from the dataset",
+     "Limit to first 10 question to save time (!!remove this line in production!!)",
+     "The batch evaluator runs the evaluation in batches",
+     "Define a for-loop to try different `similarity_top_k` values",
+     "Set query engine with different number of returned chunks",
+     "Run the evaluation",
+     "Printing the results"
+    ]
+   ],
+   [
+    41,
+    [
+     "CorrectnessEvaluator"
+    ],
+    []
+   ]
+  ],
+  "notebooks/07-RAG_Improve_Chunking.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    10,
+    [
+     "PersistentClient",
+     "chroma_client",
+     "create_collection"
+    ],
+    [
+     "create client and a new collection",
+     "chromadb.EphemeralClient saves data in-memory."
+    ]
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore"
+    ],
+    [
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    19,
+    [
+     "Document"
+    ],
+    [
+     "Convert the chunks to Document objects so the LlamaIndex framework can process them."
+    ]
+   ],
+   [
+    21,
+    [
+     "TokenTextSplitter"
+    ],
+    [
+     "Define the splitter object that split the text into segments with 512 tokens,",
+     "with a 128 overlap between the segments."
+    ]
+   ],
+   [
+    22,
+    [
+     "IngestionPipeline",
+     "KeywordExtractor",
+     "OpenAIEmbedding",
+     "QuestionsAnsweredExtractor",
+     "SummaryExtractor"
+    ],
+    [
+     "Create the pipeline to apply the transformation on each chunk,",
+     "and store the transformed text in the chroma vector store.",
+     "Run the transformation pipeline."
+    ]
+   ],
+   [
+    28,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    29,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    31,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    35,
+    [
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    41,
+    [
+     "Document"
+    ],
+    []
+   ],
+   [
+    42,
+    [
+     "IngestionPipeline",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    43,
+    [
+     "VectorStoreIndex",
+     "as_query_engine",
+     "index_no_metadata"
+    ],
+    []
+   ],
+   [
+    44,
+    [
+     "query_engine_no_metadata"
+    ],
+    []
+   ],
+   [
+    48,
+    [
+     "generate_question_context_pairs",
+     "rag_eval_dataset",
+     "save_json"
+    ],
+    [
+     "Create questions for each segment. These questions will be used to",
+     "assess whether the retriever can accurately identify and return the",
+     "corresponding segment when queried.",
+     "We can save the evaluation dataset as a json file for later use."
+    ]
+   ],
+   [
+    51,
+    [
+     "DataFrame",
+     "full_df",
+     "hit_rate",
+     "metric_dicts"
+    ],
+    [
+     "A simple function to show the evaluation result."
+    ]
+   ],
+   [
+    52,
+    [
+     "RetrieverEvaluator",
+     "aevaluate_dataset",
+     "as_retriever",
+     "display_results_retriever",
+     "from_metric_names",
+     "retriever_evaluator"
+    ],
+    [
+     "We can evaluate the retievers with different top_k values."
+    ]
+   ],
+   [
+    53,
+    [
+     "BatchEvalRunner",
+     "FaithfulnessEvaluator",
+     "OpenAI",
+     "RelevancyEvaluator",
+     "aevaluate_queries",
+     "as_query_engine",
+     "rag_eval_dataset"
+    ],
+    [
+     "Set Faithfulness and Relevancy evaluators",
+     "While we use GPT 5 to answer questions, we can use GPT4 to evaluate the answers.",
+     "Run evaluation"
+    ]
+   ]
+  ],
+  "notebooks/08-Finetune_Embedding.ipynb": [
+   [
+    6,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "Document",
+     "create_docs_from_list"
+    ],
+    []
+   ],
+   [
+    13,
+    [
+     "SimpleNodeParser",
+     "from_defaults",
+     "get_nodes_from_documents"
+    ],
+    [
+     "Now use the parser"
+    ]
+   ],
+   [
+    18,
+    [
+     "EmbeddingQAFinetuneDataset",
+     "from_json",
+     "snapshot_download"
+    ],
+    [
+     "Load the pre-generated questions json files."
+    ]
+   ],
+   [
+    20,
+    [
+     "resolve_embed_model"
+    ],
+    [
+     "Load an existing embedding model with a adapter layer on top."
+    ]
+   ],
+   [
+    21,
+    [
+     "EmbeddingAdapterFinetuneEngine"
+    ],
+    [
+     "Finetune the adapter"
+    ]
+   ],
+   [
+    22,
+    [
+     "finetune_engine"
+    ],
+    [
+     "Initiate the Finetuning process"
+    ]
+   ],
+   [
+    23,
+    [
+     "finetune_engine",
+     "get_finetuned_model"
+    ],
+    [
+     "Or, import model from the directory whenever required.",
+     "from llama_index.core.embeddings import LinearAdapterEmbeddingModel",
+     "embed_model = LinearAdapterEmbeddingModel(base_embed_model, \"model_output_test\")"
+    ]
+   ],
+   [
+    26,
+    [
+     "EmbeddingAdapterFinetuneEngine",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    27,
+    [
+     "get_finetuned_model",
+     "openai_finetune_engine"
+    ],
+    []
+   ],
+   [
+    31,
+    [
+     "TextNode",
+     "VectorStoreIndex",
+     "as_retriever",
+     "eval_results",
+     "retrieved_ids"
+    ],
+    [
+     "Chunking the documents and generating embeddings",
+     "Define a retriever to answer the questions",
+     "Look into each response sources to see if the chunk that contains the answer is retrieved."
+    ]
+   ],
+   [
+    33,
+    [
+     "OpenAIEmbedding"
+    ],
+    [
+     "Load the OpenAI Ada model and evaluate it."
+    ]
+   ],
+   [
+    34,
+    [
+     "DataFrame",
+     "df_openai",
+     "is_hit",
+     "reciprocal_rank"
+    ],
+    []
+   ],
+   [
+    36,
+    [
+     "AdapterEmbeddingModel"
+    ],
+    []
+   ],
+   [
+    37,
+    [
+     "DataFrame",
+     "df_openai_ft",
+     "is_hit",
+     "reciprocal_rank"
+    ],
+    []
+   ],
+   [
+    39,
+    [
+     "resolve_embed_model"
+    ],
+    [
+     "Load the Base model without fine-tuning"
+    ]
+   ],
+   [
+    40,
+    [
+     "DataFrame",
+     "df_bge",
+     "is_hit",
+     "reciprocal_rank"
+    ],
+    []
+   ],
+   [
+    42,
+    [
+     "AdapterEmbeddingModel"
+    ],
+    [
+     "Load the Fine-tuned model."
+    ]
+   ],
+   [
+    43,
+    [
+     "DataFrame",
+     "df_finetuned",
+     "is_hit",
+     "reciprocal_rank"
+    ],
+    []
+   ]
+  ],
+  "notebooks/10-Adding_Reranking.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "VectorStoreIndex",
+     "from_vector_store",
+     "get_or_create_collection"
+    ],
+    [
+     "Create the vector index"
+    ]
+   ],
+   [
+    13,
+    [
+     "CohereRerank"
+    ],
+    [
+     "Define the Cohere Reranking object to return only the first two highest ranking chunks."
+    ]
+   ],
+   [
+    14,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define the ServiceCotext object to tie the LLM for generating final answer,",
+     "and the embedding model to help with retrieving related nodes.",
+     "The `node_postprocessors` function will be applied to the retrieved nodes."
+    ]
+   ],
+   [
+    18,
+    [
+     "EmbeddingQAFinetuneDataset",
+     "from_json",
+     "hf_hub_download"
+    ],
+    [
+     "Download the evaluation dataset"
+    ]
+   ],
+   [
+    19,
+    [
+     "DataFrame",
+     "full_df",
+     "hit_rate",
+     "metric_dicts"
+    ],
+    [
+     "A simple function to show the evaluation result."
+    ]
+   ],
+   [
+    20,
+    [
+     "RetrieverEvaluator",
+     "aevaluate_dataset",
+     "as_retriever",
+     "display_results_retriever",
+     "from_metric_names",
+     "retriever_evaluator"
+    ],
+    [
+     "We can evaluate the retievers with different top_k values."
+    ]
+   ]
+  ],
+  "notebooks/11-Adding_Hybrid_Search.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    12,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "VectorStoreIndex",
+     "from_vector_store",
+     "get_collection"
+    ],
+    [
+     "Load the vector store from the local storage.",
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    14,
+    [
+     "as_retriever",
+     "retrieve_all_nodes_from_vector_index",
+     "vector_index",
+     "vector_retriever"
+    ],
+    [
+     "Set similarity_top_k to a large number to retrieve all the nodes",
+     "Retrieve all nodes"
+    ]
+   ],
+   [
+    15,
+    [
+     "SimpleKeywordTableIndex"
+    ],
+    [
+     "Define the KeywordTable mIndex using all the nodes."
+    ]
+   ],
+   [
+    17,
+    [
+     "__init__",
+     "_keyword_retriever",
+     "_vector_retriever",
+     "node_ids_added"
+    ],
+    []
+   ],
+   [
+    19,
+    [
+     "HybridRetriever",
+     "KeywordTableSimpleRetriever",
+     "RetrieverQueryEngine",
+     "VectorIndexRetriever",
+     "get_response_synthesizer",
+     "hybrid_query_engine"
+    ],
+    [
+     "Create hybrid query engine",
+     "Test the query engine"
+    ]
+   ],
+   [
+    20,
+    [
+     "RetrieverQueryEngine",
+     "VectorIndexRetriever",
+     "vector_query_engine"
+    ],
+    [
+     "Create vector query engine",
+     "Test the query engine"
+    ]
+   ],
+   [
+    24,
+    [
+     "EmbeddingQAFinetuneDataset",
+     "from_json",
+     "hf_hub_download"
+    ],
+    [
+     "Download the evaluation dataset"
+    ]
+   ],
+   [
+    25,
+    [
+     "DataFrame",
+     "full_df",
+     "hit_rate",
+     "metric_dicts"
+    ],
+    [
+     "A simple function to show the evaluation result."
+    ]
+   ],
+   [
+    26,
+    [
+     "HybridRetriever",
+     "KeywordTableSimpleRetriever",
+     "RetrieverEvaluator",
+     "VectorIndexRetriever",
+     "aevaluate_dataset",
+     "from_eval_results_to_dataframe",
+     "from_metric_names",
+     "retriever_evaluator"
+    ],
+    [
+     "We can evaluate the retievers with different top_k values.",
+     "Evaluate hybrid retriever",
+     "Evaluate vector retriever"
+    ]
+   ]
+  ],
+  "notebooks/12-Improve_Query.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "VectorStoreIndex",
+     "from_vector_store",
+     "get_or_create_collection"
+    ],
+    [
+     "Create the vector index"
+    ]
+   ],
+   [
+    14,
+    [
+     "StepDecomposeQueryTransform"
+    ],
+    []
+   ],
+   [
+    15,
+    [
+     "MultiStepQueryEngine",
+     "as_query_engine",
+     "vector_index"
+    ],
+    [
+     "Multi Step Query Engine"
+    ]
+   ],
+   [
+    18,
+    [
+     "as_query_engine",
+     "query_engine",
+     "vector_index"
+    ],
+    [
+     "Default query engine"
+    ]
+   ],
+   [
+    21,
+    [
+     "multi_step_query_engine"
+    ],
+    []
+   ],
+   [
+    25,
+    [
+     "GoogleGenAI",
+     "MultiStepQueryEngine",
+     "StepDecomposeQueryTransform",
+     "as_query_engine",
+     "vector_index"
+    ],
+    []
+   ],
+   [
+    26,
+    [
+     "query_engine_gemini"
+    ],
+    []
+   ],
+   [
+    31,
+    [
+     "LLMQuestionGenerator",
+     "OpenAI",
+     "QueryEngineTool",
+     "SubQuestionQueryEngine",
+     "ToolMetadata",
+     "as_query_engine",
+     "from_defaults",
+     "sub_question_engine",
+     "vector_index"
+    ],
+    []
+   ],
+   [
+    34,
+    [
+     "as_query_engine",
+     "vector_index"
+    ],
+    []
+   ],
+   [
+    35,
+    [
+     "HyDEQueryTransform",
+     "TransformQueryEngine"
+    ],
+    []
+   ],
+   [
+    36,
+    [
+     "hyde_query_engine"
+    ],
+    []
+   ]
+  ],
+  "notebooks/13-Adding_Router.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "hf_hub_download"
+    ],
+    [
+     "Downloading Vector store from Hugging face hub"
+    ]
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "VectorStoreIndex",
+     "from_vector_store",
+     "get_or_create_collection"
+    ],
+    [
+     "Create your index"
+    ]
+   ],
+   [
+    12,
+    [
+     "ai_tutor_knowledge_query_engine",
+     "as_query_engine",
+     "vector_index"
+    ],
+    [
+     "Query Engine"
+    ]
+   ],
+   [
+    16,
+    [
+     "Path",
+     "data_path",
+     "raise_for_status"
+    ],
+    [
+     "Set up headers with User-Agent (REQUIRED by Wikipedia API)",
+     "Make the request with headers",
+     "Check if request was successful",
+     "Extract the page content"
+    ]
+   ],
+   [
+    17,
+    [
+     "KeywordExtractor",
+     "OpenAIEmbedding",
+     "QuestionsAnsweredExtractor",
+     "SimpleDirectoryReader",
+     "SummaryExtractor",
+     "TokenTextSplitter",
+     "VectorStoreIndex",
+     "as_query_engine",
+     "from_documents",
+     "llm_data_wiki",
+     "llm_index",
+     "load_data"
+    ],
+    [
+     "Assuming you have prepared a directory for llm data"
+    ]
+   ],
+   [
+    18,
+    [
+     "LLMSingleSelector",
+     "QueryEngineTool",
+     "RouterQueryEngine",
+     "from_defaults"
+    ],
+    [
+     "initialize tools",
+     "initialize router query engine (single selection, pydantic)"
+    ]
+   ],
+   [
+    19,
+    [
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    21,
+    [
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    25,
+    [
+     "FunctionAgent",
+     "OpenAI"
+    ],
+    [
+     "Initialize the LLM",
+     "Create the FunctionAgent",
+     "Run the agent queries"
+    ]
+   ],
+   [
+    26,
+    [
+     "run_agent"
+    ],
+    [
+     "Execute the async function"
+    ]
+   ],
+   [
+    27,
+    [
+     "run_agent"
+    ],
+    [
+     "Execute the async function"
+    ]
+   ],
+   [
+    28,
+    [
+     "run_agent"
+    ],
+    [
+     "Execute the async function"
+    ]
+   ],
+   [
+    30,
+    [
+     "FunctionAgent",
+     "GoogleGenAI",
+     "OpenAI",
+     "OpenAIEmbedding",
+     "QueryEngineTool",
+     "as_query_engine",
+     "from_defaults",
+     "vector_index"
+    ],
+    [
+     "initialize LLMs",
+     "define query engines",
+     "define tools for LLM",
+     "Create the FunctionAgent",
+     "Run the agent queries"
+    ]
+   ],
+   [
+    31,
+    [
+     "run_agent"
+    ],
+    [
+     "Execute the async function"
+    ]
+   ],
+   [
+    32,
+    [
+     "run_agent"
+    ],
+    []
+   ]
+  ],
+  "notebooks/14-Adding_Chat.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "hf_hub_download"
+    ],
+    [
+     "Downloading Vector store from Hugging face hub"
+    ]
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "VectorStoreIndex",
+     "from_vector_store",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    15,
+    [
+     "as_chat_engine",
+     "vector_index"
+    ],
+    [
+     "define the chat_engine by using the index"
+    ]
+   ],
+   [
+    16,
+    [
+     "chat_engine",
+     "display_res"
+    ],
+    [
+     "First Question:"
+    ]
+   ],
+   [
+    17,
+    [
+     "chat_engine",
+     "display_res"
+    ],
+    [
+     "Second Question:"
+    ]
+   ],
+   [
+    18,
+    [
+     "chat_engine",
+     "display_res"
+    ],
+    [
+     "Third Question: (check if it can recall previous interactions)"
+    ]
+   ],
+   [
+    19,
+    [
+     "chat_engine"
+    ],
+    [
+     "Reset the session to clear the memory"
+    ]
+   ],
+   [
+    20,
+    [
+     "chat_engine",
+     "display_res"
+    ],
+    [
+     "Fourth Question: (don't recall the previous interactions.)"
+    ]
+   ],
+   [
+    22,
+    [
+     "chat_engine",
+     "print_response_stream",
+     "stream_chat",
+     "streaming_response"
+    ],
+    [
+     "Stream the words as soon as they are available instead of waiting for the model to finish generation"
+    ]
+   ],
+   [
+    25,
+    [
+     "OpenAI"
+    ],
+    [
+     "Define GPT-5 model that will be used by the chat_engine to improve the query."
+    ]
+   ],
+   [
+    26,
+    [
+     "as_chat_engine",
+     "vector_index"
+    ],
+    []
+   ],
+   [
+    27,
+    [
+     "chat_engine",
+     "display_res"
+    ],
+    []
+   ],
+   [
+    29,
+    [
+     "Context",
+     "QueryEngineTool",
+     "ReActAgent",
+     "as_query_engine",
+     "from_defaults",
+     "vector_index"
+    ],
+    [
+     "context to hold this session/state"
+    ]
+   ]
+  ],
+  "notebooks/15-Use_OpenSource_Models.ipynb": [
+   [
+    4,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Set environment variables for the API keys",
+     "os.environ[\"OPENAI_API_KEY\"] = \"<YOUR_API_KEY>\"",
+     "os.environ[\"TOGETHER_AI_API_TOKEN\"] = \"<YOUR_API_KEY>\"",
+     "os.environ[\"GOOGLE_API_KEY\"] = \"<YOUR_API_KEY>\"",
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    6,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "chroma_client",
+     "get_or_create_collection"
+    ],
+    [
+     "create vector store"
+    ]
+   ],
+   [
+    12,
+    [
+     "Document",
+     "HuggingFaceEmbedding",
+     "IngestionPipeline",
+     "TokenTextSplitter"
+    ],
+    [
+     "Convert the chunks to Document objects so the LlamaIndex framework can process them.",
+     "Define the splitter object that split the text into segments with 512 tokens,",
+     "with a 128 overlap between the segments.",
+     "Create the pipeline to apply the transformation on each chunk,",
+     "and store the transformed text in the chroma vector store."
+    ]
+   ],
+   [
+    14,
+    [
+     "TogetherLLM",
+     "VectorStoreIndex",
+     "as_query_engine",
+     "from_vector_store"
+    ],
+    [
+     "Use the Together AI service to access the Llama chat model",
+     "create index from vector store",
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    16,
+    [
+     "query_engine"
+    ],
+    [
+     "'Llama 2 is available in four different model sizes: 7 billion, 13 billion, 34 billion, and 70 billi"
+    ]
+   ],
+   [
+    19,
+    [
+     "OpenAI",
+     "generate_question_context_pairs",
+     "rag_eval_dataset",
+     "save_json"
+    ],
+    [
+     "Create questions for each segment. These questions will be used to",
+     "assess whether the retriever can accurately identify and return the",
+     "corresponding segment when queried.",
+     "We can save the evaluation dataset as a json file for later use."
+    ]
+   ],
+   [
+    21,
+    [
+     "EmbeddingQAFinetuneDataset",
+     "from_json"
+    ],
+    []
+   ],
+   [
+    22,
+    [
+     "BatchEvalRunner",
+     "FaithfulnessEvaluator",
+     "RelevancyEvaluator",
+     "RetrieverEvaluator",
+     "aevaluate_dataset",
+     "aevaluate_queries",
+     "as_query_engine",
+     "as_retriever",
+     "from_metric_names",
+     "rag_eval_dataset",
+     "retriever_evaluator"
+    ],
+    [
+     "------------------- MRR and Hit Rate -------------------",
+     "Get MRR and Hit Rate",
+     "Collect the evaluation results",
+     "------------------- Faithfulness and Relevancy -------------------",
+     "Extract the questions from the dataset",
+     "Initiate the faithfulnes and relevancy evaluator objects",
+     "The batch evaluator runs the evaluation in batches",
+     "Get faithfulness and relevancy scores"
+    ]
+   ],
+   [
+    23,
+    [
+     "OpenAI",
+     "run_evaluation"
+    ],
+    [
+     "We evaluate the retrievers with different top_k values."
+    ]
+   ],
+   [
+    25,
+    [
+     "OpenAI",
+     "run_evaluation"
+    ],
+    [
+     "Use GPT-5-mini as the LLM model",
+     "run evaluation with GPT-5"
+    ]
+   ],
+   [
+    30,
+    [
+     "AI",
+     "Llama",
+     "Scout",
+     "Time",
+     "Together",
+     "TogetherLLM"
+    ],
+    []
+   ],
+   [
+    31,
+    [
+     "GPT",
+     "Mini",
+     "OpenAI",
+     "Time"
+    ],
+    []
+   ],
+   [
+    32,
+    [
+     "Flash",
+     "Gemini",
+     "GenerateContentConfig",
+     "GoogleGenAI",
+     "ThinkingConfig",
+     "Time"
+    ],
+    []
+   ]
+  ],
+  "notebooks/17-Using_LLMs_to_rank_chunks_as_the_Judge.ipynb": [
+   [
+    6,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    12,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    13,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    16,
+    [
+     "RankGPTRerank"
+    ],
+    []
+   ],
+   [
+    17,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer.",
+     "The `node_postprocessors` function will be applied to the retrieved nodes."
+    ]
+   ],
+   [
+    23,
+    [
+     "OpenAI",
+     "PromptTemplate",
+     "QUERY",
+     "structured_predict"
+    ],
+    [
+     "The model's output template",
+     "Prepare the nodes and wrap them in <NODE></NODE> identifier, as well as the query",
+     "Define the prompt template",
+     "Define the an instance of GPT-5 mini and send the request"
+    ]
+   ],
+   [
+    26,
+    [
+     "final_nodes"
+    ],
+    [
+     "top_nodes = [sorted_scores[i][0] for i in range(3)]"
+    ]
+   ],
+   [
+    27,
+    [
+     "OpenaiAsJudgePostprocessor"
+    ],
+    []
+   ],
+   [
+    29,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer.",
+     "The `node_postprocessors` function will be applied to the retrieved nodes."
+    ]
+   ]
+  ],
+  "notebooks/Advanced_Retriever.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "GoogleGenAI",
+     "OpenAIEmbedding"
+    ],
+    [
+     "Settings.llm = OpenAI(model=\"gpt-5-mini\")"
+    ]
+   ],
+   [
+    10,
+    [
+     "PersistentClient",
+     "chroma_client",
+     "create_collection"
+    ],
+    [
+     "create client and a new collection",
+     "chromadb.EphemeralClient saves data in-memory."
+    ]
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore",
+     "StorageContext",
+     "from_defaults"
+    ],
+    [
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    14,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    18,
+    [
+     "Document",
+     "create_docs_from_list"
+    ],
+    []
+   ],
+   [
+    20,
+    [
+     "SentenceWindowNodeParser",
+     "from_defaults"
+    ],
+    [
+     "create the sentence window node parser"
+    ]
+   ],
+   [
+    21,
+    [
+     "get_nodes_from_documents",
+     "node_parser"
+    ],
+    []
+   ],
+   [
+    25,
+    [
+     "VectorStoreIndex"
+    ],
+    [
+     "Add the documents to the database and create Index / embeddings"
+    ]
+   ],
+   [
+    32,
+    [
+     "MetadataReplacementPostProcessor",
+     "as_query_engine"
+    ],
+    [
+     "the target key defaults to `window` to match the node_parser's default"
+    ]
+   ],
+   [
+    33,
+    [
+     "query_engine"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Agents_with_OpenAI_Assistants.ipynb": [
+   [
+    5,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    8,
+    [
+     "create_and_poll"
+    ],
+    []
+   ],
+   [
+    13,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    14,
+    [
+     "file_batches",
+     "upload_and_poll",
+     "vector_stores"
+    ],
+    [
+     "Create a vector store caled \"Financial Statements\"",
+     "Ready the files for upload to OpenAI",
+     "Use the upload and poll SDK helper to upload the files, add them to the vector store,",
+     "and poll the status of the file batch for completion.",
+     "You can print the status and the file counts of the batch to see the result of this operation."
+    ]
+   ],
+   [
+    17,
+    [
+     "create_and_poll"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Agents_with_OpenAI_Response_API.ipynb": [
+   [
+    5,
+    [
+     "OpenAI"
+    ],
+    [
+     "Create a conversation for persistent context (optional)",
+     "Single API call with built-in code interpreter"
+    ]
+   ],
+   [
+    8,
+    [
+     "OpenAI"
+    ],
+    [
+     "Download PDF",
+     "Upload file"
+    ]
+   ],
+   [
+    9,
+    [
+     "vector_stores"
+    ],
+    [
+     "Create vector store",
+     "Add file to vector store",
+     "Wait for processing"
+    ]
+   ],
+   [
+    13,
+    [
+     "OpenAI"
+    ],
+    [
+     "The response contains a list of file metadata objects, including id and filename",
+     "This permanently removes the file from your assistant files",
+     "Poll the list endpoint until the file no longer appears"
+    ]
+   ]
+  ],
+  "notebooks/Audio_and_Realtime.ipynb": [
+   [
+    6,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    8,
+    [
+     "hf_hub_download"
+    ],
+    [
+     "Download knowledge base"
+    ]
+   ],
+   [
+    9,
+    [
+     "ZipFile",
+     "zip_ref"
+    ],
+    [
+     "Extract the zip file"
+    ]
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "VectorStoreIndex",
+     "as_retriever",
+     "from_vector_store",
+     "get_collection",
+     "vector_index"
+    ],
+    [
+     "Load the vector store from the local storage",
+     "Create the index based on the vector store",
+     "Create retriever"
+    ]
+   ],
+   [
+    12,
+    [
+     "vector_retriever"
+    ],
+    [
+     "Test the retriever with a query"
+    ]
+   ],
+   [
+    15,
+    [
+     "InputStream",
+     "NamedTemporaryFile",
+     "audio_data",
+     "is_pressed"
+    ],
+    [
+     "Define a callback function to capture audio data",
+     "Open audio input stream and start recording",
+     "Save the audio to a temporary file"
+    ]
+   ],
+   [
+    16,
+    [
+     "OpenAI",
+     "audio_file",
+     "openai_client"
+    ],
+    [
+     "Initialize OpenAI API client",
+     "Read the temp file and encode as base64",
+     "Send to OpenAI API"
+    ]
+   ],
+   [
+    17,
+    [
+     "audio_array"
+    ],
+    [
+     "Convert PCM bytes to numpy array",
+     "Convert to float32 and normalize",
+     "Play using sounddevice",
+     "Fallback: save to file"
+    ]
+   ],
+   [
+    18,
+    [
+     "play_sound",
+     "print_exc",
+     "record_audio",
+     "send_audio_to_llm"
+    ],
+    [
+     "Record audio until the we presses 'q'",
+     "Print transcription result",
+     "Play the audio response"
+    ]
+   ],
+   [
+    21,
+    [
+     "PyAudio",
+     "get_format_from_width",
+     "pcm_queue",
+     "stop_stream"
+    ],
+    [
+     "Open a blocking stream",
+     "Read data from the queue and write to the stream",
+     "Clean up"
+    ]
+   ],
+   [
+    22,
+    [
+     "Queue",
+     "Thread",
+     "pcm_queue",
+     "playback_thread"
+    ],
+    [
+     "Start the playback thread"
+    ]
+   ],
+   [
+    23,
+    [
+     "audio_file",
+     "openai_client",
+     "play_sound_and_print_transcript"
+    ],
+    [
+     "Get response from GPT4o (i.e. a stream of chunks of audio)",
+     "Prepare messages",
+     "Get streaming response from the LLM",
+     "Play the audio response and print the transcript"
+    ]
+   ],
+   [
+    25,
+    [
+     "context_text",
+     "vector_retriever"
+    ],
+    [
+     "This function will be used as tool for the LLM to retrieve resources"
+    ]
+   ],
+   [
+    27,
+    [
+     "Answer",
+     "nAlways",
+     "nBe",
+     "nIf",
+     "nLeverage",
+     "nSpeak",
+     "nYou",
+     "retrieve_resources"
+    ],
+    []
+   ],
+   [
+    28,
+    [
+     "audio_file",
+     "openai_client"
+    ],
+    [
+     "Read the temp file and encode as base64",
+     "Define the messages to send to the LLM",
+     "Send to OpenAI API"
+    ]
+   ],
+   [
+    29,
+    [
+     "send_audio_to_llm"
+    ],
+    []
+   ],
+   [
+    30,
+    [
+     "to_dict"
+    ],
+    [
+     "Show the response (spoiler: it's a function call)"
+    ]
+   ],
+   [
+    31,
+    [
+     "openai_client",
+     "retrieve_resources"
+    ],
+    []
+   ],
+   [
+    33,
+    [
+     "manage_tool_call",
+     "play_sound_and_print_transcript",
+     "record_audio",
+     "send_audio_to_llm"
+    ],
+    [
+     "1. Record audio until the user presses 'q'",
+     "2. Send audio to GPT4o",
+     "3. Manage tool call",
+     "NB: We're assuming that the first LLM response is always a tool call!",
+     "4. Play final response"
+    ]
+   ]
+  ],
+  "notebooks/Basic_Agent_Example.ipynb": [
+   [
+    7,
+    [
+     "DDGS"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "add_agent_steps_in_memory",
+     "get_agent_prompt"
+    ],
+    []
+   ],
+   [
+    12,
+    [
+     "Agent",
+     "OpenAI"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Building_Our_AI_Tutor_System_Prompt.ipynb": [
+   [
+    6,
+    [
+     "OpenAI"
+    ],
+    [
+     "Defining the \"client\" object that enables",
+     "us to connect to OpenAI API endpoints."
+    ]
+   ],
+   [
+    13,
+    [
+     "output_text"
+    ],
+    []
+   ],
+   [
+    15,
+    [
+     "output_text"
+    ],
+    []
+   ],
+   [
+    16,
+    [
+     "output_text"
+    ],
+    []
+   ],
+   [
+    17,
+    [
+     "output_text"
+    ],
+    []
+   ],
+   [
+    19,
+    [
+     "output_text"
+    ],
+    []
+   ],
+   [
+    20,
+    [
+     "output_text"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Cohere_Better_Embedding_Model.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "CohereEmbedding",
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    10,
+    [
+     "PersistentClient",
+     "chroma_client",
+     "create_collection"
+    ],
+    [
+     "create a client and a new collection",
+     "chromadb.EphemeralClient saves data in-memory."
+    ]
+   ],
+   [
+    11,
+    [
+     "ChromaVectorStore"
+    ],
+    [
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    18,
+    [
+     "Document"
+    ],
+    [
+     "Convert the chunks to Document objects so the LlamaIndex framework can process them."
+    ]
+   ],
+   [
+    20,
+    [
+     "TokenTextSplitter"
+    ],
+    [
+     "Define the splitter object that split the text into segments with 512 tokens,",
+     "with a 128 overlap between the segments."
+    ]
+   ],
+   [
+    22,
+    [
+     "CohereEmbedding",
+     "IngestionPipeline",
+     "KeywordExtractor",
+     "QuestionsAnsweredExtractor",
+     "SummaryExtractor"
+    ],
+    [
+     "Create the pipeline to apply the transformation on each chunk,",
+     "and store the transformed text in the chroma vector store.",
+     "Run the transformation pipeline."
+    ]
+   ],
+   [
+    28,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    29,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    31,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    35,
+    [
+     "OpenAI",
+     "generate_question_context_pairs",
+     "rag_eval_dataset",
+     "save_json"
+    ],
+    [
+     "Create questions for each segment. These questions will be used to",
+     "assess whether the retriever can accurately identify and return the",
+     "corresponding segment when queried.",
+     "We can save the evaluation dataset as a json file for later use."
+    ]
+   ],
+   [
+    37,
+    [
+     "DataFrame",
+     "full_df",
+     "hit_rate",
+     "metric_dicts"
+    ],
+    [
+     "A simple function to show the evaluation result."
+    ]
+   ],
+   [
+    38,
+    [
+     "RetrieverEvaluator",
+     "aevaluate_dataset",
+     "as_retriever",
+     "display_results_retriever",
+     "from_metric_names",
+     "retriever_evaluator"
+    ],
+    [
+     "We can evaluate the retievers with different top_k values."
+    ]
+   ],
+   [
+    39,
+    [
+     "BatchEvalRunner",
+     "FaithfulnessEvaluator",
+     "OpenAI",
+     "RelevancyEvaluator",
+     "aevaluate_queries",
+     "as_query_engine",
+     "rag_eval_dataset"
+    ],
+    [
+     "Set Faithfulness and Relevancy evaluators",
+     "Run evaluation"
+    ]
+   ]
+  ],
+  "notebooks/Cohere_and_Open_Source_Embedding_Model.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    15,
+    [
+     "Document"
+    ],
+    [
+     "Convert the chunks to Document objects so the LlamaIndex framework can process them."
+    ]
+   ],
+   [
+    18,
+    [
+     "PersistentClient",
+     "chroma_client",
+     "create_collection"
+    ],
+    [
+     "create a client and a new collection",
+     "chromadb.EphemeralClient saves data in-memory."
+    ]
+   ],
+   [
+    19,
+    [
+     "ChromaVectorStore"
+    ],
+    [
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    21,
+    [
+     "TokenTextSplitter"
+    ],
+    [
+     "Define the splitter object that split the text into segments with 512 tokens,",
+     "with a 128 overlap between the segments."
+    ]
+   ],
+   [
+    23,
+    [
+     "CohereEmbedding",
+     "IngestionPipeline",
+     "KeywordExtractor",
+     "OpenAI",
+     "QuestionsAnsweredExtractor",
+     "SummaryExtractor"
+    ],
+    [
+     "Create the pipeline to apply the transformation on each chunk,",
+     "and store the transformed text in the chroma vector store.",
+     "Run the transformation pipeline."
+    ]
+   ],
+   [
+    29,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    30,
+    [
+     "CohereEmbedding",
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Define the Cohere Embedding Model",
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    32,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    36,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "chroma_client_ose",
+     "create_collection"
+    ],
+    [
+     "Open Source Embedding Model Collection",
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    37,
+    [
+     "HuggingFaceEmbedding",
+     "IngestionPipeline",
+     "KeywordExtractor",
+     "OpenAI",
+     "QuestionsAnsweredExtractor",
+     "SummaryExtractor"
+    ],
+    [
+     "Create the pipeline to apply the transformation on each chunk,",
+     "and store the transformed text in the chroma vector store.",
+     "Run the transformation pipeline."
+    ]
+   ],
+   [
+    40,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "db_ose",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    41,
+    [
+     "HuggingFaceEmbedding",
+     "VectorStoreIndex",
+     "as_query_engine",
+     "from_vector_store",
+     "index_ose",
+     "query_engine_ose"
+    ],
+    [
+     "Define the Huggingface Embedding Model",
+     "Create the index based on the vector store.",
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ]
+  ],
+  "notebooks/Crawl_a_Website.ipynb": [
+   [
+    3,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Colab compatibility",
+     "Set API Keys"
+    ]
+   ],
+   [
+    4,
+    [
+     "Article",
+     "pages_content"
+    ],
+    [
+     "Retrieve the Content"
+    ]
+   ],
+   [
+    5,
+    [
+     "Document"
+    ],
+    [
+     "Convert to Document"
+    ]
+   ],
+   [
+    7,
+    [
+     "AsyncWebCrawler",
+     "CrawlerRunConfig",
+     "arun_many",
+     "crawl_sync",
+     "crawl_with_crawl4ai",
+     "data_res",
+     "nest_asyncio",
+     "new_event_loop",
+     "raw_markdown",
+     "run_until_complete"
+    ],
+    [
+     "Synchronous wrapper",
+     "Handle async execution",
+     "Run the crawler",
+     "Print results (same format as before)"
+    ]
+   ],
+   [
+    8,
+    [
+     "Document"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "OpenAI",
+     "OpenAIEmbedding",
+     "SentenceSplitter"
+    ],
+    []
+   ],
+   [
+    10,
+    [
+     "VectorStoreIndex",
+     "as_query_engine",
+     "from_documents"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "query_engine"
+    ],
+    []
+   ]
+  ],
+  "notebooks/DallE_3_and_ElevenLabs.ipynb": [
+   [
+    5,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    8,
+    [
+     "BytesIO",
+     "Image",
+     "raise_for_status"
+    ],
+    [
+     "Fetch the image",
+     "Open the image with Pillow"
+    ]
+   ],
+   [
+    13,
+    [
+     "ElevenLabs"
+    ],
+    []
+   ],
+   [
+    15,
+    [
+     "text_to_speech"
+    ],
+    [
+     "Calling the text_to_speech conversion API with detailed parameters"
+    ]
+   ],
+   [
+    18,
+    [
+     "Audio"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Evaluating_and_Iterating_Prompts.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop in the notebook"
+    ]
+   ],
+   [
+    7,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    10,
+    [
+     "prompt_check_table_new"
+    ],
+    [
+     "using LLM as a Judge to check the format"
+    ]
+   ],
+   [
+    13,
+    [
+     "prompt_check_table_new"
+    ],
+    [
+     "using LLM as a Judge to check the format"
+    ]
+   ],
+   [
+    15,
+    [
+     "prompt_check_company_type"
+    ],
+    [
+     "API Call"
+    ]
+   ]
+  ],
+  "notebooks/Firecrawl_Scraping.ipynb": [
+   [
+    8,
+    [
+     "FireCrawlWebReader",
+     "firecrawl_reader",
+     "load_data"
+    ],
+    [
+     "using firecrawl to crawl a website",
+     "Load documents from a single page URL"
+    ]
+   ],
+   [
+    9,
+    [
+     "SentenceSplitter",
+     "VectorStoreIndex",
+     "as_query_engine",
+     "from_documents"
+    ],
+    [
+     "To increase chunk size globally",
+     "Settings.chunk_size = 2048  # or even larger like 4096",
+     "Settings.chunk_overlap = 200",
+     "node parser with larger chunk size only for this index"
+    ]
+   ],
+   [
+    10,
+    [
+     "query_engine"
+    ],
+    [
+     "Show the retrieved nodes"
+    ]
+   ],
+   [
+    11,
+    [
+     "source_nodes"
+    ],
+    []
+   ],
+   [
+    14,
+    [
+     "DictReader"
+    ],
+    [
+     "Google Sheets file URL (CSV export link)",
+     "Send a GET request to fetch the CSV file",
+     "Check if the request was successful",
+     "Decode the content to a string",
+     "Use the csv.DictReader to read the content as a dictionary"
+    ]
+   ],
+   [
+    16,
+    [
+     "URL"
+    ],
+    [
+     "Filter out rows with missing or empty URLs before sampling"
+    ]
+   ],
+   [
+    19,
+    [
+     "Firecrawl"
+    ],
+    []
+   ],
+   [
+    20,
+    [
+     "ScrapeOptions",
+     "website_dict"
+    ],
+    [
+     "v2 returns a Pydantic object"
+    ]
+   ],
+   [
+    22,
+    [
+     "Document",
+     "csv_data",
+     "scraped_content",
+     "url_response"
+    ],
+    []
+   ],
+   [
+    24,
+    [
+     "OpenAI",
+     "OpenAIEmbedding",
+     "SentenceSplitter"
+    ],
+    []
+   ],
+   [
+    25,
+    [
+     "VectorStoreIndex",
+     "as_query_engine",
+     "from_documents"
+    ],
+    []
+   ],
+   [
+    26,
+    [
+     "Markdown"
+    ],
+    []
+   ],
+   [
+    27,
+    [
+     "display_response",
+     "query_engine"
+    ],
+    [
+     "Show the retrieved nodes"
+    ]
+   ],
+   [
+    28,
+    [
+     "display_response",
+     "query_engine"
+    ],
+    [
+     "Querying not relevant to the crawled websites.",
+     "Show the retrieved nodes"
+    ]
+   ]
+  ],
+  "notebooks/GPT_4o_mini_Fine_Tuning.ipynb": [
+   [
+    4,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    6,
+    [
+     "hf_hub_download"
+    ],
+    [
+     "Downloading Vector store from Hugging face hub"
+    ]
+   ],
+   [
+    8,
+    [
+     "OpenAIEmbedding"
+    ],
+    [
+     "Setup an Embedding Model",
+     "Default Embedding model"
+    ]
+   ],
+   [
+    9,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "VectorStoreIndex",
+     "from_vector_store",
+     "get_or_create_collection"
+    ],
+    [
+     "Create your index",
+     "Create your index"
+    ]
+   ],
+   [
+    11,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    12,
+    [
+     "as_query_engine",
+     "query_engine_0",
+     "vector_index"
+    ],
+    [
+     "Query Engine"
+    ]
+   ],
+   [
+    16,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    17,
+    [
+     "as_query_engine",
+     "query_engine_1",
+     "vector_index"
+    ],
+    [
+     "Query Engine"
+    ]
+   ],
+   [
+    20,
+    [
+     "format_errors"
+    ],
+    [
+     "Format error checks",
+     "https://cookbook.openai.com/examples/chat_finetuning_data_prep"
+    ]
+   ],
+   [
+    21,
+    [
+     "encoding_for_model"
+    ],
+    []
+   ],
+   [
+    22,
+    [
+     "counting_no_tokens",
+     "hf_hub_download",
+     "output_data",
+     "validate_dataset",
+     "write_all"
+    ],
+    [
+     "Validate and analyze the output data"
+    ]
+   ],
+   [
+    23,
+    [
+     "dataset_preparation"
+    ],
+    [
+     "Training Dataset"
+    ]
+   ],
+   [
+    24,
+    [
+     "dataset_preparation"
+    ],
+    [
+     "Evaluation Dataset"
+    ]
+   ],
+   [
+    28,
+    [
+     "OpenAI"
+    ],
+    [
+     "Fine Tuned Model"
+    ]
+   ],
+   [
+    29,
+    [
+     "as_query_engine",
+     "query_engine_2",
+     "vector_index"
+    ],
+    [
+     "Query Engine"
+    ]
+   ],
+   [
+    34,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    38,
+    [
+     "fine_tuning"
+    ],
+    []
+   ],
+   [
+    41,
+    [
+     "fine_tuning"
+    ],
+    [
+     "Retrieve the state of a fine-tune"
+    ]
+   ],
+   [
+    42,
+    [
+     "fine_tuning"
+    ],
+    [
+     "Retrieve the status of a fine-tune"
+    ]
+   ],
+   [
+    43,
+    [
+     "fine_tuning",
+     "list_events"
+    ],
+    []
+   ],
+   [
+    45,
+    [
+     "fine_tuning"
+    ],
+    [
+     "Retrieve the state of a fine-tune"
+    ]
+   ],
+   [
+    46,
+    [
+     "fine_tuning"
+    ],
+    []
+   ]
+  ],
+  "notebooks/GraphRAG_Implementation.ipynb": [
+   [
+    5,
+    [
+     "hf_hub_download"
+    ],
+    [
+     "Input data directory",
+     "Downloading text file from huggingface"
+    ]
+   ],
+   [
+    7,
+    [
+     "YAML",
+     "update_yaml_ruamel"
+    ],
+    [
+     "Navigate to the target location",
+     "Set the new value",
+     "Write back to file"
+    ]
+   ]
+  ],
+  "notebooks/HF_Inference.ipynb": [
+   [
+    8,
+    [
+     "InferenceClient"
+    ],
+    []
+   ],
+   [
+    14,
+    [
+     "InferenceClient",
+     "text_classification"
+    ],
+    []
+   ],
+   [
+    18,
+    [
+     "DPMSolverMultistepScheduler",
+     "StableDiffusionPipeline",
+     "from_config",
+     "from_pretrained"
+    ],
+    [
+     "Use the DPMSolverMultistepScheduler (DPM-Solver++) scheduler here instead"
+    ]
+   ],
+   [
+    23,
+    [
+     "SentenceTransformer"
+    ],
+    []
+   ],
+   [
+    25,
+    [
+     "image_to_text"
+    ],
+    []
+   ],
+   [
+    27,
+    [
+     "Image",
+     "ViTForImageClassification",
+     "ViTImageProcessor",
+     "from_pretrained"
+    ],
+    [
+     "model predicts one of the 1000 ImageNet classes"
+    ]
+   ]
+  ],
+  "notebooks/How_to_make_an_API___Getting_Started.ipynb": [
+   [
+    6,
+    [
+     "FastAPI",
+     "nest_asyncio"
+    ],
+    [
+     "Apply nest_asyncio patch",
+     "Set Up the FastAPI App"
+    ]
+   ]
+  ],
+  "notebooks/How_to_make_an_API___HTTP_Methods.ipynb": [
+   [
+    9,
+    [
+     "FastAPI"
+    ],
+    [
+     "Example data store"
+    ]
+   ],
+   [
+    10,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Apply nest_asyncio to allow the server to run within the notebook",
+     "Start ngrok tunnel",
+     "Start the server"
+    ]
+   ],
+   [
+    17,
+    [
+     "FastAPI",
+     "get_dummy_prediction"
+    ],
+    [
+     "Example data store"
+    ]
+   ],
+   [
+    18,
+    [
+     "Popen"
+    ],
+    [
+     "Start the FastAPI server in a separate process",
+     "Wait for a moment to allow the server to start",
+     "Get the ngrok URL"
+    ]
+   ],
+   [
+    23,
+    [
+     "server_process"
+    ],
+    []
+   ],
+   [
+    26,
+    [
+     "FastAPI",
+     "HTTPException",
+     "get_dummy_prediction"
+    ],
+    [
+     "Example data store"
+    ]
+   ],
+   [
+    27,
+    [
+     "Popen"
+    ],
+    [
+     "Start the FastAPI server in a separate process",
+     "Wait for a moment to allow the server to start",
+     "Start Ngrok tunnel",
+     "Wait for a moment to allow the Ngrok tunnel to start",
+     "Get the ngrok URL"
+    ]
+   ],
+   [
+    29,
+    [
+     "ValueError",
+     "update_response"
+    ],
+    [
+     "Replace with the URL printed by the previous cell",
+     "Check if the prediction ID is returned correctly",
+     "Test the PUT endpoint to update the output of the created prediction"
+    ]
+   ],
+   [
+    31,
+    [
+     "server_process"
+    ],
+    []
+   ],
+   [
+    34,
+    [
+     "FastAPI",
+     "HTTPException",
+     "get_dummy_prediction"
+    ],
+    [
+     "Example data store"
+    ]
+   ],
+   [
+    35,
+    [
+     "Popen"
+    ],
+    [
+     "Start the FastAPI server in a separate process",
+     "Wait for a moment to allow the server to start",
+     "Get the ngrok URL"
+    ]
+   ],
+   [
+    37,
+    [
+     "delete_prediction"
+    ],
+    [
+     "Replace with the actual ngrok URL printed by your server",
+     "Function to delete a prediction",
+     "Test the delete_prediction function"
+    ]
+   ],
+   [
+    38,
+    [
+     "server_process"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Images_via_OpenAI_API.ipynb": [
+   [
+    12,
+    [
+     "ValueError",
+     "load_dotenv"
+    ],
+    [
+     "--- Load API Key ---",
+     "Holds the API key value.",
+     "Describes where the API key was loaded from (e.g., Colab Secrets, .env).",
+     "Priority 1: Colab Secrets (Recommended for security)",
+     "Ensure your secret is named 'OPENAI_API_KEY' in Google Colab Secrets Manager.",
+     "Priority 2: Environment Variable (.env file in the same directory)",
+     "Priority 3: Manual Input (Least secure, use only if necessary)",
+     "If no key is provided after all attempts, raise an error.",
+     "Display confirmation of successful key loading."
+    ]
+   ],
+   [
+    14,
+    [
+     "OpenAI"
+    ],
+    [
+     "--- Initialize OpenAI Client ---",
+     "The main object used to interact with the OpenAI API."
+    ]
+   ],
+   [
+    21,
+    [
+     "Markdown",
+     "ValueError",
+     "calculate_cost_from_tokens",
+     "llm_prompt_response",
+     "openai_client",
+     "user_basic_idea",
+     "user_composition_lighting",
+     "user_detail_instructions",
+     "user_style_guidance"
+    ],
+    [
+     "--- Initial Workflow Check ---",
+     "Ensures this cell is run only when the appropriate workflow is selected.",
+     "Reset costs and state specific to this workflow execution",
+     "--- Stage 1: Configure & Generate Detailed Image Prompt ---",
+     "[Text-to-Image] The core subject or concept for the image prompt (Required in Guided mode).",
+     "[Text-to-Image] Optional artistic style, mood, or specific artist influence.",
+     "[Text-to-Image] Optional specific elements, objects, or features to include/exclude. Use 'transparen",
+     "[Text-to-Image] Optional guidance on camera angle, shot type, or lighting direction.",
+     "[Text-to-Image] Selects the text model used for generating the detailed image prompt.",
+     "[Text-to-Image] Selects the text model used for generating the detailed image prompt.",
+     "[Text-to-Image] Sets the maximum length (in tokens) for the generated image prompt.",
+     "Clear user inputs for clarity, though they won't be used",
+     "--- Construct Prompts for the Text LLM ---",
+     "System prompt defining the role and behavior of the prompt generation LLM.",
+     "User prompt providing the specific inputs and mode for the LLM.",
+     "Special handling for transparency request"
+    ]
+   ],
+   [
+    23,
+    [
+     "HTML",
+     "Image",
+     "ValueError",
+     "calculate_cost_from_tokens",
+     "get_api_image_size_parameter",
+     "image_bytes_content",
+     "openai_client",
+     "response_dict",
+     "text_to_image_api_response",
+     "to_dict"
+    ],
+    [
+     "--- Stage 2: Configure & Generate Image from Text Prompt ---",
+     "This stage only runs if the prompt generation in Stage 1 was successful.",
+     "[Text-to-Image] Desired dimensions for the generated image(s). 'auto' defaults to 1024x1024.",
+     "[Text-to-Image] Quality level for the generated image(s). Affects detail and cost. 'auto' defaults t",
+     "[Text-to-Image] Number of images to generate from the same prompt in one API call.",
+     "Convert the user-friendly size selection to the API format.",
+     "Get the quality setting for the API call.",
+     "--- Call Image Generation API ---",
+     "Response object from the image generation API call.",
+     "--- Process and Display Generated Images ---",
+     "Access the list of generated image data objects.",
+     "Check if b64_json data is present.",
+     "Decode the Base64 string into image bytes.",
+     "Display the image directly in the notebook.",
+     "--- Create Download Link ---",
+     "Re-encode bytes to base64 string for the data URL."
+    ]
+   ],
+   [
+    25,
+    [
+     "BytesIO",
+     "HTML",
+     "Image",
+     "ValueError",
+     "api_image_arguments_prepared_tuples",
+     "calculate_cost_from_tokens",
+     "get_api_image_size_parameter",
+     "guess_mime_type_from_filename",
+     "image_bytes_content",
+     "image_edit_api_response",
+     "image_input_uploaded_files",
+     "input_tokens_details",
+     "mask_filename",
+     "openai_client",
+     "reference_images",
+     "response_dict",
+     "to_dict",
+     "uploaded_mask",
+     "uploaded_primary",
+     "uploaded_references",
+     "usage_data"
+    ],
+    [
+     "It first checks if this workflow was selected in the setup cell.",
+     "Stage 1: Configures settings like edit mode, prompt, output size, and mask usage.",
+     "Stage 2: Handles uploading the required image(s) (primary image, optional mask, or reference images)",
+     "Stage 3: Prepares arguments, calls the appropriate OpenAI image API endpoint (edit or variations - t",
+     "displays the resulting image(s), and calculates costs.",
+     "Note: The cost for processing input images is *not* reported by the API and cannot be calculated acc",
+     "--- Initial Workflow Check ---",
+     "Ensures this cell is run only when the 'Image Input' workflow is selected.",
+     "Optional: Raise an error to prevent accidental execution further down.",
+     "--- Stage 1: Configure Edit/Reference Settings ---",
+     "--- Stage 2: File Upload ---",
+     "--- Stage 3: Execute API Call & Display Results ---",
+     "--- Prepare File Objects for API ---",
+     "Mask MUST be PNG and its MIME type should be 'image/png'",
+     "For single image edit, 'image' expects one tuple (filename, file_object, mime_type)",
+     "--- Calculate Edit/Reference Costs ---"
+    ]
+   ]
+  ],
+  "notebooks/Intro_to_Large_Language_Models.ipynb": [
+   [
+    7,
+    [
+     "ValueError"
+    ],
+    [
+     "Final API_KEY validation"
+    ]
+   ],
+   [
+    8,
+    [
+     "OpenAI"
+    ],
+    [
+     "All subsequent API calls will be made through this 'client' object.",
+     "You might want to exit or raise the error here depending on desired behavior"
+    ]
+   ],
+   [
+    17,
+    [
+     "calculate_cost"
+    ],
+    [
+     "Calculate cost for Turn 1",
+     "Calculate cost for Turn 2",
+     "Calculate total conversation cost"
+    ]
+   ]
+  ],
+  "notebooks/Knowledge_Base_for_RAG.ipynb": [
+   [
+    5,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    8,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    12,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    14,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    15,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    16,
+    [
+     "as_retriever",
+     "vector_index"
+    ],
+    [
+     "Set similarity_top_k to a large number to retrieve all the nodes",
+     "Retrieve all nodes"
+    ]
+   ]
+  ],
+  "notebooks/Larger_Context_Larger_N.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    []
+   ],
+   [
+    7,
+    [
+     "GenerateContentConfig",
+     "GoogleGenAI",
+     "OpenAIEmbedding",
+     "ThinkingConfig"
+    ],
+    []
+   ],
+   [
+    12,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    14,
+    [
+     "Document",
+     "create_docs_from_list"
+    ],
+    []
+   ],
+   [
+    15,
+    [
+     "ChromaVectorStore",
+     "EphemeralClient",
+     "IngestionPipeline",
+     "KeywordExtractor",
+     "OpenAI",
+     "OpenAIEmbedding",
+     "PersistentClient",
+     "QuestionsAnsweredExtractor",
+     "SummaryExtractor",
+     "TokenTextSplitter",
+     "chroma_client",
+     "create_collection",
+     "get_or_create_collection"
+    ],
+    [
+     "Define the splitter object that split the text into segments with 1536 tokens,",
+     "with a 128 overlap between the segments.",
+     "set up ChromaVectorStore and load in data",
+     "save to disk",
+     "Run the transformation pipeline."
+    ]
+   ],
+   [
+    19,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    20,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    21,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    22,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    25,
+    [
+     "EmbeddingQAFinetuneDataset",
+     "from_json"
+    ],
+    [
+     "We can also load the dataset from a previously saved json file."
+    ]
+   ],
+   [
+    26,
+    [
+     "BatchEvalRunner",
+     "FaithfulnessEvaluator",
+     "OpenAI",
+     "RelevancyEvaluator",
+     "aevaluate_queries",
+     "as_query_engine",
+     "rag_eval_dataset"
+    ],
+    [
+     "Run evaluation",
+     "Set Faithfulness and Relevancy evaluators"
+    ]
+   ]
+  ],
+  "notebooks/LlamaIndex_101.ipynb": [
+   [
+    3,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    5,
+    [
+     "StreamHandler",
+     "addHandler",
+     "basicConfig",
+     "getLogger"
+    ],
+    [
+     "or use level=logging.INFO for less detailed information."
+    ]
+   ],
+   [
+    6,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "WikipediaReader"
+    ],
+    [
+     "Initialize WikipediaReader"
+    ]
+   ],
+   [
+    10,
+    [
+     "load_data"
+    ],
+    [
+     "Load data from Wikipedia"
+    ]
+   ],
+   [
+    13,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    15,
+    [
+     "SimpleNodeParser",
+     "from_defaults",
+     "get_nodes_from_documents"
+    ],
+    [
+     "Initialize the parser",
+     "Parse documents into nodes"
+    ]
+   ],
+   [
+    17,
+    [
+     "StorageContext",
+     "from_defaults"
+    ],
+    []
+   ],
+   [
+    19,
+    [
+     "VectorStoreIndex"
+    ],
+    []
+   ],
+   [
+    20,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    22,
+    [
+     "StorageContext",
+     "from_defaults",
+     "load_index_from_storage",
+     "storage_context"
+    ],
+    [
+     "Index Storage Checks",
+     "Let's see if our index already exists in storage.",
+     "If the index already exists, we'll just load it:"
+    ]
+   ],
+   [
+    25,
+    [
+     "SimpleDirectoryReader",
+     "load_data",
+     "paul_graham"
+    ],
+    [
+     "load documents"
+    ]
+   ],
+   [
+    26,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    27,
+    [
+     "VectorStoreIndex",
+     "as_query_engine",
+     "from_documents"
+    ],
+    []
+   ],
+   [
+    28,
+    [
+     "LLMQuestionGenerator",
+     "QueryEngineTool",
+     "SubQuestionQueryEngine",
+     "ToolMetadata",
+     "from_defaults",
+     "query_engine"
+    ],
+    []
+   ]
+  ],
+  "notebooks/LlamaParse.ipynb": [
+   [
+    4,
+    [
+     "hf_hub_download"
+    ],
+    [
+     "Downloading Research paper dataset from HuggingFace Hub"
+    ]
+   ],
+   [
+    7,
+    [
+     "nest_asyncio"
+    ],
+    []
+   ],
+   [
+    8,
+    [
+     "LlamaParse"
+    ],
+    [
+     "LlamaParse Implemetation"
+    ]
+   ],
+   [
+    12,
+    [
+     "LlamaParse",
+     "get_json_result"
+    ],
+    [
+     "Using LlamaParse in JSON Mode for PDF Reading"
+    ]
+   ]
+  ],
+  "notebooks/Long_Context_Caching_vs_RAG.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "Document",
+     "create_docs",
+     "required_keys"
+    ],
+    [
+     "Convert the texts to Document objects."
+    ]
+   ],
+   [
+    13,
+    [
+     "OpenAIEmbedding",
+     "SentenceSplitter",
+     "VectorStoreIndex",
+     "from_documents"
+    ],
+    [
+     "Build index / generate embeddings using OpenAI embedding model"
+    ]
+   ],
+   [
+    15,
+    [
+     "GoogleGenAI",
+     "as_query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    16,
+    [
+     "Markdown",
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    17,
+    [
+     "Markdown",
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    20,
+    [
+     "Client"
+    ],
+    []
+   ],
+   [
+    21,
+    [
+     "create_text_file"
+    ],
+    []
+   ],
+   [
+    22,
+    [
+     "CreateCachedContentConfig",
+     "total_seconds"
+    ],
+    [
+     "Update the cache's time-to-live (ttl)",
+     "# To Update the cache",
+     "# Alternatively, you update the expire_time directly",
+     "# Update the expire_time directly in valid RFC 3339 format (UTC with a \"Z\" suffix)",
+     "expire_time = (",
+     "(",
+     "datetime.datetime.now(datetime.timezone.utc)",
+     "+ datetime.timedelta(minutes=15)",
+     ")",
+     ".isoformat()",
+     ".replace(\"+00:00\", \"Z\")",
+     ")",
+     "client.caches.update(",
+     "name=cache.name,",
+     "config=types.UpdateCachedContentConfig(expire_time=expire_time),",
+     ")"
+    ]
+   ],
+   [
+    23,
+    [
+     "GenerateContentConfig",
+     "Markdown",
+     "generate_content"
+    ],
+    [
+     "Use the cache for generation"
+    ]
+   ],
+   [
+    26,
+    [
+     "GenerateContentConfig",
+     "Markdown",
+     "generate_content"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Metadata_Filtering.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    []
+   ],
+   [
+    7,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "QdrantClient",
+     "QdrantVectorStore"
+    ],
+    [
+     "qdrant_client =i QdrantClient(location=\":memory:\")",
+     "or Persist storage"
+    ]
+   ],
+   [
+    12,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    17,
+    [
+     "Document",
+     "create_docs_from_list"
+    ],
+    []
+   ],
+   [
+    18,
+    [
+     "TokenTextSplitter"
+    ],
+    [
+     "Define the splitter object that split the text into segments with 512 tokens,",
+     "with a 128 overlap between the segments."
+    ]
+   ],
+   [
+    19,
+    [
+     "IngestionPipeline",
+     "KeywordExtractor",
+     "OpenAIEmbedding"
+    ],
+    [
+     "Create the pipeline to apply the transformation on each chunk,",
+     "and store the transformed text in the chroma vector store.",
+     "Run the transformation pipeline."
+    ]
+   ],
+   [
+    23,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    24,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    []
+   ],
+   [
+    26,
+    [
+     "MetadataFilter",
+     "MetadataFilters"
+    ],
+    []
+   ],
+   [
+    28,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    32,
+    [
+     "MetadataFilter",
+     "MetadataFilters"
+    ],
+    []
+   ],
+   [
+    33,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    36,
+    [
+     "MetadataFilter",
+     "MetadataFilters",
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "When Mismatch between Keyword (value) and Query",
+     "Show the retrieved nodes"
+    ]
+   ]
+  ],
+  "notebooks/More_Api_And_Tools.ipynb": [
+   [
+    7,
+    [
+     "nest_asyncio"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "LlamaParse",
+     "Markdown",
+     "SimpleDirectoryReader",
+     "amazon_q1_report_2024",
+     "file_extractor",
+     "input_files",
+     "load_data"
+    ],
+    [
+     "set up parser"
+    ]
+   ],
+   [
+    12,
+    [
+     "Markdown"
+    ],
+    []
+   ],
+   [
+    18,
+    [
+     "Agent",
+     "ChatOpenAI",
+     "Crew",
+     "DuckDuckGoSearchRun",
+     "DuckDuckGoSearchTool",
+     "Markdown",
+     "Task"
+    ],
+    [
+     "Set up the LLM",
+     "@tool(\"DuckDuckGo Search\")",
+     "def search_tool(query: str) -> str:",
+     "\"\"\"Search the web using DuckDuckGo\"\"\"",
+     "search = DuckDuckGoSearchRun()",
+     "return search.run(query)",
+     "Define your agents with roles and goals",
+     "Create tasks for your agents",
+     "Instantiate your crew with a sequential process",
+     "Get your crew to work!",
+     "output"
+    ]
+   ],
+   [
+    20,
+    [
+     "DuckDuckGoSearchRun"
+    ],
+    [
+     "DuckDuckGo  Search Tool",
+     "Default string output"
+    ]
+   ],
+   [
+    21,
+    [
+     "GoogleSerperAPIWrapper"
+    ],
+    [
+     "Google Serper API Wrapper"
+    ]
+   ]
+  ],
+  "notebooks/Observablity_And_Tracing.ipynb": [
+   [
+    7,
+    [
+     "ChatOpenAI"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "OpenAI",
+     "ai_client",
+     "retrieve_documents",
+     "wrap_openai"
+    ],
+    [
+     "wrap_openai from langsmith provides wrapper to"
+    ]
+   ],
+   [
+    10,
+    [
+     "ask_qa"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "ask_qa"
+    ],
+    []
+   ],
+   [
+    13,
+    [
+     "OpenAI",
+     "call_llm",
+     "openai_client",
+     "retrieve_documents"
+    ],
+    []
+   ],
+   [
+    14,
+    [
+     "ask_qa"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Open_source_BetterEmbedding_Model.ipynb": [
+   [
+    5,
+    [
+     "nest_asyncio"
+    ],
+    [
+     "Allows running asyncio in environments with an existing event loop, like Jupyter notebooks."
+    ]
+   ],
+   [
+    7,
+    [
+     "HuggingFaceEmbedding",
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "PersistentClient",
+     "chroma_client",
+     "create_collection"
+    ],
+    [
+     "create client and a new collection",
+     "chromadb.EphemeralClient saves data in-memory."
+    ]
+   ],
+   [
+    10,
+    [
+     "ChromaVectorStore"
+    ],
+    [
+     "Define a storage context object using the created vector database."
+    ]
+   ],
+   [
+    18,
+    [
+     "Document"
+    ],
+    [
+     "Convert the chunks to Document objects so the LlamaIndex framework can process them."
+    ]
+   ],
+   [
+    20,
+    [
+     "TokenTextSplitter"
+    ],
+    [
+     "Define the splitter object that split the text into segments with 512 tokens,",
+     "with a 128 overlap between the segments."
+    ]
+   ],
+   [
+    23,
+    [
+     "HuggingFaceEmbedding",
+     "IngestionPipeline",
+     "KeywordExtractor",
+     "QuestionsAnsweredExtractor",
+     "SummaryExtractor"
+    ],
+    [
+     "Create the pipeline to apply the transformation on each chunk,",
+     "and store the transformed text in the chroma vector store.",
+     "Run the transformation pipeline."
+    ]
+   ],
+   [
+    29,
+    [
+     "ChromaVectorStore",
+     "PersistentClient",
+     "get_or_create_collection"
+    ],
+    [
+     "Load the vector store from the local storage."
+    ]
+   ],
+   [
+    30,
+    [
+     "VectorStoreIndex",
+     "from_vector_store"
+    ],
+    [
+     "Create the index based on the vector store."
+    ]
+   ],
+   [
+    32,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Define a query engine that is responsible for retrieving related pieces of text,",
+     "and using a LLM to formulate the final answer."
+    ]
+   ],
+   [
+    36,
+    [
+     "OpenAI",
+     "generate_question_context_pairs",
+     "rag_eval_dataset",
+     "save_json"
+    ],
+    [
+     "We can save the evaluation dataset as a json file for later use."
+    ]
+   ],
+   [
+    37,
+    [
+     "DataFrame",
+     "full_df",
+     "hit_rate",
+     "metric_dicts"
+    ],
+    [
+     "A simple function to show the evaluation result."
+    ]
+   ],
+   [
+    38,
+    [
+     "RetrieverEvaluator",
+     "aevaluate_dataset",
+     "as_retriever",
+     "display_results_retriever",
+     "from_metric_names",
+     "retriever_evaluator"
+    ],
+    [
+     "We can evaluate the retievers with different top_k values."
+    ]
+   ],
+   [
+    39,
+    [
+     "BatchEvalRunner",
+     "FaithfulnessEvaluator",
+     "RelevancyEvaluator",
+     "aevaluate_queries",
+     "as_query_engine",
+     "rag_eval_dataset"
+    ],
+    [
+     "Set Faithfulness and Relevancy evaluators",
+     "Run evaluation"
+    ]
+   ]
+  ],
+  "notebooks/Perplexity_Web_Api.ipynb": [
+   [
+    8,
+    [
+     "DictReader"
+    ],
+    [
+     "Google Sheets file URL (CSV export link)",
+     "Send a GET request to fetch the CSV file",
+     "Check if the request was successful",
+     "Decode the content to a string",
+     "Use the csv.DictReader to read the content as a dictionary"
+    ]
+   ],
+   [
+    13,
+    [
+     "ChatMessage"
+    ],
+    []
+   ],
+   [
+    16,
+    [
+     "get_response_from_perplexity",
+     "response_list"
+    ],
+    []
+   ],
+   [
+    18,
+    [
+     "Field"
+    ],
+    []
+   ],
+   [
+    21,
+    [
+     "ChatMessage",
+     "ContextEvent",
+     "PromptTemplate",
+     "StopEvent",
+     "ToolAnalysisWorkflow",
+     "__init__",
+     "as_structured_llm",
+     "openai_llm",
+     "prompt_template",
+     "structured_llm"
+    ],
+    [
+     "Convert string to ChatMessage format for achat",
+     "Extract the structured object from the response",
+     "If content is already a structured object, return it",
+     "If it's still a string, try to parse it",
+     "Fallback to synchronous structured predict"
+    ]
+   ],
+   [
+    22,
+    [
+     "OpenAI",
+     "Perplexity",
+     "csv_dict",
+     "get_structured_output",
+     "get_tool_response_perplexity",
+     "process_tools"
+    ],
+    [
+     "Initialize Perplexity LLM",
+     "Initialize OpenAI LLM",
+     "openai_llm = OpenAI(model=\"gpt-4o\")"
+    ]
+   ],
+   [
+    26,
+    [
+     "response_dict",
+     "tool_info"
+    ],
+    [
+     "Lets Visualize the result"
+    ]
+   ],
+   [
+    28,
+    [
+     "file_exists",
+     "response_dict",
+     "tool_info"
+    ],
+    [
+     "Function to check if file exists",
+     "Create a list to store the data for the CSV",
+     "Iterate over the tool_output_dict",
+     "Extract the relevant information",
+     "Add the data for the current tool to the list",
+     "Write or append the data to the CSV file",
+     "Write the header only if the file is being created for the first time",
+     "Append the data rows"
+    ]
+   ]
+  ],
+  "notebooks/Quantization.ipynb": [
+   [
+    4,
+    [
+     "snapshot_download"
+    ],
+    []
+   ],
+   [
+    7,
+    [
+     "Llama",
+     "create_chat_completion"
+    ],
+    [
+     "─── 1) Initialize the model ───────────────────────────────────────────────────",
+     "─── 2) Build a proper chat‐style prompt ────────────────────────────────────────",
+     "Phi-4-mini-instruct expects the ChatML format:",
+     "<|system|>…<|end|><|user|>…<|end|><|assistant|>",
+     "You can also call llm.create_chat_completion to have the library format",
+     "it for you under the hood.",
+     "─── 3) Send it via the chat endpoint ──────────────────────────────────────────",
+     "─── 4) Print the assistant’s answer ───────────────────────────────────────────"
+    ]
+   ]
+  ],
+  "notebooks/RAG_101.ipynb": [
+   [
+    5,
+    [
+     "OpenAI"
+    ],
+    [
+     "Defining the \"client\" object that enables",
+     "us to connect to OpenAI API endpoints."
+    ]
+   ],
+   [
+    6,
+    [
+     "output_text"
+    ],
+    [
+     "Create a user prompt with the user's question"
+    ]
+   ],
+   [
+    8,
+    [
+     "output_text"
+    ],
+    [
+     "Create a user prompt with the user's question",
+     "Call the OpenAI API"
+    ]
+   ],
+   [
+    9,
+    [
+     "ARTICLE"
+    ],
+    []
+   ]
+  ],
+  "notebooks/Structured(JSON)_PDF_Data_Extraction.ipynb": [
+   [
+    5,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    9,
+    [
+     "OpenAI"
+    ],
+    []
+   ],
+   [
+    11,
+    [
+     "Field"
+    ],
+    [
+     "The response format- JSON schema"
+    ]
+   ],
+   [
+    17,
+    [
+     "hf_hub_download"
+    ],
+    []
+   ],
+   [
+    20,
+    [
+     "Field"
+    ],
+    [
+     "The response format- JSON schema"
+    ]
+   ],
+   [
+    21,
+    [
+     "OpenAI",
+     "PdfReader",
+     "PdfWriter",
+     "add_page"
+    ],
+    [
+     "Initialize OpenAI client",
+     "Parameters"
+    ]
+   ],
+   [
+    24,
+    [
+     "model_dump"
+    ],
+    [
+     "For Pydantic v2",
+     "For Pydantic v1",
+     "For regular objects",
+     "If it's already a basic type"
+    ]
+   ],
+   [
+    25,
+    [
+     "convert_to_dict",
+     "process_pdf_chunk",
+     "split_pdf_by_pages"
+    ],
+    [
+     "Main workflow",
+     "Convert each ResearchPaperData object to a dictionary",
+     "Remove the break if you want to process all PDFs**"
+    ]
+   ],
+   [
+    26,
+    [
+     "all_results",
+     "pdf_name"
+    ],
+    [
+     "Save combined results for each PDF"
+    ]
+   ]
+  ],
+  "notebooks/Web_Search_API.ipynb": [
+   [
+    5,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    7,
+    [
+     "Context",
+     "ReActAgent"
+    ],
+    [
+     "define sample Tool",
+     "initialize ReAct agent",
+     "Create a context to store the conversation history/session state"
+    ]
+   ],
+   [
+    8,
+    [
+     "stream_events"
+    ],
+    [
+     "if isinstance(ev, ToolCallResult):",
+     "print(f\"\\nCall {ev.tool_name} with {ev.tool_kwargs}\\nReturned: {ev.tool_output}\")"
+    ]
+   ],
+   [
+    11,
+    [
+     "GoogleSearchToolSpec"
+    ],
+    []
+   ],
+   [
+    12,
+    [
+     "LoadAndSearchToolSpec",
+     "from_defaults",
+     "to_tool_list",
+     "tool_spec"
+    ],
+    [
+     "Import and initialize our tool spec",
+     "Wrap the google search tool to create an index on top of the returned Google search"
+    ]
+   ],
+   [
+    14,
+    [
+     "Context",
+     "FunctionAgent",
+     "search_agent",
+     "stream_events"
+    ],
+    [
+     "System prompt encouraging tool usage",
+     "Create agent with proper configuration"
+    ]
+   ],
+   [
+    20,
+    [
+     "GoogleSearchToolSpec"
+    ],
+    []
+   ],
+   [
+    21,
+    [
+     "google_search",
+     "tool_spec"
+    ],
+    []
+   ],
+   [
+    23,
+    [
+     "Article",
+     "pages_content"
+    ],
+    []
+   ],
+   [
+    24,
+    [
+     "Document",
+     "SentenceSplitter",
+     "VectorStoreIndex",
+     "from_documents"
+    ],
+    [
+     "Build the index"
+    ]
+   ],
+   [
+    25,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    [
+     "Query"
+    ]
+   ]
+  ],
+  "notebooks/Web_Search_API_Tavily.ipynb": [
+   [
+    8,
+    [
+     "OpenAI",
+     "OpenAIEmbedding"
+    ],
+    []
+   ],
+   [
+    10,
+    [
+     "Context",
+     "ReActAgent"
+    ],
+    [
+     "Define a sample tool",
+     "Initialize ReAct agent",
+     "Create a context to store the conversation history / session state"
+    ]
+   ],
+   [
+    11,
+    [
+     "stream_events"
+    ],
+    []
+   ],
+   [
+    13,
+    [
+     "TavilyToolSpec",
+     "to_tool_list",
+     "tool_spec"
+    ],
+    [
+     "Tavily returns full content already — no LoadAndSearchToolSpec wrapper needed"
+    ]
+   ],
+   [
+    15,
+    [
+     "Context",
+     "FunctionAgent"
+    ],
+    [
+     "System prompt encouraging tool usage"
+    ]
+   ],
+   [
+    16,
+    [
+     "search_agent",
+     "stream_events"
+    ],
+    []
+   ],
+   [
+    21,
+    [
+     "pages_content",
+     "tool_spec"
+    ],
+    [
+     "Tavily returns Documents with full text — newspaper scraping not needed"
+    ]
+   ],
+   [
+    23,
+    [
+     "Document",
+     "SentenceSplitter",
+     "VectorStoreIndex",
+     "from_documents"
+    ],
+    []
+   ],
+   [
+    25,
+    [
+     "as_query_engine",
+     "query_engine"
+    ],
+    []
+   ]
+  ]
+ }
+}
