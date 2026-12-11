@@ -206,5 +206,38 @@
   ],
   "LangChain|LangGraph|LangSmith|langchain_core|langchain_openai": [
     "https://docs.langchain.com/"
+  ],
+  "n8n": [
+    "https://docs.n8n.io/"
+  ],
+  "Langfuse": [
+    "https://langfuse.com/docs/"
+  ],
+  "Perplexity": [
+    "https://docs.perplexity.ai/"
+  ],
+  "Together AI|TogetherAI": [
+    "https://docs.together.ai/"
+  ],
+  "DeepSeek": [
+    "https://api-docs.deepseek.com/"
+  ],
+  "Latitude.sh": [
+    "https://www.latitude.sh/docs/"
+  ],
+  "Google Cloud|GCP|Compute Engine": [
+    "https://docs.cloud.google.com/compute/docs/"
+  ],
+  "OpenVINO": [
+    "https://docs.openvino.ai/"
+  ],
+  "Harvey AI": [
+    "https://www.harvey.ai/resources/"
+  ],
+  "Vercel": [
+    "https://vercel.com/docs/"
+  ],
+  "Meta Llama|Llama 3": [
+    "https://dev.meta.ai/"
   ]
 }
