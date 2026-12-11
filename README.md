@@ -334,3 +334,19 @@ small shared Python package that both the HF UI and Thinkific API import.
 
 For now, this repo is deliberately thin so the duplicate maintenance surface is
 small: course mapping, rate limits, and the widget.
+
+### Lesson tutor sources
+
+The Full Stack code locator searches calls across public course notebooks. Rebuild its
+index after upstream notebook changes with
+`python scripts/index_course_notebooks.py /path/to/ai-tutor-rag-system`.
+Results link to the exact revision that was indexed.
+
+The documentation search policy lives in
+[the approved publisher list](thinkific_tutor/course_resources/publishers.json).
+Entries map curriculum terms to first-party HTTPS documentation roots. The tutor
+searches those sites' live documentation indexes and the approved URLs in the
+current course corpus, reads matching pages and supplies their URLs to the model.
+When introducing a new course technology, review its publisher and add its official
+documentation root and learner-facing names. Shared sites require a documentation
+path. A learner-supplied link cannot authorize a new publisher.

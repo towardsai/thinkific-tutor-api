@@ -1,46 +1,210 @@
 {
-  "MCP|Model Context Protocol": ["https://modelcontextprotocol.io/", "https://registry.modelcontextprotocol.io/"],
-  "FastMCP": ["https://gofastmcp.com/"],
-  "LangChain|LangGraph|LangSmith": ["https://docs.langchain.com/"],
-  "LlamaIndex|llama_index": ["https://developers.llamaindex.ai/"],
-  "OpenAI|GPT|Responses API|tiktoken": ["https://developers.openai.com/", "https://platform.openai.com/docs/"],
-  "Anthropic|Claude": ["https://platform.claude.com/docs/", "https://docs.anthropic.com/"],
-  "Gemini|Google GenAI": ["https://ai.google.dev/"],
-  "Hugging Face|transformers|PEFT|TRL|tokenizers": ["https://huggingface.co/docs/"],
-  "Opik": ["https://www.comet.com/docs/opik/"],
-  "Pydantic|PydanticAI": ["https://docs.pydantic.dev/", "https://ai.pydantic.dev/"],
-  "Cohere": ["https://docs.cohere.com/"],
-  "Pinecone": ["https://docs.pinecone.io/"],
-  "Chroma|ChromaDB": ["https://docs.trychroma.com/"],
-  "Qdrant": ["https://qdrant.tech/documentation/"],
-  "Weaviate": ["https://docs.weaviate.io/"],
-  "Milvus": ["https://milvus.io/docs/"],
-  "MongoDB|Atlas": ["https://www.mongodb.com/docs/"],
-  "Neo4j|Cypher": ["https://neo4j.com/docs/"],
-  "ElasticSearch": ["https://www.elastic.co/docs/"],
-  "PyTorch|torch": ["https://docs.pytorch.org/"],
-  "scikit-learn|sklearn": ["https://scikit-learn.org/stable/"],
-  "FastAPI": ["https://fastapi.tiangolo.com/"],
-  "Streamlit": ["https://docs.streamlit.io/"],
-  "Gradio": ["https://www.gradio.app/docs/"],
-  "Docker": ["https://docs.docker.com/"],
-  "GitHub Actions": ["https://docs.github.com/en/actions/"],
-  "Tavily": ["https://docs.tavily.com/"],
-  "Firecrawl": ["https://docs.firecrawl.dev/"],
-  "Ragas": ["https://docs.ragas.io/"],
-  "vLLM": ["https://docs.vllm.ai/"],
-  "Ollama": ["https://docs.ollama.com/"],
-  "Mistral": ["https://docs.mistral.ai/"],
-  "Amazon Bedrock|AWS": ["https://docs.aws.amazon.com/"],
-  "Azure": ["https://learn.microsoft.com/en-us/azure/"],
-  "Vertex AI": ["https://cloud.google.com/vertex-ai/"],
-  "ElevenLabs": ["https://elevenlabs.io/docs/"],
-  "Phoenix|Arize": ["https://arize.com/docs/"],
-  "GraphRAG": ["https://microsoft.github.io/graphrag/"],
-  "Sentence Transformers|sentence_transformers": ["https://www.sbert.net/"],
-  "BeautifulSoup": ["https://www.crummy.com/software/BeautifulSoup/bs4/doc/"],
-  "FAISS": ["https://faiss.ai/"],
-  "DSPy": ["https://dspy.ai/"],
-  "LiteLLM": ["https://docs.litellm.ai/"],
-  "uv": ["https://docs.astral.sh/uv/"]
+  "MCP|Model Context Protocol": [
+    "https://modelcontextprotocol.io/",
+    "https://registry.modelcontextprotocol.io/"
+  ],
+  "FastMCP": [
+    "https://gofastmcp.com/"
+  ],
+  "LlamaIndex|llama_index": [
+    "https://developers.llamaindex.ai/"
+  ],
+  "OpenAI|GPT|Responses API|tiktoken": [
+    "https://developers.openai.com/",
+    "https://platform.openai.com/docs/"
+  ],
+  "Anthropic|Claude": [
+    "https://platform.claude.com/docs/",
+    "https://docs.anthropic.com/"
+  ],
+  "Gemini|Google GenAI": [
+    "https://ai.google.dev/"
+  ],
+  "Opik": [
+    "https://www.comet.com/docs/opik/"
+  ],
+  "Pydantic|PydanticAI": [
+    "https://docs.pydantic.dev/",
+    "https://ai.pydantic.dev/"
+  ],
+  "Cohere": [
+    "https://docs.cohere.com/"
+  ],
+  "Pinecone": [
+    "https://docs.pinecone.io/"
+  ],
+  "Chroma|ChromaDB": [
+    "https://docs.trychroma.com/"
+  ],
+  "Qdrant": [
+    "https://qdrant.tech/documentation/"
+  ],
+  "Weaviate": [
+    "https://docs.weaviate.io/"
+  ],
+  "Milvus": [
+    "https://milvus.io/docs/"
+  ],
+  "MongoDB|Atlas": [
+    "https://www.mongodb.com/docs/"
+  ],
+  "Neo4j|Cypher": [
+    "https://neo4j.com/docs/"
+  ],
+  "ElasticSearch": [
+    "https://www.elastic.co/docs/"
+  ],
+  "PyTorch|torch": [
+    "https://docs.pytorch.org/"
+  ],
+  "scikit-learn|sklearn": [
+    "https://scikit-learn.org/stable/"
+  ],
+  "FastAPI": [
+    "https://fastapi.tiangolo.com/"
+  ],
+  "Streamlit": [
+    "https://docs.streamlit.io/"
+  ],
+  "Gradio": [
+    "https://www.gradio.app/docs/"
+  ],
+  "Docker": [
+    "https://docs.docker.com/"
+  ],
+  "GitHub Actions": [
+    "https://docs.github.com/en/actions/"
+  ],
+  "Tavily": [
+    "https://docs.tavily.com/"
+  ],
+  "Firecrawl": [
+    "https://docs.firecrawl.dev/"
+  ],
+  "Ragas": [
+    "https://docs.ragas.io/"
+  ],
+  "vLLM": [
+    "https://docs.vllm.ai/"
+  ],
+  "Ollama": [
+    "https://docs.ollama.com/"
+  ],
+  "Mistral": [
+    "https://docs.mistral.ai/"
+  ],
+  "Amazon Bedrock|AWS": [
+    "https://docs.aws.amazon.com/"
+  ],
+  "Azure": [
+    "https://learn.microsoft.com/en-us/azure/"
+  ],
+  "Vertex AI": [
+    "https://cloud.google.com/vertex-ai/"
+  ],
+  "ElevenLabs": [
+    "https://elevenlabs.io/docs/"
+  ],
+  "Phoenix|Arize": [
+    "https://arize.com/docs/"
+  ],
+  "GraphRAG": [
+    "https://microsoft.github.io/graphrag/"
+  ],
+  "Sentence Transformers|sentence_transformers": [
+    "https://www.sbert.net/"
+  ],
+  "BeautifulSoup": [
+    "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+  ],
+  "FAISS": [
+    "https://faiss.ai/"
+  ],
+  "DSPy": [
+    "https://dspy.ai/"
+  ],
+  "LiteLLM": [
+    "https://docs.litellm.ai/"
+  ],
+  "uv": [
+    "https://docs.astral.sh/uv/"
+  ],
+  "CrewAI": [
+    "https://docs.crewai.com/"
+  ],
+  "Mem0": [
+    "https://docs.mem0.ai/"
+  ],
+  "SQLAlchemy": [
+    "https://docs.sqlalchemy.org/"
+  ],
+  "Alembic": [
+    "https://alembic.sqlalchemy.org/"
+  ],
+  "Crawl4AI": [
+    "https://docs.crawl4ai.com/"
+  ],
+  "DuckDB": [
+    "https://duckdb.org/docs/"
+  ],
+  "pandas": [
+    "https://pandas.pydata.org/docs/"
+  ],
+  "NumPy": [
+    "https://numpy.org/doc/"
+  ],
+  "Matplotlib": [
+    "https://matplotlib.org/stable/"
+  ],
+  "Pillow|PIL": [
+    "https://pillow.readthedocs.io/"
+  ],
+  "Uvicorn": [
+    "https://www.uvicorn.org/"
+  ],
+  "Starlette": [
+    "https://www.starlette.io/"
+  ],
+  "HTTPX": [
+    "https://www.python-httpx.org/"
+  ],
+  "pypdf": [
+    "https://pypdf.readthedocs.io/"
+  ],
+  "Jupyter|nbformat": [
+    "https://jupyter.org/"
+  ],
+  "IPython": [
+    "https://ipython.readthedocs.io/"
+  ],
+  "LlamaParse|LlamaCloud": [
+    "https://developers.llamaindex.ai/"
+  ],
+  "ngrok|pyngrok": [
+    "https://ngrok.com/docs/"
+  ],
+  "llama-cpp-python|llama_cpp": [
+    "https://llama-cpp-python.readthedocs.io/"
+  ],
+  "Click CLI": [
+    "https://click.palletsprojects.com/"
+  ],
+  "Python|asyncio|pathlib": [
+    "https://docs.python.org/3/"
+  ],
+  "Tenacity": [
+    "https://tenacity.readthedocs.io/"
+  ],
+  "Loguru": [
+    "https://loguru.readthedocs.io/"
+  ],
+  "Python Requests|requests library": [
+    "https://requests.readthedocs.io/"
+  ],
+  "Hugging Face|transformers|PEFT|TRL|tokenizers|diffusers|huggingface_hub": [
+    "https://huggingface.co/docs/"
+  ],
+  "LangChain|LangGraph|LangSmith|langchain_core|langchain_openai": [
+    "https://docs.langchain.com/"
+  ]
 }

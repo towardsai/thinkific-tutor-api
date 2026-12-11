@@ -131,20 +131,26 @@ def fetch(url, root, hour):
     return "", ""
 
 
+def _publisher_roots(query):
+    return [roots for aliases, roots in PUBLISHERS.items()
+            if any(re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", query, re.I)
+                   for a in aliases.split("|"))]
+
+
 def official_evidence(query, documents):
     """Search current official documentation indexes plus official links cited in class."""
+    matched = _publisher_roots(query)
+    return "\n\n".join(filter(None, (_search_publisher(query, documents, roots) for roots in matched[:2])))
+
+
+def _search_publisher(query, documents, roots):
     words = terms(query)
-    matched = [roots for aliases, roots in PUBLISHERS.items()
-               if any(re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", query, re.I) for a in aliases.split("|"))]
-    if not matched:
-        return ""
-    roots = matched[0]
     root = roots[0]
     candidates = set()
     for doc in documents:
         for url in re.findall(r'https://[^\s<>"\]\)]+', doc.content):
             if approved(url, roots):
-                candidates.add(url.split("#")[0])
+                candidates.add(url.split("#")[0].split("?")[0])
     hour = int(time.time() // 3600)
     def extract(listing):
         return {unescape(url) for url in re.findall(r'https://[^\s<>"\]\)]+', listing)
