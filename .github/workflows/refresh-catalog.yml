@@ -40,6 +40,14 @@ jobs:
           path: catalog-builder
           persist-credentials: false
 
+      - name: Checkout public Full Stack notebooks
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: towardsai/ai-tutor-rag-system
+          path: full-stack-course
+          sparse-checkout: notebooks
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v7.0.0
         with:
@@ -59,6 +67,9 @@ jobs:
             --com-output thinkific_tutor/helper_data/towardsai_com_pages.json \
             --academy-output thinkific_tutor/helper_data/pages.json
 
+      - name: Rebuild course notebook index
+        run: python scripts/index_course_notebooks.py full-stack-course
+
       - name: Validate adapter, widgets and refreshed evidence
         run: |
           uv run --locked ruff check thinkific_tutor tests
@@ -69,10 +80,10 @@ jobs:
 
       - name: Commit refreshed catalogs
         run: |
-          if ! git diff --quiet -- thinkific_tutor/helper_data/; then
+          if ! git diff --quiet -- thinkific_tutor/helper_data/ thinkific_tutor/course_resources/notebooks.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add thinkific_tutor/helper_data/pages.json thinkific_tutor/helper_data/towardsai_com_pages.json
+            git add thinkific_tutor/course_resources/notebooks.json thinkific_tutor/helper_data/pages.json thinkific_tutor/helper_data/towardsai_com_pages.json
             git commit -m "Refresh helper catalogs $(date -u +%Y-%m-%d)"
             git push
           fi

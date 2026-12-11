@@ -337,8 +337,7 @@ small: course mapping, rate limits, and the widget.
 
 ### Lesson tutor sources
 
-The Full Stack code locator searches calls across public course notebooks. Rebuild its
-index after upstream notebook changes with
+The Full Stack code locator searches calls across public course notebooks. The weekly refresh rebuilds its index from the course repository. To rebuild it locally, run
 `python scripts/index_course_notebooks.py /path/to/ai-tutor-rag-system`.
 Results link to the exact revision that was indexed.
 
