@@ -18,14 +18,13 @@
     "https://docs.anthropic.com/"
   ],
   "Gemini|Google GenAI": [
-    "https://ai.google.dev/"
+    "https://ai.google.dev/gemini-api/"
   ],
   "Opik": [
     "https://www.comet.com/docs/opik/"
   ],
   "Pydantic|PydanticAI": [
-    "https://docs.pydantic.dev/",
-    "https://ai.pydantic.dev/"
+    "https://pydantic.dev/docs/"
   ],
   "Cohere": [
     "https://docs.cohere.com/"
@@ -67,7 +66,7 @@
     "https://docs.streamlit.io/"
   ],
   "Gradio": [
-    "https://www.gradio.app/docs/"
+    "https://gradio.app/docs/"
   ],
   "Docker": [
     "https://docs.docker.com/"
@@ -100,7 +99,8 @@
     "https://learn.microsoft.com/en-us/azure/"
   ],
   "Vertex AI": [
-    "https://cloud.google.com/vertex-ai/"
+    "https://cloud.google.com/gemini/",
+    "https://docs.cloud.google.com/vertex-ai/"
   ],
   "ElevenLabs": [
     "https://elevenlabs.io/docs/"
@@ -160,10 +160,10 @@
     "https://pillow.readthedocs.io/"
   ],
   "Uvicorn": [
-    "https://www.uvicorn.org/"
+    "https://uvicorn.dev/"
   ],
   "Starlette": [
-    "https://www.starlette.io/"
+    "https://starlette.dev/"
   ],
   "HTTPX": [
     "https://www.python-httpx.org/"

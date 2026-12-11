@@ -55,12 +55,14 @@ def notebook_answer(query, source):
 
 
 def tokenizer_answer(query, history):
-    if not re.search(r"first token|tokeniz(?:e|ation)|tokenis(?:e|ation)", query, re.I):
-        return None
+    model_pattern = r"\b(gpt-[a-z0-9.-]+|o[134](?:-mini)?)\b"
     if not re.search(r"first token", query, re.I):
-        return None
+        if not (history and re.search(r"first token", history[-1], re.I)
+                and re.search(model_pattern, query, re.I)):
+            return None
+        query += " " + history[-1]
     import tiktoken
-    model = re.search(r"\b(gpt-[a-z0-9.-]+|o[134](?:-mini)?)\b", query + " " + " ".join(reversed(history)), re.I)
+    model = re.search(model_pattern, query + " " + " ".join(reversed(history)), re.I)
     literal = re.search(r"""["“`']([^"”`']{1,300})["”`']""", query)
     if model and literal:
         try:
@@ -74,7 +76,9 @@ def tokenizer_answer(query, history):
                     f"returns first token ID **{token}**, with bytes `{value!r}`. Leading spaces can change it.",
                     [{"title": "OpenAI tiktoken", "url": "https://github.com/openai/tiktoken"}])
         except (KeyError, OSError, requests.RequestException):
-            pass
+            return (f"I couldn’t verify the tokenizer for {model.group()}. " + GAP, [])
+    if literal and re.search(r"\b(claude|gemini|llama|mistral|deepseek)\b", query, re.I):
+        return ("I can’t verify the first token for that model here. " + GAP, [])
     return ("Which model and exact text are you tokenizing? Put the text in backticks, including any leading space. "
             "The first token depends on both. I can give an exact ID when I can run the matching tokenizer.", [])
 
@@ -84,7 +88,7 @@ def approved(url, roots):
         u = urlsplit(url)
         return (u.scheme == "https" and not u.username and not u.password and u.port in (443, None)
                 and not re.search(r"%|\\|(?:^|/)\.\.(?:/|$)", u.path)
-                and any(u.hostname == urlsplit(r).hostname and (u.path or "/").startswith(urlsplit(r).path)
+                and any(u.hostname == urlsplit(r).hostname and (u.path.rstrip("/") + "/").startswith(urlsplit(r).path)
                         for r in roots))
     except ValueError:
         return False
@@ -203,7 +207,7 @@ def reference_answer(query, source, history):
     if re.search(r"\bMCP\b|model context protocol", query, re.I) and re.search(
         r"discover|directory|directories|registry|where.{0,30}(find|look)|list of.{0,15}servers", query, re.I
     ):
-        return (f"Search the [official MCP Registry]({REGISTRY}) by server name or capability. "
+        return (f"Search the [official MCP Registry]({REGISTRY}) by server name. "
                 "A listing helps you discover a server. Before connecting it, check the publisher, "
                 "source repository, and the permissions and data access it requests.",
                 [{"title": "Official MCP Registry", "url": REGISTRY}])
