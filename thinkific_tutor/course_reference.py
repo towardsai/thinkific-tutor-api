@@ -1,5 +1,6 @@
 """Course-wide example lookup and bounded live search of first-party documentation."""
 import json
+import math
 import re
 import time
 from functools import lru_cache
@@ -163,9 +164,8 @@ def _search_publisher(query, documents, roots):
     _, listing = fetch(urljoin(root, "llms.txt"), root, hour)
     candidates.update(extract(listing))
     indexes = {u for u in candidates if u.endswith(".txt")}
-    descriptions = {}
+    descriptions = {u: line for line in listing.splitlines() for u in extract(line)}
     if indexes:
-        descriptions = {u: next((line for line in listing.splitlines() if u in line), "") for u in indexes}
         best_index = max(sorted(indexes), key=lambda u: (
             len(words & terms(descriptions[u])), "python" in u, -len(u)))
         _, nested = fetch(best_index, root, hour)
@@ -177,10 +177,13 @@ def _search_publisher(query, documents, roots):
         _, sitemap = fetch(urljoin(root, "sitemap.xml"), root, hour)
         candidates.update(extract(sitemap))
     candidates = {u for u in candidates if not u.endswith((".txt", ".xml", ".json"))}
-    if "durable" in words and "execution" in words and "langgraph" in words:
-        candidates.add("https://docs.langchain.com/oss/python/langgraph/durable-execution.md")
+    # Project names occur on almost every page. Weight distinctive terms
+    # higher so a matching API or feature wins over generic navigation.
+    page_terms = {u: words & terms(urlsplit(u).path + " " + descriptions.get(u, "")) for u in candidates}
+    weights = {w: math.log1p(len(candidates) / (1 + sum(w in v for v in page_terms.values()))) for w in words}
     ranked = sorted(candidates, key=lambda u: (
-        -len(words & terms(urlsplit(u).path)), -len(words & terms(descriptions.get(u, ""))), len(u), u))
+        -sum(weights[w] for w in page_terms[u]),
+        -len(words & terms(urlsplit(u).path)), len(u), u))
     for url in list(dict.fromkeys(ranked[:2] + [root])):
         base = next(r for r in roots if approved(url, [r]))
         target, body = fetch(url, base, hour)
