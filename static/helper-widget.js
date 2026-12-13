@@ -130,15 +130,17 @@
         var ackKey = key + ":ack";
         var marker = token + ":" + highest;
         var ack = localStorage.getItem(ackKey) || "";
-        if ((ack.slice(0,-2) === token && +ack.slice(-1) >= highest) || inFlight.has(marker)) return;
+        var event = {surface:surface, visitor:token.slice(11),day:day,stage:highest};
+        if ((ack.slice(0,-2) === token && +ack.slice(-1) >= highest) || inFlight.has(marker)) return event;
         inFlight.add(marker);
         fetch(endpoint, {method:"POST", credentials:"omit", referrerPolicy:"no-referrer", keepalive:true,
-          headers:{"Content-Type":"text/plain"}, body:JSON.stringify({surface:surface, visitor:token.slice(11),day:day,stage:highest})})
+          headers:{"Content-Type":"text/plain"}, body:JSON.stringify(event)})
           .then(function(response) {
             if (!response.ok || localStorage.getItem(key) !== token) return;
             var latest = localStorage.getItem(ackKey) || "";
             if (latest.slice(0,-2) !== token || +latest.slice(-1) < +marker.slice(-1)) localStorage.setItem(ackKey,marker);
           }).catch(noop).finally(function(){inFlight.delete(marker);});
+        return event;
       } catch (_) { /* Storage and analytics failures must never interrupt chat. */ }
     }
     function visibleStage() {
@@ -159,10 +161,35 @@
     window.addEventListener("lba:analytics-consent",function(){setTimeout(check,0);});
     // Covers viewport occlusion changes, retry after network loss, and overnight tabs.
     window.setInterval(check,15000);
+    record.action = function (event, kind) {
+      if (!event) return noop;
+      var action = window.crypto.randomUUID();
+      function post(result, retry) {
+        try {
+          if (!allowed()) return;
+          fetch(endpoint, {
+            method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
+            headers: {"Content-Type": "text/plain"},
+            body: JSON.stringify(Object.assign({}, event, {action: action, kind: result})),
+          }).then(function (response) {
+            if (!response.ok && response.status >= 500) throw new Error("Collector unavailable");
+          }).catch(function () {
+            if (!retry) setTimeout(function () { post(result, true); }, 1500);
+          });
+        } catch (_) { /* Analytics must not interrupt the conversation. */ }
+      }
+      post(kind, false);
+      return function (result) { post(result, false); };
+    };
     return record;
   }
 
   var recordEngagement = engagementTracker(function () { return location.hostname === "academy.towardsai.net" || /^\/academy(?:\/|$)/i.test(location.pathname) ? "sales" : "main"; }, false);
+  function trackAction(kind, event) {
+    if (!recordEngagement.action) return function () {};
+    return recordEngagement.action(event || recordEngagement(3), kind);
+  }
+
   var resetBtn = shadow.querySelector("[data-reset]");
   var closeBtn = shadow.querySelector("[data-close]");
   var form = shadow.querySelector("[data-form]");
@@ -442,7 +469,8 @@
     text = safeString(text).trim();
     if (!text || state.streaming) return;
     var requestId = ++state.requestId;
-    recordEngagement(3);
+    var outcome = trackAction("request");
+    var failure = "failed";
     appendMessage("user", text);
     state.messages.push({ role: "user", content: text });
     setBusy(true);
@@ -465,6 +493,7 @@
         if (requestId !== state.requestId) return null;
         if (!response.ok) {
           if (response.status === 429) {
+            failure = "limited";
             throw new Error("The helper is taking a quick breather. Please try again in a moment.");
           }
           throw new Error("The helper is unavailable on this page.");
@@ -472,6 +501,7 @@
         return response.json();
       })
       .then(function (payload) {
+        outcome(payload && payload.answer ? "reply" : "failed");
         if (requestId !== state.requestId || !payload) return;
         state.threadId = payload.threadId || state.threadId;
         loading.classList.remove("empty");
@@ -482,6 +512,7 @@
         showInput();
       })
       .catch(function (error) {
+        outcome(failure);
         if (requestId !== state.requestId) return;
         loading.classList.remove("empty");
         loading.innerHTML = renderMarkdown(error.message || "Something went wrong.");

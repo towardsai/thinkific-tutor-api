@@ -197,10 +197,35 @@
     window.addEventListener("lba:analytics-consent",function(){setTimeout(check,0);});
     // Covers viewport occlusion changes, retry after network loss, and overnight tabs.
     window.setInterval(check,15000);
+    record.action = function (event, kind) {
+      if (!event) return noop;
+      var action = window.crypto.randomUUID();
+      function post(result, retry) {
+        try {
+          if (!allowed()) return;
+          fetch(endpoint, {
+            method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
+            headers: {"Content-Type": "text/plain"},
+            body: JSON.stringify(Object.assign({}, event, {action: action, kind: result})),
+          }).then(function (response) {
+            if (!response.ok && response.status >= 500) throw new Error("Collector unavailable");
+          }).catch(function () {
+            if (!retry) setTimeout(function () { post(result, true); }, 1500);
+          });
+        } catch (_) { /* Analytics must not interrupt the conversation. */ }
+      }
+      post(kind, false);
+      return function (result) { post(result, false); };
+    };
     return record;
   }
 
   var recordEngagement = engagementTracker(function () { return "lessons"; }, false);
+  function trackAction(kind, event) {
+    if (!recordEngagement.action) return function () {};
+    return recordEngagement.action(event || recordEngagement(3), kind);
+  }
+
   var dragHandle = shadow.querySelector("[data-drag-handle]");
   var resetBtn = shadow.querySelector("[data-reset]");
   var closeBtn = shadow.querySelector("[data-close]");
@@ -897,6 +922,7 @@
       assistantText.value += part.delta || "";
       setLastAssistantContent(assistantText.value);
     } else if (part.type === "error") {
+      assistantText.failed = true;
       assistantText.value = part.errorText || "The tutor could not answer.";
       setLastAssistantContent(assistantText.value);
     }
@@ -905,6 +931,7 @@
   async function sendQuestion(question) {
     if (state.streaming || !question.trim() || !state.context) return;
     var engagement = recordEngagement(3);
+    var outcome = trackAction("request", engagement);
     var requestId = ++state.requestId;
     state.streaming = true;
     sendBtn.disabled = true;
@@ -947,7 +974,7 @@
         buffer += decoder.decode(chunk.value, { stream: true });
         buffer = parseSseFrames(buffer, function (data) {
           if (requestId !== state.requestId) return;
-          if (data === "[DONE]") return;
+          if (data === "[DONE]") { assistantText.done = true; return; }
           try {
             handleStreamPart(JSON.parse(data), assistantText);
           } catch (_parseError) {}
@@ -957,6 +984,9 @@
       if (requestId !== state.requestId) return;
       setLastAssistantContent("The tutor connection failed. Please try again.");
     } finally {
+      if (response && response.status === 429) outcome("limited");
+      else if (assistantText.done && assistantText.value && !assistantText.failed) outcome("reply");
+      else outcome("failed");
       if (requestId !== state.requestId) return;
       state.streaming = false;
       sendBtn.disabled = false;
