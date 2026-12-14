@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+from .academy_hosts import ACADEMY_HOSTS
 from .helper_settings import helper_settings
 
 WORD_RE = re.compile(r"[a-z0-9]+(?:\+\+|#)?")
@@ -217,6 +218,8 @@ def forced_prompts() -> list[str]:
 def _canonical_key(url: str) -> tuple[str, str]:
     host, path = normalized_path(url)
     host = host.removeprefix("www.")
+    if host in ACADEMY_HOSTS:
+        host = ACADEMY_HOSTS[0]
     return host, path
 
 
@@ -243,7 +246,7 @@ def _authority(page: dict[str, Any]) -> float:
     host = str(page.get("host") or urlparse(str(page.get("url", ""))).hostname or "")
     if host.removeprefix("www.") == "towardsai.com":
         return 5.0
-    if host == "academy.towardsai.net":
+    if host in ACADEMY_HOSTS:
         return 3.5
     return 2.0
 
@@ -298,7 +301,7 @@ def _is_evidence_page(page: dict[str, Any]) -> bool:
         and str(page.get("authority", "")).lower() in EVIDENCE_AUTHORITIES
         and page.get("http_status") == 200
         and canonical.scheme == "https"
-        and canonical.hostname in {"towardsai.com", "academy.towardsai.net"}
+        and canonical.hostname in {"towardsai.com", *ACADEMY_HOSTS}
         and CONTENT_HASH_RE.fullmatch(str(page.get("content_hash", ""))) is not None
         and valid_chunks
         and _is_fresh(page)
@@ -420,13 +423,19 @@ def allowed_paths_by_host() -> dict[str, list[str]]:
     for host, paths in LEGACY_PUBLIC_PATHS_BY_HOST.items():
         result.setdefault(host, set()).update(paths)
         result.setdefault(f"www.{host}", set()).update(paths)
+    # Either public Academy hostname can supply the catalog during the switch.
+    academy_paths = set().union(*(result.pop(host, set()) for host in ACADEMY_HOSTS))
+    enabled_hosts = {host.lower() for host in helper_settings.allowed_hosts}
+    for host in ACADEMY_HOSTS:
+        if academy_paths and host in enabled_hosts:
+            result[host] = academy_paths
     return {host: sorted(paths) for host, paths in result.items()}
 
 
 def page_is_allowed(url: str) -> bool:
     host, path = normalized_path(url)
     parsed = urlparse(url)
-    if not host:
+    if host not in {item.lower() for item in helper_settings.allowed_hosts}:
         return False
     if path.startswith(("/courses/take", "/enroll", "/order", "/checkout", "/cart")):
         return False

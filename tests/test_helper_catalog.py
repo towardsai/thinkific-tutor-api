@@ -180,7 +180,12 @@ def test_every_current_offer_routes_to_its_canonical_page(
     selected = retrieve(query, limit=1)
 
     assert selected
-    assert selected[0]["url"] == expected_url
+    assert selected[0]["url"] in {
+        expected_url,
+        expected_url.replace(
+            "https://academy.towardsai.net/", "https://academy.towardsai.com/", 1
+        ),
+    }
 
 
 def test_current_mentorship_offer_replaces_stale_membership_claim() -> None:

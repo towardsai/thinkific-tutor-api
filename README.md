@@ -180,7 +180,7 @@ this before showing the bubble.
 Streams the same AI SDK UI-message SSE protocol as the main tutor app. The
 request is accepted only when:
 
-- The current URL host is in `THINKIFIC_ALLOWED_HOSTS`.
+- The current URL host is in `THINKIFIC_ALLOWED_HOSTS`. Both Academy domains are enabled by default. A deployed Space with explicit `THINKIFIC_ALLOWED_HOSTS` or `THINKIFIC_ALLOWED_ORIGINS` must include each hostname and its HTTPS origin to serve both.
 - Thinkific logged-in user or enrollment context is present.
 - A lesson id/title is present.
 - The lesson does not look like a quiz, exam, or assessment.
@@ -214,8 +214,8 @@ THINKIFIC_RATE_LIMIT_PER_DAY=120
 Public helper defaults:
 
 ```bash
-HELPER_ALLOWED_ORIGINS=https://towardsai.com,https://www.towardsai.com,https://academy.towardsai.net,https://towardsai.net,https://www.towardsai.net
-HELPER_ALLOWED_HOSTS=towardsai.com,www.towardsai.com,academy.towardsai.net,towardsai.net,www.towardsai.net
+HELPER_ALLOWED_ORIGINS=https://towardsai.com,https://www.towardsai.com,https://academy.towardsai.net,https://academy.towardsai.com,https://towardsai.net,https://www.towardsai.net
+HELPER_ALLOWED_HOSTS=towardsai.com,www.towardsai.com,academy.towardsai.net,academy.towardsai.com,towardsai.net,www.towardsai.net
 HELPER_SITE_WIDE_HOSTS=towardsai.com,www.towardsai.com
 HELPER_MODEL=deepseek:deepseek-v4-flash
 HELPER_FALLBACK_MODEL=gemini-2.5-flash

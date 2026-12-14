@@ -5,6 +5,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Any
 
+from .academy_hosts import ACADEMY_HOSTS
 from .bootstrap import ensure_ai_tutor_importable
 
 ensure_ai_tutor_importable()
@@ -83,12 +84,12 @@ class Settings:
     )
     allowed_origins: tuple[str, ...] = field(
         default_factory=lambda: _csv_env(
-            "THINKIFIC_ALLOWED_ORIGINS", "https://academy.towardsai.net"
+            "THINKIFIC_ALLOWED_ORIGINS", ",".join(f"https://{host}" for host in ACADEMY_HOSTS)
         )
     )
     allowed_hosts: tuple[str, ...] = field(
         default_factory=lambda: _csv_env(
-            "THINKIFIC_ALLOWED_HOSTS", "academy.towardsai.net"
+            "THINKIFIC_ALLOWED_HOSTS", ",".join(ACADEMY_HOSTS)
         )
     )
     model_name: str = field(
@@ -178,7 +179,7 @@ class Settings:
     )
 
     def cors_origins(self) -> list[str]:
-        return list(self.allowed_origins) or ["https://academy.towardsai.net"]
+        return list(self.allowed_origins)
 
     def public_course_sources(self) -> list[dict[str, Any]]:
         result: list[dict[str, Any]] = []

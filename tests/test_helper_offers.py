@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 import pytest
 
 from thinkific_tutor import helper_llm as llm
+from thinkific_tutor.academy_hosts import ACADEMY_HOSTS
 from thinkific_tutor.helper_catalog import HELPER_DATA_DIR, pages, retrieve
 
 CURRENT_COM_URLS = {
@@ -85,7 +86,7 @@ def test_academy_refresh_scans_sitemap_and_excludes_unsafe_pages() -> None:
     academy_pages = [
         page
         for page in catalog["pages"]
-        if page["discovered_url"].startswith("https://academy.towardsai.net")
+        if urlparse(page["discovered_url"]).hostname in ACADEMY_HOSTS
     ]
     excluded_paths = {
         urlparse(page["discovered_url"]).path.rstrip("/") or "/"
@@ -305,7 +306,12 @@ def test_every_current_offer_routes_to_its_canonical_page(
     selected = retrieve(query)
 
     assert selected, query
-    assert selected[0]["url"] == expected_url
+    assert selected[0]["url"] in {
+        expected_url,
+        expected_url.replace(
+            "https://academy.towardsai.net/", "https://academy.towardsai.com/", 1
+        ),
+    }
 
 
 def test_canonical_offer_pages_suppress_lower_authority_mirrors() -> None:
@@ -376,12 +382,18 @@ def test_stale_academy_summaries_are_not_retrieval_evidence() -> None:
         "https://towardsai.com/",
         "https://towardsai.com/academy/",
         "https://towardsai.com/academy/bundles/",
-        "https://academy.towardsai.net/collections",
-        "https://academy.towardsai.net/collections/products",
-        "https://academy.towardsai.net/collections/developers",
-        "https://academy.towardsai.net/collections/professionals",
-        "https://academy.towardsai.net/pages/free-resources",
     }
+    for host in ACADEMY_HOSTS:
+        blocked_urls.update(
+            f"https://{host}{path}"
+            for path in (
+                "/collections",
+                "/collections/products",
+                "/collections/developers",
+                "/collections/professionals",
+                "/pages/free-resources",
+            )
+        )
     active_pages = pages()
     active_urls = {page["url"] for page in active_pages}
     active_text = "\n".join(page["text"] for page in active_pages).lower()
