@@ -393,3 +393,28 @@ test("the bubble's close button hides the tutor for this lesson only", async () 
   await harness.changeLesson("lesson-2");
   assert.equal(harness.wrap.classList.contains("hidden"), false);
 });
+
+
+test("signed-out helper classifies both exact Academy domains and respects configured public pages", async () => {
+  const source = await readFile(new URL("../static/helper-widget.js", import.meta.url), "utf8");
+  // Expose the widget's existing decision functions without initializing its DOM or network.
+  const underTest = source.replace('"use strict";', '"use strict"; globalThis.helper = {pageAllowed, engagementWebsite}; return;');
+  const oldHost = "academy.towardsai.net";
+  const newHost = "academy.towardsai.com";
+  const path = "/courses/agent-engineering";
+  const config = {
+    allowedHosts: [oldHost, newHost],
+    siteWideHosts: [],
+    allowedPathsByHost: {[oldHost]: [path], [newHost]: [path]},
+  };
+  for (const host of [...config.allowedHosts, "www." + newHost, newHost + ".example"]) {
+    const location = new URL("https://" + host + path);
+    const context = {location, window: {location}, document: {}, URLSearchParams};
+    vm.runInNewContext(underTest, context);
+    const allowed = config.allowedHosts.includes(host);
+    assert.equal(context.helper.engagementWebsite(), allowed ? "sales" : "main");
+    assert.equal(context.helper.pageAllowed(config), allowed);
+    location.pathname = "/order";
+    assert.equal(context.helper.pageAllowed(config), false);
+  }
+});

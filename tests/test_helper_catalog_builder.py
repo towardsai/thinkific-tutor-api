@@ -131,6 +131,22 @@ def test_sitemap_discovery_uses_fake_http_and_filters_foreign_hosts() -> None:
     assert session.calls == [sitemap_url]
 
 
+def test_academy_refresh_accepts_both_domains_and_excludes_unrelated_hosts() -> None:
+    old = "https://academy.towardsai.net/courses/example"
+    new = "https://academy.towardsai.com/courses/example"
+    unrelated = "https://academy.towardsai.com.example/courses/example"
+    session = FakeSession({
+        ACADEMY_SITEMAP_URL: FakeResponse(ACADEMY_SITEMAP_URL, sitemap(old, new, unrelated)),
+        old: FakeResponse(new, page_html("Example", "Public course information.")),
+    })
+    entries = discover_sitemap_entries(session, ACADEMY_SITEMAP_URL, allowed_hosts=ACADEMY_HOSTS)
+    assert [entry["url"] for entry in entries] == [old, new]
+    page = fetch_page(session, {"url": old}, allowed_hosts=ACADEMY_HOSTS)
+    assert page["canonical_url"] == new
+    assert page["status"] == "included"
+    assert page["authority"] == "official_academy"
+
+
 def test_fetch_resolves_http_canonical_and_meta_refresh_without_summary() -> None:
     old_url = "https://towardsai.com/old/"
     http_final = "https://towardsai.com/http-final/"

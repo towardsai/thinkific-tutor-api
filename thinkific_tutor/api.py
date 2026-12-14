@@ -8,7 +8,6 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from typing import Any, AsyncIterator
-from urllib.parse import urlparse
 from uuid import uuid4
 
 
@@ -17,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from .academy_hosts import browser_url_is_allowed
 from .academy_guidance import guidance_answer
 from .bootstrap import ensure_ai_tutor_importable, repo_root
 from .course_mapper import ResolvedLesson, build_augmented_query, resolve_lesson_context
@@ -127,20 +127,10 @@ def _client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
-def _header_host_allowed(value: str) -> bool:
-    if not value:
-        return False
-    hostname = (urlparse(value).hostname or "").lower()
-    return any(
-        hostname == allowed.lower() or hostname.endswith("." + allowed.lower())
-        for allowed in settings.allowed_hosts
-    )
-
-
 def _require_allowed_browser_origin(request: Request) -> None:
     origin = request.headers.get("origin", "")
     referer = request.headers.get("referer", "")
-    if _header_host_allowed(origin) or _header_host_allowed(referer):
+    if browser_url_is_allowed(origin or referer, settings.allowed_hosts, settings.allowed_origins):
         return
     raise HTTPException(
         status_code=403,

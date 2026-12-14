@@ -10,6 +10,7 @@ import requests
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
 
+from .academy_hosts import browser_url_is_allowed
 from . import helper_llm as llm
 from .academy_guidance import guidance_answer
 from .bootstrap import repo_root
@@ -84,20 +85,10 @@ def _client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
-def _header_host_allowed(value: str) -> bool:
-    if not value:
-        return False
-    hostname = (urlparse(value).hostname or "").lower()
-    return any(
-        hostname == allowed.lower() or hostname.endswith("." + allowed.lower())
-        for allowed in helper_settings.allowed_hosts
-    )
-
-
 def require_helper_browser_origin(request: Request) -> None:
     origin = request.headers.get("origin", "")
     referer = request.headers.get("referer", "")
-    if _header_host_allowed(origin) or _header_host_allowed(referer):
+    if browser_url_is_allowed(origin or referer, helper_settings.allowed_hosts, helper_settings.allowed_origins):
         return
     raise HTTPException(
         status_code=403,

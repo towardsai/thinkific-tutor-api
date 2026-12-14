@@ -25,7 +25,7 @@ COM_SITEMAP_URL = "https://towardsai.com/pages-sitemap.xml"
 ACADEMY_SITEMAP_URL = "https://academy.towardsai.net/sitemap.xml"
 
 COM_HOSTS = frozenset({"towardsai.com", "www.towardsai.com"})
-ACADEMY_HOSTS = frozenset({"academy.towardsai.net"})
+ACADEMY_HOSTS = frozenset({"academy.towardsai.net", "academy.towardsai.com"})
 
 MIN_CHUNK_CHARS = 1_200
 TARGET_CHUNK_CHARS = 1_550
@@ -908,7 +908,7 @@ def fetch_page(
     fetched_at = fetched_at or _utc_now()
     authority = authority or (
         "official_academy"
-        if urlparse(discovered_url).hostname == "academy.towardsai.net"
+        if urlparse(discovered_url).hostname in ACADEMY_HOSTS
         else "official_site"
     )
     response, parser, canonical_url, redirect_chain = _fetch_and_resolve(

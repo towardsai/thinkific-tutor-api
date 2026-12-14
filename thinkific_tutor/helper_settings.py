@@ -45,7 +45,7 @@ class HelperSettings:
             "HELPER_ALLOWED_ORIGINS",
             (
                 "https://towardsai.com,https://www.towardsai.com,"
-                "https://academy.towardsai.net,https://towardsai.net,"
+                "https://academy.towardsai.net,https://academy.towardsai.com,https://towardsai.net,"
                 "https://www.towardsai.net"
             ),
         )
@@ -54,7 +54,7 @@ class HelperSettings:
         default_factory=lambda: _csv_env(
             "HELPER_ALLOWED_HOSTS",
             (
-                "towardsai.com,www.towardsai.com,academy.towardsai.net,"
+                "towardsai.com,www.towardsai.com,academy.towardsai.net,academy.towardsai.com,"
                 "towardsai.net,www.towardsai.net"
             ),
         )

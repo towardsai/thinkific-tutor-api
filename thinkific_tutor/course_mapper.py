@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
+from .academy_hosts import ACADEMY_HOSTS, host_is_allowed
 from .bootstrap import ensure_ai_tutor_importable
 
 ensure_ai_tutor_importable()
@@ -38,17 +39,6 @@ class ResolvedLesson:
     page_text: str
     selected_text: str
     content_urls: tuple[str, ...] = ()
-
-
-def _host_allowed(hostname: str, allowed_hosts: tuple[str, ...]) -> bool:
-    hostname = hostname.lower().strip()
-    for allowed in allowed_hosts:
-        allowed = allowed.lower().strip()
-        if not allowed:
-            continue
-        if hostname == allowed or hostname.endswith("." + allowed):
-            return True
-    return False
 
 
 def _path_slug_candidates(path: str) -> list[str]:
@@ -181,7 +171,7 @@ def resolve_lesson_context(
     parsed_url = urlparse(context.url)
     if parsed_url.scheme not in {"http", "https"}:
         return None
-    if not _host_allowed(parsed_url.hostname or "", configured.allowed_hosts):
+    if not host_is_allowed(parsed_url.hostname or "", configured.allowed_hosts):
         return None
     if not _context_has_lesson(context):
         return None
@@ -216,6 +206,10 @@ def resolve_lesson_context(
 
     if not source_key:
         return None
+
+    course = urlparse(course_url)
+    if course.hostname in ACADEMY_HOSTS and parsed_url.hostname in ACADEMY_HOSTS:
+        course_url = course._replace(netloc=parsed_url.hostname).geturl()
 
     return ResolvedLesson(
         source_key=source_key,

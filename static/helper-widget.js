@@ -184,7 +184,11 @@
     return record;
   }
 
-  var recordEngagement = engagementTracker(function () { return location.hostname === "academy.towardsai.net" || /^\/academy(?:\/|$)/i.test(location.pathname) ? "sales" : "main"; }, false);
+  function engagementWebsite() {
+    var academy = ["academy.towardsai.net", "academy.towardsai.com"].includes(location.hostname);
+    return academy || /^\/academy(?:\/|$)/i.test(location.pathname) ? "sales" : "main";
+  }
+  var recordEngagement = engagementTracker(engagementWebsite, false);
   function trackAction(kind, event) {
     if (!recordEngagement.action) return function () {};
     return recordEngagement.action(event || recordEngagement(3), kind);
@@ -377,6 +381,9 @@
     if (!config || isSignedIn() || isBlockedPath()) return false;
     var host = window.location.hostname.toLowerCase();
     var path = normalizePath(window.location.pathname);
+    if (!Array.isArray(config.allowedHosts) || !config.allowedHosts.some(function (item) {
+      return item.toLowerCase() === host;
+    })) return false;
     if (
       Array.isArray(config.siteWideHosts) &&
       config.siteWideHosts
