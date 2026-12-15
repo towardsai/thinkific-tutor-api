@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "https://towardsai.com/pages-sitemap.xml",
-  "generated_at": "2026-12-14T00:52:05.381666+00:00",
+  "generated_at": "2026-12-15T02:44:43.235676+00:00",
   "authority": "official_site",
   "status_counts": {
     "excluded": 3,
@@ -686,7 +686,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "7f1b1ae71f271e62bfdfb63a9f165ce33c37e3a0490d4f7f947f28753c229558",
       "content_hash": "7f1b1ae71f271e62bfdfb63a9f165ce33c37e3a0490d4f7f947f28753c229558",
       "authority": "official_site",
@@ -699,7 +699,7 @@
         "https://towardsai.com/"
       ],
       "excluded_reason": "homepage offer summaries can conflict with canonical detail pages",
-      "evidence_hash": "8a1f46dc401733e6a0f7e9340add844f8ddd03ece0c641329f48b16c00956992"
+      "evidence_hash": "d8c9a9015d8ded7477373e918984aab4bcdc382cf32475a8a08491a2134346a8"
     },
     {
       "discovered_url": "https://towardsai.com/community/",
@@ -803,23 +803,23 @@
         },
         {
           "text": "Beginner Python for AI Engineering",
-          "url": "https://academy.towardsai.net/courses/python-for-genai?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/python-for-genai?ref=1f9b29"
         },
         {
           "text": "10-Hour LLM Fundamentals",
-          "url": "https://academy.towardsai.net/courses/llm-primer?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/llm-primer?ref=1f9b29"
         },
         {
           "text": "Full Stack AI Engineering",
-          "url": "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/beginner-to-advanced-llm-dev?ref=1f9b29"
         },
         {
           "text": "Agentic AI Engineering",
-          "url": "https://academy.towardsai.net/courses/agent-engineering?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/agent-engineering?ref=1f9b29"
         },
         {
           "text": "AI for Work",
-          "url": "https://academy.towardsai.net/courses/ai-business-professionals?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/ai-business-professionals?ref=1f9b29"
         },
         {
           "text": "Building LLMs for Production",
@@ -827,7 +827,7 @@
         },
         {
           "text": "Explore mentorship",
-          "url": "https://academy.towardsai.net/bundles/tai-mentorship?ref=1f9b29"
+          "url": "https://academy.towardsai.com/bundles/tai-mentorship?ref=1f9b29"
         },
         {
           "text": "",
@@ -1232,7 +1232,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "c1e95586bd2272a5f267ba8fd826fd80ce8077fc329a233fbba6b464bea5adea",
       "content_hash": "c1e95586bd2272a5f267ba8fd826fd80ce8077fc329a233fbba6b464bea5adea",
       "authority": "official_site",
@@ -1244,7 +1244,7 @@
       "redirect_chain": [
         "https://towardsai.com/community/"
       ],
-      "evidence_hash": "d545da091a8ef0a35716c5fbff8722437c62c787d75d073435de6093f9a427f0"
+      "evidence_hash": "59597ac882cc742ea700fbc645a8ec397827d28f8af1398f5d2bcad4ee0125f5"
     },
     {
       "discovered_url": "https://towardsai.com/academy/",
@@ -1682,7 +1682,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "ea9e3c8b53bac75ced7e220b6d8f066f6651620426696f79fc745873ab46bff3",
       "content_hash": "ea9e3c8b53bac75ced7e220b6d8f066f6651620426696f79fc745873ab46bff3",
       "authority": "official_site",
@@ -1695,7 +1695,7 @@
         "https://towardsai.com/academy/"
       ],
       "excluded_reason": "catalog summary can conflict with canonical offer detail pages",
-      "evidence_hash": "d154ce8b0790d5fe45b4e54481b8dcae6fd3312caac10ac247ea864df4fd0564"
+      "evidence_hash": "baef5dd3b98f06e8045e25b24b33ca4d2d2839c504a4988a7dfe9c0ac4dc4726"
     },
     {
       "discovered_url": "https://towardsai.com/academy/full-stack-ai-engineering/",
@@ -1753,11 +1753,11 @@
         },
         {
           "text": "Unlock lifetime access",
-          "url": "https://academy.towardsai.net/cart/add_product/2858239?price_id=3697529"
+          "url": "https://academy.towardsai.com/cart/add_product/2858239?price_id=3697529"
         },
         {
           "text": "Start the 3-month plan",
-          "url": "https://academy.towardsai.net/enroll/2858239?price_id=4512010"
+          "url": "https://academy.towardsai.com/enroll/2858239?price_id=4512010"
         },
         {
           "text": "Unlock free preview",
@@ -1765,31 +1765,31 @@
         },
         {
           "text": "Enroll now",
-          "url": "https://academy.towardsai.net/cart/add_product/2858239?price_id=3697529"
+          "url": "https://academy.towardsai.com/cart/add_product/2858239?price_id=3697529"
         },
         {
           "text": "From Beginner to Advanced LLM Developer | The Towards AI Academy Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "Course Introduction and Logistics Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "Syllabus In-Depth Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "How to use LLMs via API Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "An LLM Developer's Role is to Address AI's Weaknesses and Increase its Capabilities Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "Why Prompt Engineering, RAG, Tools, and Fine-tuning? Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "Beginner Python for AI Engineering",
@@ -1797,7 +1797,7 @@
         },
         {
           "text": "Unlock access for $499",
-          "url": "https://academy.towardsai.net/cart/add_product/2858239?price_id=3697529"
+          "url": "https://academy.towardsai.com/cart/add_product/2858239?price_id=3697529"
         },
         {
           "text": "Compare the Agent Engineering course",
@@ -1809,7 +1809,7 @@
         },
         {
           "text": "Unlock lifetime access for $499",
-          "url": "https://academy.towardsai.net/cart/add_product/2858239?price_id=3697529"
+          "url": "https://academy.towardsai.com/cart/add_product/2858239?price_id=3697529"
         }
       ],
       "chunks": [
@@ -2898,7 +2898,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "bf6bb00a795a57ec94e697aa76f918c24c778862d468caf4819d8c6ae8ad0227",
       "content_hash": "bf6bb00a795a57ec94e697aa76f918c24c778862d468caf4819d8c6ae8ad0227",
       "authority": "official_site",
@@ -2910,7 +2910,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/full-stack-ai-engineering/"
       ],
-      "evidence_hash": "9e564a5324616b5de733f0df20ea564691881adf88982230530dacf0afe84838"
+      "evidence_hash": "5c09848d5232582dc886c324f28afc51195437fc1b35577dd7bef10d90e7bc81"
     },
     {
       "discovered_url": "https://towardsai.com/academy/agent-engineering/",
@@ -2971,15 +2971,15 @@
         },
         {
           "text": "Unlock Lifetime Access",
-          "url": "https://academy.towardsai.net/cart/add_product/3406924?price_id=4319175"
+          "url": "https://academy.towardsai.com/cart/add_product/3406924?price_id=4319175"
         },
         {
           "text": "Start the 3-month plan",
-          "url": "https://academy.towardsai.net/enroll/3406924?price_id=4813876"
+          "url": "https://academy.towardsai.com/enroll/3406924?price_id=4813876"
         },
         {
           "text": "Start Building",
-          "url": "https://academy.towardsai.net/cart/add_product/3406924?price_id=4319175"
+          "url": "https://academy.towardsai.com/cart/add_product/3406924?price_id=4319175"
         },
         {
           "text": "",
@@ -3011,51 +3011,51 @@
         },
         {
           "text": "Enroll Now",
-          "url": "https://academy.towardsai.net/cart/add_product/3406924?price_id=4319175"
+          "url": "https://academy.towardsai.com/cart/add_product/3406924?price_id=4319175"
         },
         {
           "text": "Lesson 0: Build a Research and Writing Agent with MCP Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 1, Part 1: The AI Engineer & The Agent Landscape Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 1, Part 2: Inside the Systems You Build Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 1, Part 3: How to Run the Code Exercises Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 2: LLM Workflows vs. AI Agents -The AI Engineer's Dilemma Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 3: Context Engineering Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 4: Structured Outputs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Quick Quiz 1 Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 5: LLM Workflow Patterns Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 6: Tools Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Start Risk-Free",
-          "url": "https://academy.towardsai.net/cart/add_product/3406924?price_id=4319175"
+          "url": "https://academy.towardsai.com/cart/add_product/3406924?price_id=4319175"
         },
         {
           "text": "",
@@ -3952,7 +3952,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "02bd6af6754e2c60d7bfed701ba3fe15137b6370d7fe441c594bedf3f827bcc1",
       "content_hash": "02bd6af6754e2c60d7bfed701ba3fe15137b6370d7fe441c594bedf3f827bcc1",
       "authority": "official_site",
@@ -3964,7 +3964,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/agent-engineering/"
       ],
-      "evidence_hash": "a27cb0cc802fbd576cde1c5afc7d7286581ec9252f155cec9747237ee859b46e"
+      "evidence_hash": "6de4235d37efbce3561fec77e30c12e3a69f143ce5ee5fbc17eea1b253304a96"
     },
     {
       "discovered_url": "https://towardsai.com/academy/llm-primer/",
@@ -4002,19 +4002,19 @@
         },
         {
           "text": "Unlock lifetime access",
-          "url": "https://academy.towardsai.net/cart/add_product/3399532?price_id=4310653"
+          "url": "https://academy.towardsai.com/cart/add_product/3399532?price_id=4310653"
         },
         {
           "text": "Start the 3-month plan",
-          "url": "https://academy.towardsai.net/enroll/3399532?price_id=4813877"
+          "url": "https://academy.towardsai.com/enroll/3399532?price_id=4813877"
         },
         {
           "text": "Foundational Knowledge and Using LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3399532?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3399532?et=free_trial"
         },
         {
           "text": "Building on Top of LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3399532?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3399532?et=free_trial"
         },
         {
           "text": "Full Stack AI Engineering",
@@ -4038,7 +4038,7 @@
         },
         {
           "text": "Level up in 5 sessions",
-          "url": "https://academy.towardsai.net/cart/add_product/3399532?price_id=4310653"
+          "url": "https://academy.towardsai.com/cart/add_product/3399532?price_id=4310653"
         },
         {
           "text": "Compare the full program",
@@ -4423,7 +4423,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "aaec250a20d5d561c47129775810158653e3d5b3d206b913d20ac8f269b4784a",
       "content_hash": "aaec250a20d5d561c47129775810158653e3d5b3d206b913d20ac8f269b4784a",
       "authority": "official_site",
@@ -4435,7 +4435,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/llm-primer/"
       ],
-      "evidence_hash": "02984589ce3784f111fbee737b7b7633af07c63deb76c82fb8f1c662bcd7c16a"
+      "evidence_hash": "dd319a452390ec81ae78da210ee86ab9a3a0e50848598710a54732cfcac48587"
     },
     {
       "discovered_url": "https://towardsai.com/academy/python-for-ai-engineering/",
@@ -4474,55 +4474,55 @@
         },
         {
           "text": "Unlock Lifetime Access for $149 with all future updates",
-          "url": "https://academy.towardsai.net/cart/add_product/3147320?price_id=4025386"
+          "url": "https://academy.towardsai.com/cart/add_product/3147320?price_id=4025386"
         },
         {
           "text": "Course Introduction and Rationale Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Course Structure Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "How LLMs can be used as Coding Assistants Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Computer Science Fundamentals Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 1 Overview: Using LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 2 Overview: Beginner Code Projects Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Personal Budget Tracker Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Understanding Python Environments and Tools Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 3 Overview: Intermediate Code Projects Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 4 Overview: Code Projects Using LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 5 Overview: Next Steps and Capstone Project Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Unlock lifetime access",
-          "url": "https://academy.towardsai.net/cart/add_product/3147320?price_id=4025386"
+          "url": "https://academy.towardsai.com/cart/add_product/3147320?price_id=4025386"
         },
         {
           "text": "Full Stack AI Engineering",
@@ -4534,7 +4534,7 @@
         },
         {
           "text": "Start learning smarter",
-          "url": "https://academy.towardsai.net/cart/add_product/3147320?price_id=4025386"
+          "url": "https://academy.towardsai.com/cart/add_product/3147320?price_id=4025386"
         },
         {
           "text": "See the full pathway",
@@ -4967,7 +4967,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "281c202b24beab45c40a20abde776479f437855367cf55da24744507217fb4cc",
       "content_hash": "281c202b24beab45c40a20abde776479f437855367cf55da24744507217fb4cc",
       "authority": "official_site",
@@ -4979,7 +4979,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/python-for-ai-engineering/"
       ],
-      "evidence_hash": "c07b8e3fb5a1a71ec76a0c907cee764edc52532c94096a696c205a84b4aee4f0"
+      "evidence_hash": "27df1920734959f5e05e7ca15b1bd37e44b6cd1fd899495500493cfaeab3c8ba"
     },
     {
       "discovered_url": "https://towardsai.com/academy/ai-for-work/",
@@ -5020,35 +5020,35 @@
         },
         {
           "text": "Unlock lifetime access",
-          "url": "https://academy.towardsai.net/cart/add_product/3147325?price_id=4025392"
+          "url": "https://academy.towardsai.com/cart/add_product/3147325?price_id=4025392"
         },
         {
           "text": "Start the 3-month plan",
-          "url": "https://academy.towardsai.net/enroll/3147325?price_id=4431469"
+          "url": "https://academy.towardsai.com/enroll/3147325?price_id=4431469"
         },
         {
           "text": "Introduction Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Course Admin and Syllabus Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Top Tips Cheat Sheet Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Introduction to Module 1 Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Prompting 101 Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "A Brief Introduction to AI and LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Contact us",
@@ -5064,7 +5064,7 @@
         },
         {
           "text": "Enroll now",
-          "url": "https://academy.towardsai.net/cart/add_product/3147325?price_id=4025392"
+          "url": "https://academy.towardsai.com/cart/add_product/3147325?price_id=4025392"
         },
         {
           "text": "See the full pathway",
@@ -5573,7 +5573,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "ad91b2e9072812c773c1755beaa435cc1b89c6e8ef8c2bf55105b6c4257c163e",
       "content_hash": "ad91b2e9072812c773c1755beaa435cc1b89c6e8ef8c2bf55105b6c4257c163e",
       "authority": "official_site",
@@ -5585,7 +5585,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/ai-for-work/"
       ],
-      "evidence_hash": "262759e85738a9b4f17455fd070417e16ee3ac6d523b2de2dc20aac141a1d662"
+      "evidence_hash": "205ec1c04ebc32baca9b2060087f10af583250a93a3f1f3b16e35480cbfb4a85"
     },
     {
       "discovered_url": "https://towardsai.com/academy/building-llms-for-production/",
@@ -5625,31 +5625,31 @@
         },
         {
           "text": "Unlock Lifetime Access → $29.99",
-          "url": "https://academy.towardsai.net/cart/add_product/3147339?price_id=4025407"
+          "url": "https://academy.towardsai.com/cart/add_product/3147339?price_id=4025407"
         },
         {
           "text": "Table of Contents Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147339?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147339?et=free_trial"
         },
         {
           "text": "About The Book Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147339?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147339?et=free_trial"
         },
         {
           "text": "Introduction Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147339?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147339?et=free_trial"
         },
         {
           "text": "Unlock Lifetime Access",
-          "url": "https://academy.towardsai.net/cart/add_product/3147339?price_id=4025407"
+          "url": "https://academy.towardsai.com/cart/add_product/3147339?price_id=4025407"
         },
         {
           "text": "Get Your Copy Now!",
-          "url": "https://academy.towardsai.net/cart/add_product/3147339?price_id=4025407"
+          "url": "https://academy.towardsai.com/cart/add_product/3147339?price_id=4025407"
         },
         {
           "text": "Start Reading! → $29.99",
-          "url": "https://academy.towardsai.net/cart/add_product/3147339?price_id=4025407"
+          "url": "https://academy.towardsai.com/cart/add_product/3147339?price_id=4025407"
         },
         {
           "text": "on Amazon",
@@ -6342,7 +6342,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "8eda1f3254c45c62eeba8aeba38e5b65eef4a48bbc6757d88cda74aaf3e25acf",
       "content_hash": "8eda1f3254c45c62eeba8aeba38e5b65eef4a48bbc6757d88cda74aaf3e25acf",
       "authority": "official_site",
@@ -6354,7 +6354,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/building-llms-for-production/"
       ],
-      "evidence_hash": "27732748f62fbc5b3ffab5e8f2af04ad218e4101b695daa5513479e271779d03"
+      "evidence_hash": "f1ef8c049ea43c63e9719fe929831b46941ff0d4051a802bb07cfe0d52e64773"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/",
@@ -6748,7 +6748,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "701ea51ac106c1ffc700b2567435c80bc1d88bcc6ed58857bca71f77147ff67b",
       "content_hash": "701ea51ac106c1ffc700b2567435c80bc1d88bcc6ed58857bca71f77147ff67b",
       "authority": "official_site",
@@ -6761,7 +6761,7 @@
         "https://towardsai.com/academy/bundles/"
       ],
       "excluded_reason": "catalog summary can conflict with canonical bundle detail pages",
-      "evidence_hash": "203f6a38b76acbff668d822ab1adbedd725c08ce4ae20cf1e489e775e70656e8"
+      "evidence_hash": "3abbe12ccc7c9a959fe286b8f28240703362066c38dc17275547350f8edf4d8a"
     },
     {
       "discovered_url": "https://towardsai.com/academy/mentorship/",
@@ -6820,15 +6820,15 @@
         },
         {
           "text": "Join the Mentorship",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Get the senior team → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Start compounding → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "10-Hour LLM Fundamentals video course",
@@ -6836,15 +6836,15 @@
         },
         {
           "text": "Start asking → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Start yearly → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Start monthly → $99/month",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4565072"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4565072"
         },
         {
           "text": "Ask us directly →",
@@ -6852,11 +6852,11 @@
         },
         {
           "text": "Get senior AI expertise → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Or $99/month, cancel anytime",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4565072"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4565072"
         }
       ],
       "chunks": [
@@ -7605,7 +7605,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "9b4ef14a65c1c9a948dcf1671a3e868ca55bb86ddadbc51fca063ce4be45f208",
       "content_hash": "9b4ef14a65c1c9a948dcf1671a3e868ca55bb86ddadbc51fca063ce4be45f208",
       "authority": "official_site",
@@ -7617,7 +7617,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/mentorship/"
       ],
-      "evidence_hash": "b676a47faad2ca3780e4bb0290fe27c4be0328a4ea91162dbff29b823217bc8e"
+      "evidence_hash": "2435780c95b2189256fc3b58f57db11e248d78e8807c4517733c9eb1c90742b6"
     },
     {
       "discovered_url": "https://towardsai.com/academy/about/",
@@ -7917,7 +7917,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "fb501db70be1ca8f9590b0422ddf6f0f906d41b0e139dc1b58aec82cd7d2a9d2",
       "content_hash": "fb501db70be1ca8f9590b0422ddf6f0f906d41b0e139dc1b58aec82cd7d2a9d2",
       "authority": "official_site",
@@ -7929,7 +7929,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/about/"
       ],
-      "evidence_hash": "9552305e4d423f2cffa6626cc173b0b79c2d7ecff488f316f2fb624d7f17b4bf"
+      "evidence_hash": "d61224c6cb02b6a2b0b60dbc4d3fdc43de2061b999fbeae28cae016f718b32f3"
     },
     {
       "discovered_url": "https://towardsai.com/academy/contact/",
@@ -7957,7 +7957,7 @@
         },
         {
           "text": "your student dashboard",
-          "url": "https://academy.towardsai.net/enrollments"
+          "url": "https://academy.towardsai.com/enrollments"
         },
         {
           "text": "AI engineer programme",
@@ -8098,7 +8098,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "5bb8b2303c35adab628ce98d7828fd0d46152848bf950394970a20854193ee58",
       "content_hash": "5bb8b2303c35adab628ce98d7828fd0d46152848bf950394970a20854193ee58",
       "authority": "official_site",
@@ -8110,7 +8110,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/contact/"
       ],
-      "evidence_hash": "4e1f671b7b334c69c4181710647e965f68991cd9b3053b8f3a9378375d13a501"
+      "evidence_hash": "523e8cf3dbfd262a5fdbfd9dea05496bf8f38957e353f3d7e89692a04bb55847"
     },
     {
       "discovered_url": "https://towardsai.com/contribute/",
@@ -8539,7 +8539,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "4ac21a2f164db8b92c5549cc1ffbf3827a6bd1dfa46c95bf59a4d0df2169f24f",
       "content_hash": "4ac21a2f164db8b92c5549cc1ffbf3827a6bd1dfa46c95bf59a4d0df2169f24f",
       "authority": "official_site",
@@ -8551,7 +8551,7 @@
       "redirect_chain": [
         "https://towardsai.com/contribute/"
       ],
-      "evidence_hash": "fd74bd002d540da4d1c16a8b9c9f6d6764b270ec413c9097e454d998531220ec"
+      "evidence_hash": "0fd0590e9c3c86778b550331658cda0290067b4fd26a56693fdc3297746fffe3"
     },
     {
       "discovered_url": "https://towardsai.com/enterprise/software-developer-to-ai-engineer/",
@@ -9456,7 +9456,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "d9d135cdaaf5b1996653282c30f3cb1e440a690b7382eec6d6c8349393e41dd9",
       "content_hash": "d9d135cdaaf5b1996653282c30f3cb1e440a690b7382eec6d6c8349393e41dd9",
       "authority": "official_site",
@@ -9468,7 +9468,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterprise/software-developer-to-ai-engineer/"
       ],
-      "evidence_hash": "d69b3f6636f06d2fd082c0b7105173dc0be7c970d76924df12a0461e12d96d3a"
+      "evidence_hash": "74d0eb588e39d0f01d44b079a0e9bc01902e894777dcbc4baf1f9cb109832b84"
     },
     {
       "discovered_url": "https://towardsai.com/enterprise/agentic-developer-conversion/",
@@ -10637,7 +10637,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "c00b705d4fbe273baced691253d6d1130c9e273e8611af6766213f5c0a116d06",
       "content_hash": "c00b705d4fbe273baced691253d6d1130c9e273e8611af6766213f5c0a116d06",
       "authority": "official_site",
@@ -10649,7 +10649,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterprise/agentic-developer-conversion/"
       ],
-      "evidence_hash": "3aa17702db89a71fd84d023b0d78d829f99095be62adcdacaa02103aec0d24ac"
+      "evidence_hash": "d76fae22043669ade1b86f6c134ec5d4ab725e556749df13cca942d36e19c5e0"
     },
     {
       "discovered_url": "https://towardsai.com/academy/affiliate/",
@@ -10970,7 +10970,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "50895b6fd6a179d2d5043074eb33b968447e92a0cc881e2982c51c017696974f",
       "content_hash": "50895b6fd6a179d2d5043074eb33b968447e92a0cc881e2982c51c017696974f",
       "authority": "official_site",
@@ -10982,7 +10982,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/affiliate/"
       ],
-      "evidence_hash": "0809f752382ee7b1f5d27a83c315e1aabb08ae99dfc4ed8c760790565c1a8d1d"
+      "evidence_hash": "bdd80c3b3eb1bfc3c162298ee5ca3291d0cf63ff61370bb4357d961599004516"
     },
     {
       "discovered_url": "https://towardsai.com/academy/agent-engineering-free-preview/",
@@ -11013,7 +11013,7 @@
         },
         {
           "text": "Build Your First Agent",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         }
       ],
       "chunks": [
@@ -11106,7 +11106,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "215e6715182bd65b2c0dd60bed6296ca3668537573c2842efd2765b34e5756bf",
       "content_hash": "215e6715182bd65b2c0dd60bed6296ca3668537573c2842efd2765b34e5756bf",
       "authority": "official_site",
@@ -11118,7 +11118,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/agent-engineering-free-preview/"
       ],
-      "evidence_hash": "d0b2ac55023b9815a298f41eeb21d871dfee746373df3e66d6fdf6478d29e708"
+      "evidence_hash": "4a582bd5b28a963588d7c381e92a90c283dc9c5282eb79117757bdec36939fd1"
     },
     {
       "discovered_url": "https://towardsai.com/academy/full-stack-ai-engineering-free-preview/",
@@ -11144,7 +11144,7 @@
         },
         {
           "text": "Access free lessons",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         }
       ],
       "chunks": [
@@ -11201,7 +11201,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "8a574f8f42492fe27911483a59615604e0a0961c973eaf98f7ac78d4c6a94de3",
       "content_hash": "8a574f8f42492fe27911483a59615604e0a0961c973eaf98f7ac78d4c6a94de3",
       "authority": "official_site",
@@ -11213,7 +11213,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/full-stack-ai-engineering-free-preview/"
       ],
-      "evidence_hash": "cb79dff15968cc4a26a81209c7ce3f0d995c2dbbbcb571fe55df7efcf70d0476"
+      "evidence_hash": "acc93d67daf19f846236f20908b0eb8e7bc875c2e833babf4a38f993625af139"
     },
     {
       "discovered_url": "https://towardsai.com/academy/book/",
@@ -13431,7 +13431,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "855b43b6e418e6adc3c999ec4a2bd2c9770fe4f50c62cf23e122411e5d812b59",
       "content_hash": "855b43b6e418e6adc3c999ec4a2bd2c9770fe4f50c62cf23e122411e5d812b59",
       "authority": "official_site",
@@ -13443,7 +13443,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/book/"
       ],
-      "evidence_hash": "fb63992a60ed93cd9f0779c36eb71669cac2f2141a3ae8b1770e2795003fe26b"
+      "evidence_hash": "ba50653fa59f12886063b8766b2fb793ea740f55a705dfa70e7e710c3ad00cbb"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/get-it-all/",
@@ -13479,7 +13479,7 @@
         },
         {
           "text": "Become an AI expert",
-          "url": "https://academy.towardsai.net/cart/add_product/3287337?price_id=4184611"
+          "url": "https://academy.towardsai.com/cart/add_product/3287337?price_id=4184611"
         },
         {
           "text": "",
@@ -13507,7 +13507,7 @@
         },
         {
           "text": "Start risk-free",
-          "url": "https://academy.towardsai.net/cart/add_product/3287337?price_id=4184611"
+          "url": "https://academy.towardsai.com/cart/add_product/3287337?price_id=4184611"
         },
         {
           "text": "Affiliate page",
@@ -13748,7 +13748,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "dff4d5b816ff0afdef0c1adcbfdb8bd74cd538f6c7bbbb862c2bea690d027f82",
       "content_hash": "dff4d5b816ff0afdef0c1adcbfdb8bd74cd538f6c7bbbb862c2bea690d027f82",
       "authority": "official_site",
@@ -13760,7 +13760,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/get-it-all/"
       ],
-      "evidence_hash": "3992933c221499061ff5c8e8b239700f78191e99fb3e8170cab1e37dbf28b875"
+      "evidence_hash": "36a33d6b4f6d3bd1c3ed99f84056386d4ae66e8876bdff99418d1de5703b8c0b"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/from-coding-novice-to-advanced-llm-developer/",
@@ -13794,7 +13794,7 @@
         },
         {
           "text": "Become an LLM product pro",
-          "url": "https://academy.towardsai.net/cart/add_product/3262189?price_id=4157308"
+          "url": "https://academy.towardsai.com/cart/add_product/3262189?price_id=4157308"
         },
         {
           "text": "",
@@ -13814,7 +13814,7 @@
         },
         {
           "text": "Grab your AI roadmap",
-          "url": "https://academy.towardsai.net/cart/add_product/3262189?price_id=4157308"
+          "url": "https://academy.towardsai.com/cart/add_product/3262189?price_id=4157308"
         },
         {
           "text": "Compare the courses",
@@ -14095,7 +14095,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "e29d674a367196f48558755eb5e63a4bdbf65e28cebee7a9b6fe00ec2ea16e78",
       "content_hash": "e29d674a367196f48558755eb5e63a4bdbf65e28cebee7a9b6fe00ec2ea16e78",
       "authority": "official_site",
@@ -14107,7 +14107,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/from-coding-novice-to-advanced-llm-developer/"
       ],
-      "evidence_hash": "3b95ea2459e47f0c26029e556c8c9b2ed945acb42a3796bc8a34949a6484f2ad"
+      "evidence_hash": "2077fa75452854d989a3748f9b98e15070213183b18df5c8e832f6cf9bd83414"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/",
@@ -14142,7 +14142,7 @@
         },
         {
           "text": "Show me the full path",
-          "url": "https://academy.towardsai.net/cart/add_product/3251186?price_id=4144792"
+          "url": "https://academy.towardsai.com/cart/add_product/3251186?price_id=4144792"
         },
         {
           "text": "",
@@ -14162,7 +14162,7 @@
         },
         {
           "text": "Start risk-free",
-          "url": "https://academy.towardsai.net/cart/add_product/3251186?price_id=4144792"
+          "url": "https://academy.towardsai.com/cart/add_product/3251186?price_id=4144792"
         },
         {
           "text": "Compare the courses",
@@ -14403,7 +14403,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "1893964e7959613a8b9d5ec93a5fbc6d6354ce5c87eefd7d762f0ca3a7b3d749",
       "content_hash": "1893964e7959613a8b9d5ec93a5fbc6d6354ce5c87eefd7d762f0ca3a7b3d749",
       "authority": "official_site",
@@ -14415,7 +14415,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/"
       ],
-      "evidence_hash": "a09f2104221c084d317ce2ba8fb9aceddb67d93175d90b010984cb095eb6f7fb"
+      "evidence_hash": "4b6ad0dfea4a82bde99ff6618f0c993e7155eb8b370f0255a764f7ebda1fa83a"
     },
     {
       "discovered_url": "https://towardsai.com/enterpriseenablement/",
@@ -15167,7 +15167,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "55cebf3e08ed3662cbfc3abe911c001db370fd24b193ac64d4354dabd18208a3",
       "content_hash": "55cebf3e08ed3662cbfc3abe911c001db370fd24b193ac64d4354dabd18208a3",
       "authority": "official_site",
@@ -15179,7 +15179,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterpriseenablement/"
       ],
-      "evidence_hash": "2a372a373890222354a94610c44049092237c474ffdd70b88c732ba0be65227a"
+      "evidence_hash": "a9402cb370e5855595bc4117649fc0e21cd7dd401461f17d2d0ebd83ab434e75"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/",
@@ -15602,7 +15602,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "0f9e999b59fa1e82dc6b9ec2126031389296863a240998f11408160344fadd3c",
       "content_hash": "0f9e999b59fa1e82dc6b9ec2126031389296863a240998f11408160344fadd3c",
       "authority": "official_site",
@@ -15614,7 +15614,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/"
       ],
-      "evidence_hash": "f7764a458da640779a37c40e2a6448700c653ab5b92199b0275778f498d2fbe5"
+      "evidence_hash": "8ce5960894e659fa3814a13fc1fe01430e545a53fb54542b1bd9c441940fedf3"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/careers/",
@@ -16278,7 +16278,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "5c51b786b6ad65005a49b5d1874ef4ea2d46c1c5ec44ea766c5a78c7a405090a",
       "content_hash": "5c51b786b6ad65005a49b5d1874ef4ea2d46c1c5ec44ea766c5a78c7a405090a",
       "authority": "official_site",
@@ -16290,7 +16290,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/careers/"
       ],
-      "evidence_hash": "f6af3c77cf0722d5f0858506e3b361ab05fe8efce98f365ccf975f91d7e436e9"
+      "evidence_hash": "b1e8a5b8fb8ee42655a9074884bcde3b5440a039884a5d316c676a45a625ebcd"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/deployment-strategist/",
@@ -16770,7 +16770,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "78966e3d23b9b085091b69425745b63278cf4d96dfb04c56a9f2846d102149cd",
       "content_hash": "78966e3d23b9b085091b69425745b63278cf4d96dfb04c56a9f2846d102149cd",
       "authority": "official_site",
@@ -16782,7 +16782,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/deployment-strategist/"
       ],
-      "evidence_hash": "0d57815b59d53b6351b9aa4b18a2ebc985d800491578f237596afd82f2c8258c"
+      "evidence_hash": "b928371268b977b996c93a522e585dcf89549d7d7dbcb491cf2812b2c7cebd0f"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/junior-ai-engineer/",
@@ -17370,7 +17370,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "e95c924e106330ff8eed949892d10687a48b66189dfb8295f9a869923e34f014",
       "content_hash": "e95c924e106330ff8eed949892d10687a48b66189dfb8295f9a869923e34f014",
       "authority": "official_site",
@@ -17382,7 +17382,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/junior-ai-engineer/"
       ],
-      "evidence_hash": "1fff0977b7ad858c635e617d766118f5027050f7c508ecde60827164799250b9"
+      "evidence_hash": "edceb933b7f55d10c75ccd51953c14c939bbb34c67ff7d058b5c991243d074c0"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/senior-ai-engineer/",
@@ -17846,7 +17846,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "fa95d345aa1f098de5cc0836dffb771375a2e51918c5c07ab1b07420a72952a5",
       "content_hash": "fa95d345aa1f098de5cc0836dffb771375a2e51918c5c07ab1b07420a72952a5",
       "authority": "official_site",
@@ -17858,7 +17858,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/senior-ai-engineer/"
       ],
-      "evidence_hash": "793a70f8db30457aa08a1454f1131c188bc0bfd3e52ab676e9a53b34b0b58ff4"
+      "evidence_hash": "7596a4b5b26e9f8e012937b6cf15a5e567fe998cc293a7374a049bd4233b5eec"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/technical-lead-platform-security/",
@@ -18334,7 +18334,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "941b68675e7cb0ec5f3b19fc9a98ab635991de801f29094715b17638878baf4c",
       "content_hash": "941b68675e7cb0ec5f3b19fc9a98ab635991de801f29094715b17638878baf4c",
       "authority": "official_site",
@@ -18346,7 +18346,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/technical-lead-platform-security/"
       ],
-      "evidence_hash": "e9e0e119c3123068edad7cd39bd9dc7d38070d641a21640093b55d2995c1e721"
+      "evidence_hash": "863d2eb5870abb8dfc3e2903173a31a17f4d055a29599d69ba7b869ffc20d502"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/senior-full-stack-software-engineer/",
@@ -19005,7 +19005,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "e68dd667bb5f81fc5f8623cee50e5b890605139ea00e4772c8a263941c3f001d",
       "content_hash": "e68dd667bb5f81fc5f8623cee50e5b890605139ea00e4772c8a263941c3f001d",
       "authority": "official_site",
@@ -19017,7 +19017,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/senior-full-stack-software-engineer/"
       ],
-      "evidence_hash": "df50dc0f3b1743460b0f3ccf9772c1cd133c43196c9476c5d7c4a25185dcc281"
+      "evidence_hash": "dff9824ea34c0c2da93f646f59b2753d814b0949790f06f4770a49fab081cfed"
     },
     {
       "discovered_url": "https://towardsai.com/theaitastegap/",
@@ -20020,7 +20020,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "0462f74a4f2cfea791e2008de5e90b559dab0cee1caeefccc7b3fdb63e1b5434",
       "content_hash": "0462f74a4f2cfea791e2008de5e90b559dab0cee1caeefccc7b3fdb63e1b5434",
       "authority": "official_site",
@@ -20032,7 +20032,7 @@
       "redirect_chain": [
         "https://towardsai.com/theaitastegap/"
       ],
-      "evidence_hash": "3afd46d8260a6b4f3eab87b371a235cf5faf609ffd77688fd4d7eff35d0f4062"
+      "evidence_hash": "6aeb0e9df886400ca88d07f62f9041b0f8b33c66fee3bdd2eb1252c7207252e7"
     },
     {
       "discovered_url": "https://towardsai.com/webinars/agentengineering/",
@@ -20490,7 +20490,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-14T00:52:05.381666+00:00",
+      "fetched_at": "2026-12-15T02:44:43.235676+00:00",
       "content_sha256": "c3599979001f7ba2eed30b6e89f44272223a0924fa44b134c4cbff7956c89e92",
       "content_hash": "c3599979001f7ba2eed30b6e89f44272223a0924fa44b134c4cbff7956c89e92",
       "authority": "official_site",
@@ -20502,7 +20502,7 @@
       "redirect_chain": [
         "https://towardsai.com/webinars/agentengineering/"
       ],
-      "evidence_hash": "de312fecdd3f929fb8c43c674e4baa7e6f2bb956060de94222bfbe83b9f911be"
+      "evidence_hash": "2acb19f5362b5a40fe39aea47cfeeae1ea3acb1bcbd8122bf65c8ef6a25174c4"
     }
   ]
 }
