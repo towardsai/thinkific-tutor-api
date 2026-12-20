@@ -113,4 +113,6 @@ def test_augmented_query_includes_lesson_context() -> None:
 
     assert "Agentic AI Engineering" in prompt
     assert "Calling tools" in prompt
+    assert f"- Current URL: {context.url}" in prompt
+    assert "copy its exact Current URL below" in prompt
     assert "How does tool calling work?" in prompt

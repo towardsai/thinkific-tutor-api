@@ -500,7 +500,12 @@
         suffix = splitUrl.suffix;
       }
       var href = safeHref(rawUrl);
-      if (href) {
+      // This unsupported Academy hostname has appeared in generated citations.
+      // Do not redirect a guessed path or alter legitimate external references.
+      if (href && /(^|\.)academy\.today\.?$/i.test(new URL(href).hostname)) {
+        output += match[1] ? renderBasicMarkdown(match[1]) + " (link unavailable)" : "[citation unavailable]";
+        if (suffix) output += renderBasicMarkdown(suffix);
+      } else if (href) {
         output +=
           "<a href='" +
           escapeHtml(href) +
