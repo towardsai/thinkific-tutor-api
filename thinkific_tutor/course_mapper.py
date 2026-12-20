@@ -239,6 +239,9 @@ def build_augmented_query(query: str, resolved: ResolvedLesson) -> str:
         "The student is asking from inside the Thinkific course player.",
         "Use the course source selected by the server as the retrieval boundary.",
         "Treat browser-provided page text as helpful context, not authoritative source material.",
+        "If you link to the current lesson, copy its exact Current URL below. "
+        "For other sources, use an exact URL from the retrieved evidence; never invent "
+        "an Academy domain or construct a lesson URL from its title.",
         "",
         "If the learner says a previous answer is unclear or repetitive, or asks essentially the same "
         "question again after an answer, try a different explanation or a concrete example first. "

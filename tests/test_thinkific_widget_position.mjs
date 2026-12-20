@@ -59,6 +59,12 @@ class FakeElement {
     return null;
   }
 
+  setAttribute() {}
+
+  querySelectorAll() {
+    return [];
+  }
+
   dispatch(type, details = {}) {
     const event = {
       preventDefault() {},
@@ -90,7 +96,7 @@ class FakeElement {
 }
 
 
-async function createWidgetHarness({ frames = [] } = {}) {
+async function createWidgetHarness({ frames = [], answer = "" } = {}) {
   const viewport = { width: 1000, height: 800 };
   const storage = new Map();
   const courseHooks = new Map();
@@ -245,6 +251,22 @@ async function createWidgetHarness({ frames = [] } = {}) {
     document,
     fetch: async (url, init) => {
       requests.push({ url, body: init?.body ? JSON.parse(init.body) : null });
+      if (url.endsWith("/api/thinkific/chat")) {
+        const frame = `data: ${JSON.stringify({ type: "text-delta", delta: answer })}\n\ndata: [DONE]\n\n`;
+        let sent = false;
+        return {
+          ok: true,
+          body: {
+            getReader: () => ({
+              async read() {
+                if (sent) return { done: true };
+                sent = true;
+                return { value: new TextEncoder().encode(frame), done: false };
+              },
+            }),
+          },
+        };
+      }
       return { ok: true, json: async () => ({ eligible: true }) };
     },
     window,
@@ -298,6 +320,12 @@ async function createWidgetHarness({ frames = [] } = {}) {
   }
 
   return {
+    async ask(question) {
+      input.value = question;
+      form.dispatch("submit");
+      await new Promise((resolve) => setImmediate(resolve));
+      return messages.children.at(-1)?.innerHTML;
+    },
     bubble,
     changeLesson,
     close,
@@ -417,4 +445,22 @@ test("signed-out helper classifies both exact Academy domains and respects confi
     location.pathname = "/order";
     assert.equal(context.helper.pageAllowed(config), false);
   }
+});
+
+
+test("lesson replies do not link to the unverified Academy citation domain", async () => {
+  const harness = await createWidgetHarness({ answer: [
+    "[Kafka example](https://academy.today/courses/kafka)",
+    "https://www.academy.today/courses/kafka.",
+    "[Enrolled lesson](https://academy.towardsai.net/courses/take/agent-engineering/lessons/intro)",
+    "[New Academy domain](https://academy.towardsai.com/courses/take/agent-engineering/lessons/intro)",
+    "[Kafka documentation](https://kafka.apache.org/documentation/)",
+  ].join(" ") });
+  const answer = await harness.ask("How does Kafka fit this lesson?");
+  assert.match(answer, /Kafka example \(link unavailable\)/);
+  assert.match(answer, /\[citation unavailable\]\./);
+  assert.doesNotMatch(answer, /https?:\/\/(?:www\.)?academy\.today/);
+  assert.match(answer, /href='https:\/\/academy\.towardsai\.net\//);
+  assert.match(answer, /href='https:\/\/academy\.towardsai\.com\//);
+  assert.match(answer, /href='https:\/\/kafka\.apache\.org\//);
 });
