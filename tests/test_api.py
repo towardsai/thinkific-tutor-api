@@ -352,3 +352,47 @@ def test_lesson_forum_invitation_for_unresolved_followups():
     assert '48 hours' in _forum_footer('An example in English.')
     assert '48 heures' in _forum_footer('Voici une réponse.')
     assert not _forum_footer('Comment in the lesson forum for a reply in 48 hours.')
+
+
+def test_chat_endpoint_sends_capability_and_resource_guardrails_with_prior_history(
+    monkeypatch,
+) -> None:
+    reset_limiters()
+    captured_requests = []
+    course_url = next(iter(settings.course_url_source_map))
+
+    async def fake_stream_chat(chat_request) -> AsyncIterator[ChatEvent]:
+        captured_requests.append(chat_request)
+        yield ChatEvent("thread_started", {"thread_id": "thread-guardrails"})
+        yield ChatEvent("message_started", {"message_id": "message-guardrails"})
+        yield ChatEvent("text_delta", {"text": "Mock tutor answer."})
+        yield ChatEvent("message_completed", {"answer": "Mock tutor answer."})
+
+    monkeypatch.setattr(api, "guidance_answer", lambda *_args: None)
+    monkeypatch.setattr(api, "reference_answer", lambda *_args: None)
+    monkeypatch.setattr(api, "settings", replace(settings, lesson_prefetch_enabled=False))
+    monkeypatch.setattr(api, "stream_chat", fake_stream_chat)
+
+    response = client.post(
+        "/api/thinkific/chat",
+        headers=THINKIFIC_HEADERS,
+        json={
+            "query": "Can you expedite my review and send the Session 2 slides?",
+            "history": [
+                {"role": "user", "content": "What is my project review status?"},
+                {"role": "assistant", "content": "Your project is under review."},
+            ],
+            "context": lesson_context(course_url, user_id="student-guardrails"),
+        },
+    )
+
+    assert response.status_code == 200
+    assert parse_sse(response.text)[-1] == "[DONE]"
+    assert len(captured_requests) == 1
+    prompt = captured_requests[0].query
+    assert "answer questions grounded in the selected course content" in prompt
+    assert "You cannot inspect private student dashboards" in prompt
+    assert "or promise to do so later" in prompt
+    assert "Do not infer private status from lesson context or a prior assistant reply" in prompt
+    assert "verify its exact course, lesson and type" in prompt
+    assert "A notebook, code sample or recording is not a slide deck" in prompt
