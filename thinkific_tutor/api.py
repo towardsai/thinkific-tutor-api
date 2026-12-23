@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from .academy_hosts import browser_url_is_allowed
-from .academy_guidance import guidance_answer
+from .academy_guidance import lesson_guidance_answer as guidance_answer
 from .bootstrap import ensure_ai_tutor_importable, repo_root
 from .course_mapper import ResolvedLesson, build_augmented_query, resolve_lesson_context
 from .course_reference import reference_answer
@@ -25,7 +25,7 @@ from .lesson_visuals import lesson_visuals, wants_visual
 from .helper_router import router as helper_router
 from .helper_settings import helper_settings
 from .monitoring import OpikRateLimitMonitor, OpikTurnMonitor, record_daily_sender
-from .lesson_rag import evidence_prompt, is_lesson_overview, retrieve_lesson_evidence
+from .lesson_rag import evidence_prompt, is_lesson_overview, is_lesson_summary, retrieve_lesson_evidence
 from .rate_limiter import FixedWindowRateLimiter, RateLimit
 from .schemas import LessonEngagement, ChatTurnIn, ResolveRequest, ThinkificChatRequest
 from .settings import settings
@@ -356,11 +356,18 @@ async def chat(request: Request, payload: ThinkificChatRequest, background_tasks
             detail="Tutor is only available from a mapped Thinkific course lesson.",
         )
     _check_rate_limits(request, payload, resolved)
-    guide = await asyncio.to_thread(guidance_answer, payload.query, [t.content for t in payload.history if t.role == "user"])
-    reference_guide = not guide
-    if reference_guide:
-        guide = await asyncio.to_thread(reference_answer, payload.query, resolved.source_key,
-                                        [t.content for t in payload.history if t.role == "user"])
+    guide = None
+    reference_guide = False
+    # A request to summarize the current lesson must reach lesson retrieval,
+    # even when a broad guidance or code-link pattern also matches.
+    if not is_lesson_summary(payload.query):
+        user_history = [t.content for t in payload.history if t.role == "user"]
+        guide = await asyncio.to_thread(guidance_answer, payload.query, user_history)
+        reference_guide = not guide
+        if reference_guide:
+            guide = await asyncio.to_thread(
+                reference_answer, payload.query, resolved.source_key, user_history
+            )
     visuals = []
     visual_request = wants_visual(payload.query)
     if visual_request:

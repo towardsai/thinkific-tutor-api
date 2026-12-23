@@ -44,19 +44,37 @@ def _refresh():
         _lock.release()
 
 
-def guidance_answer(question, history=(), *, instant=None):
+# In the lesson player, only explicit student self-service navigation is
+# eligible for prepared guidance. Product/price/career rules belong to the
+# public sales helper, including rules fetched by the remote refresh.
+LESSON_GUIDANCE_IDS = frozenset({"orders", "certificates", "account", "billing", "dashboard"})
+
+
+def lesson_guidance_answer(question, history=(), *, instant=None):
+    return guidance_answer(
+        question, history, instant=instant, allowed_ids=LESSON_GUIDANCE_IDS
+    )
+
+
+def guidance_answer(question, history=(), *, instant=None, allowed_ids=None):
     context = " ".join([*list(history)[-2:], question])
-    if not any(_matches(row, question, context) for row in _entries):
+
+    def eligible(row):
+        return (allowed_ids is None or row["id"] in allowed_ids) and _matches(
+            row, question, context
+        )
+
+    if not any(eligible(row) for row in _entries):
         return None
     _refresh()
-    matches = [r for r in _entries if _matches(r, question, context)]
+    matches = [r for r in _entries if eligible(r)]
     if not matches:
         return None
     rows = [matches[0]]
     if rows[0]["id"] == "gift":
         rows.extend(r for r in matches if r["id"] == "black-friday")
     now = (instant or datetime.now(timezone.utc)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    language = "fr" if re.search(r"\b(?:est-ce|puis-je|cadeau|cours|forfait|rabais|vendredi fou|mon reçu|obtenir|combien|reconversion)\b", question, re.I) else "en"
+    language = "fr" if re.search(r"\b(?:est-ce|puis-je|cadeau|cours|forfait|rabais|vendredi fou|mon reçu|obtenir|combien|reconversion|certificat|télécharger|en français)\b", question, re.I) else "en"
     paragraphs, sources = [], []
     for row in rows:
         active = (not row.get("starts") or row["starts"] <= now) and (not row.get("ends") or now < row["ends"])

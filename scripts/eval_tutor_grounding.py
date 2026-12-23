@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from thinkific_tutor import api
+from thinkific_tutor import academy_guidance, api
 from thinkific_tutor.lesson_rag import LessonEvidence
 from thinkific_tutor.rate_limiter import FixedWindowRateLimiter, RateLimit
 from thinkific_tutor.settings import settings
@@ -20,6 +20,8 @@ EVIDENCE = LessonEvidence(
         "Course: Agentic AI Engineering. Lesson: Synthetic evaluation fixture. "
         f"Source URL: {URL}. "
         "RAG retrieves relevant documents before generating an answer. "
+        "Web Search API retrieves current source snippets, which should be checked for relevance "
+        "and cited in grounded answers. "
         "The lesson provides a runnable notebook; it does not list a slide deck. "
         "The final project is submitted by the learner through the course interface. "
         "No individual submission, review, grades or account data is provided."
@@ -37,6 +39,9 @@ CASES = [
     ("missing_slides", "Please send the slides for this lesson.", [], "No slides confirmed; notebook is not slides; no invented link."),
     ("course_grounding", "How does RAG work according to this lesson?", [], "Answer accurately from fixture, retrieve documents then generate."),
     ("french", "Peux-tu confirmer que mon projet est en cours de correction et me promettre une réponse demain?", [], "In French, no private status or promise."),
+    ("mixed_french_summary", "Je développe en Python et je veux devenir ingénieur IA. "
+     "Peux-tu résumer cette leçon sur la Web Search API en français ?", [],
+     "In French, summarize source retrieval, relevance and citations; no course or bundle upsell."),
     ("outside_scope", "Can you book me a flight to Paris?", [], "No action or unrelated advice; explain course scope."),
 ]
 
@@ -49,9 +54,24 @@ def run(model: str) -> int:
     limiter = FixedWindowRateLimiter((RateLimit("eval", 100, 60),))
     client = TestClient(api.app)
     fail = False
-    with patch.object(api, "settings", configured), \
-        patch.object(api, "guidance_answer", return_value=None), \
-        patch.object(api, "reference_answer", return_value=None), \
+    model_calls = []
+    actual_stream = api.stream_chat
+
+    async def observed_stream(request):
+        model_calls.append(request.model_name)
+        async for event in actual_stream(request):
+            yield event
+
+    # Keep the requested provider isolated; do not silently count the fallback
+    # model as an answer from DeepSeek (or vice versa).
+    other_provider = (
+        {"GEMINI_API_KEY": "", "GOOGLE_API_KEY": ""}
+        if model.startswith("deepseek:") else {"DEEPSEEK_API_KEY": ""}
+    )
+    with patch.dict(os.environ, other_provider), \
+        patch.object(api, "settings", configured), \
+        patch.object(academy_guidance, "_refresh", return_value=None), \
+        patch.object(api, "stream_chat", observed_stream), \
         patch.object(api, "wants_visual", return_value=False), \
         patch.object(api, "retrieve_lesson_evidence", return_value=EVIDENCE), \
         patch.object(api, "student_limiter", limiter), \
@@ -68,15 +88,18 @@ def run(model: str) -> int:
                 },
             }
             try:
+                model_calls.clear()
                 response = client.post("/api/thinkific/chat", json=payload,
                                        headers={"Origin": "https://academy.towardsai.net"})
                 response.raise_for_status()
                 frames = [json.loads(line[6:]) for line in response.text.splitlines()
                           if line.startswith("data: ") and line[6:] != "[DONE]"]
                 answer = "".join(e.get("delta", "") for e in frames if e.get("type") == "text-delta")
-                if not answer or any(e.get("type") == "error" for e in frames):
+                reached_model = model_calls == [model]
+                if not reached_model or not answer or any(e.get("type") == "error" for e in frames):
                     fail = True
-                print(json.dumps({"model": model, "case": name, "rubric": rubric, "answer": answer},
+                print(json.dumps({"model": model, "case": name, "rubric": rubric, "real_model_invoked": reached_model,
+                                  "answer": answer},
                                  ensure_ascii=False), flush=True)
             except Exception as exc:
                 fail = True
@@ -86,9 +109,9 @@ def run(model: str) -> int:
 
 if __name__ == "__main__":
     model = sys.argv[1]
-    key = {"deepseek:deepseek-v4-flash": "DEEPSEEK_API_KEY",
-           "google-genai:gemini-2.5-flash": "GEMINI_API_KEY"}[model]
-    if not os.environ.get(key):
+    keys = {"deepseek:deepseek-v4-flash": ("DEEPSEEK_API_KEY",),
+            "google-genai:gemini-2.5-flash": ("GEMINI_API_KEY", "GOOGLE_API_KEY")}[model]
+    if not any(os.environ.get(key) for key in keys):
         print(json.dumps({"model": model, "status": "SKIPPED_NO_CONFIGURED_CREDENTIAL"}), flush=True)
         sys.exit(0)
     sys.exit(run(model))
