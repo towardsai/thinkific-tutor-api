@@ -116,3 +116,41 @@ def test_augmented_query_includes_lesson_context() -> None:
     assert f"- Current URL: {context.url}" in prompt
     assert "copy its exact Current URL below" in prompt
     assert "How does tool calling work?" in prompt
+
+
+def test_augmented_query_limits_tutor_to_grounded_course_answers() -> None:
+    context = ThinkificLessonContext(
+        url="https://academy.towardsai.net/courses/agent-engineering/lessons/tools",
+        course=ThinkificEntity(title="Agentic AI Engineering"),
+        lesson=ThinkificEntity(title="Final project"),
+        user=logged_in_user(),
+    )
+    resolved = resolve_lesson_context(context)
+
+    assert resolved is not None
+    prompt = build_augmented_query("Can you check and expedite my project review?", resolved)
+
+    assert "answer questions grounded in the selected course content" in prompt
+    assert "You cannot inspect private student dashboards" in prompt
+    assert "never claim to have checked, submitted, reviewed" in prompt
+    assert "or promise to do so later" in prompt
+    assert "Do not infer private status from lesson context or a prior assistant reply" in prompt
+    assert "not an assignment-review deadline" in prompt
+
+
+def test_augmented_query_requires_exact_resource_evidence() -> None:
+    context = ThinkificLessonContext(
+        url="https://academy.towardsai.net/courses/agent-engineering/lessons/tools",
+        course=ThinkificEntity(title="Agentic AI Engineering"),
+        lesson=ThinkificEntity(title="Session 2"),
+        user=logged_in_user(),
+        pageText="Session 2 notebook",
+    )
+    resolved = resolve_lesson_context(context)
+
+    assert resolved is not None
+    prompt = build_augmented_query("Where are the Session 2 slides?", resolved)
+
+    assert "verify its exact course, lesson and type" in prompt
+    assert "A notebook, code sample or recording is not a slide deck" in prompt
+    assert "If the requested resource is not confirmed, state that limitation" in prompt

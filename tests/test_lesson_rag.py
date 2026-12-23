@@ -169,3 +169,96 @@ def test_lesson_24_definition_question_includes_the_exact_code_source(monkeypatc
         assert "entrypoint(checkpointer=checkpointer)" in evidence.text
     other = lesson_rag.retrieve_lesson_evidence("summarize this lesson", lesson)
     assert other.documents == (document(),)
+
+
+def test_lesson_guidance_keeps_sales_rules_out_of_course_player(monkeypatch):
+    from pathlib import Path
+
+    from thinkific_tutor import academy_guidance
+
+    entries = json.loads(Path(academy_guidance.__file__).with_name("academy_guidance.json").read_text())
+    monkeypatch.setattr(academy_guidance, "_entries", entries)
+    monkeypatch.setattr(academy_guidance, "_refresh", lambda: None)
+    mixed = (
+        "Je développe en Python et je veux devenir ingénieur IA. "
+        "Peux-tu résumer cette leçon sur la Web Search API en français ?"
+    )
+    assert academy_guidance.guidance_answer(mixed) is not None
+    assert academy_guidance.lesson_guidance_answer(mixed) is None
+    assert lesson_rag.is_lesson_overview(mixed)
+    assert lesson_rag.is_lesson_overview("Quels sont les points essentiels à retenir ?")
+    certificate = academy_guidance.lesson_guidance_answer("Où télécharger mon certificat ?")
+    assert certificate is not None
+    assert "Certificats" in certificate[0]
+    assert not lesson_rag.is_lesson_overview("Où télécharger mon certificat ?")
+
+
+def test_mixed_french_lesson_overview_reaches_evidence_and_model(monkeypatch):
+    from pathlib import Path
+
+    from thinkific_tutor import academy_guidance
+
+    entries = json.loads(Path(academy_guidance.__file__).with_name("academy_guidance.json").read_text())
+    monkeypatch.setattr(academy_guidance, "_entries", entries)
+    monkeypatch.setattr(academy_guidance, "_refresh", lambda: None)
+    monkeypatch.setattr(api, "student_limiter", FixedWindowRateLimiter((RateLimit("test", 100, 60),)))
+    monkeypatch.setattr(api, "global_limiter", FixedWindowRateLimiter((RateLimit("test", 100, 60),)))
+    monkeypatch.setattr(api, "settings", replace(api.settings, lesson_prefetch_enabled=True))
+
+    context = lesson_context()
+    context["url"] = "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev/lessons/web-search"
+    context["course"] = {"title": "Full Stack AI Engineering"}
+    context["lesson"] = {"id": "synthetic-web-search", "title": "Web Search API"}
+    exact = lesson_rag.LessonDocument(
+        "synthetic-web-search", "full_stack_ai_engineering", "Web Search API",
+        context["url"], "Web search provides current source snippets for grounded answers.",
+    )
+    retrieved = []
+    captured = []
+
+    def fake_retrieve(query, lesson):
+        retrieved.append((query, lesson))
+        return lesson_rag.LessonEvidence(exact.content, (exact,), True)
+
+    answer = "La recherche Web fournit des extraits de sources actuelles."
+
+    async def fake_stream(request):
+        captured.append(request)
+        yield ChatEvent("thread_started", {"thread_id": "french-lesson-test"})
+        yield ChatEvent("message_started", {"message_id": "french-lesson-message"})
+        yield ChatEvent("text_delta", {"text": answer})
+        yield ChatEvent("message_completed", {"answer": answer})
+
+    monkeypatch.setattr(api, "retrieve_lesson_evidence", fake_retrieve)
+    monkeypatch.setattr(api, "stream_chat", fake_stream)
+
+    query = (
+        "Je développe en Python et je veux devenir ingénieur IA. "
+        "Peux-tu résumer cette leçon sur la Web Search API en français ?"
+    )
+    assert academy_guidance.guidance_answer(query) is not None
+    response = client.post(
+        "/api/thinkific/chat",
+        json={"query": query, "context": context},
+        headers={"Origin": "https://academy.towardsai.net"},
+    )
+    assert response.status_code == 200
+    assert len(retrieved) == len(captured) == 1
+    assert retrieved[0][0] == query
+    assert exact.content in captured[0].query
+    assert "learner's explicitly requested language" in captured[0].query
+    frames = [json.loads(line.removeprefix("data: ")) for line in response.text.splitlines()
+              if line.startswith("data: ") and line != "data: [DONE]"]
+    assert answer == "".join(frame.get("delta", "") for frame in frames if frame.get("type") == "text-delta")
+    assert "academy_guidance" not in response.text
+
+    # A genuine self-service question remains eligible for prepared guidance,
+    # rather than needing access to the student's private account.
+    certificate = client.post(
+        "/api/thinkific/chat",
+        json={"query": "Où télécharger mon certificat ?", "context": context},
+        headers={"Origin": "https://academy.towardsai.net"},
+    )
+    assert certificate.status_code == 200
+    assert "Certificats" in certificate.text
+    assert len(retrieved) == len(captured) == 1
