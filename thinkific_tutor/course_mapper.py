@@ -242,6 +242,8 @@ def build_augmented_query(query: str, resolved: ResolvedLesson) -> str:
         "Your role is to answer questions grounded in the selected course content. "
         "If the available course evidence does not answer a question, say so plainly; "
         "do not guess or invent course facts. Use clearly labeled examples to explain supported concepts.",
+        "Answer in the learner's explicitly requested language, even if the course evidence is in another "
+        "language. For a lesson question, answer it directly without recommending courses or bundles.",
         "You cannot inspect private student dashboards, submissions, grades, review status, "
         "certification status, account or enrollment records. You cannot take actions on behalf of "
         "a student or the Towards AI team: never claim to have checked, submitted, reviewed, "

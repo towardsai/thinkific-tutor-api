@@ -148,10 +148,18 @@ def match_current_lesson(document: LessonDocument, lesson: ResolvedLesson) -> bo
     return _lesson_match_priority(document, lesson) > 0
 
 
-def is_lesson_overview(query: str) -> bool:
+def is_lesson_summary(query: str) -> bool:
     return bool(re.search(
-        r"\b(what.{0,20}(about|cover|learn)|summari[sz]e|summary|this lesson|this page)\b",
+        r"\b(what.{0,20}(about|cover|learn)|summari[sz]e|summary"
+        r"|takeaways?|key (?:points|takeaways)|r[ée]sum[ée](?:r|z|s)?|synth[èe]se"
+        r"|points? cl[ée]s?|[àa] retenir)\b",
         query, re.I,
+    ))
+
+
+def is_lesson_overview(query: str) -> bool:
+    return is_lesson_summary(query) or bool(re.search(
+        r"\b(this lesson|this page|cette le[çc]on|cette page)\b", query, re.I,
     ))
 
 
