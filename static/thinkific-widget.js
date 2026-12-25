@@ -502,7 +502,7 @@
       var href = safeHref(rawUrl);
       // This unsupported Academy hostname has appeared in generated citations.
       // Do not redirect a guessed path or alter legitimate external references.
-      if (href && /(^|\.)academy\.today\.?$/i.test(new URL(href).hostname)) {
+      if (href && /(^|\.)(?:academy\.today|academy\.towardsai\.ai)\.?$/i.test(new URL(href).hostname)) {
         output += match[1] ? renderBasicMarkdown(match[1]) + " (link unavailable)" : "[citation unavailable]";
         if (suffix) output += renderBasicMarkdown(suffix);
       } else if (href) {

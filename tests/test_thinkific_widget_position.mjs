@@ -464,3 +464,18 @@ test("lesson replies do not link to the unverified Academy citation domain", asy
   assert.match(answer, /href='https:\/\/academy\.towardsai\.com\//);
   assert.match(answer, /href='https:\/\/kafka\.apache\.org\//);
 });
+
+
+test("retired Fine-Tuning lab replies never link to invented Academy .ai citations", async () => {
+  const verified = "https://academy.towardsai.net/courses/take/beginner-to-advanced-llm-dev/multimedia/59791721-gpt4o-mini-fine-tuning-in-our-project";
+  const bogus = "https://academy.towardsai.ai/courses/troubleshooting";
+  const harness = await createWidgetHarness({ answer: [
+    "Use the remaining dataset exercise.",
+    `[Unverified course link](${bogus})`,
+    `https://www.academy.towardsai.ai/courses/gpt4o-mini.`,
+    `[Current lesson](${verified})`,
+  ].join(" ") });
+  const answer = await harness.ask("Fine-tuning training is no longer available for new organization");
+  assert.doesNotMatch(answer, /href='https?:\/\/(?:www\.)?academy\.towardsai\.ai\//i);
+  assert.ok(answer.includes("href='" + verified + "'"));
+});

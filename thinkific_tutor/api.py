@@ -343,6 +343,29 @@ def record_lesson_sender(event: LessonEngagement) -> str:
         return "unconfirmed"
 
 
+def retired_fine_tuning_lesson_answer(query: str, lesson: ResolvedLesson):
+    """Time-sensitive provider notice for the exact reported retired lab error."""
+    if lesson.source_key != "full_stack_ai_engineering" or lesson.lesson_id != "59791721":
+        return None
+    if not re.search(
+        r"fine.tuning training is no longer available for new organizations?\b",
+        query,
+        re.IGNORECASE,
+    ):
+        return None
+    return (
+        "OpenAI shut down self-serve fine-tuning on December 15, 2026. "
+        "You can no longer start or monitor a training job for this lab. "
+        "Continue with the dataset preparation exercise: format the training "
+        "and evaluation JSONL files separately. Skip upload, job creation, and "
+        "checkpoint steps. You do not need the instructor checkpoint. The "
+        "original GPT-4o and GPT-4o mini API baselines are scheduled to retire "
+        "on January 14, 2027. See the [OpenAI deprecation notice]"
+        "(https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).",
+        [{"url": lesson.current_url, "title": lesson.lesson_title}],
+    )
+
+
 @app.post("/api/thinkific/chat")
 async def chat(request: Request, payload: ThinkificChatRequest, background_tasks: BackgroundTasks) -> StreamingResponse:
     _require_allowed_browser_origin(request)
@@ -356,7 +379,10 @@ async def chat(request: Request, payload: ThinkificChatRequest, background_tasks
             detail="Tutor is only available from a mapped Thinkific course lesson.",
         )
     _check_rate_limits(request, payload, resolved)
-    guide = await asyncio.to_thread(guidance_answer, payload.query, [t.content for t in payload.history if t.role == "user"])
+    retired_lab_guide = retired_fine_tuning_lesson_answer(payload.query, resolved)
+    guide = retired_lab_guide
+    if not guide:
+        guide = await asyncio.to_thread(guidance_answer, payload.query, [t.content for t in payload.history if t.role == "user"])
     reference_guide = not guide
     if reference_guide:
         guide = await asyncio.to_thread(reference_answer, payload.query, resolved.source_key,
@@ -431,7 +457,7 @@ async def chat(request: Request, payload: ThinkificChatRequest, background_tasks
         yield ChatEvent("message_started", {"message_id": uuid4().hex})
         yield ChatEvent("text_delta", {"text": answer})
         for link in links:
-            yield ChatEvent("source_match", {**link, "doc_id": link["url"], "source_key": resolved.source_key if visual_request or reference_guide else "academy_guidance", "source_label": "Towards AI Academy", "score": 1.0})
+            yield ChatEvent("source_match", {**link, "doc_id": link["url"], "source_key": resolved.source_key if visual_request or reference_guide or retired_lab_guide else "academy_guidance", "source_label": "Towards AI Academy", "score": 1.0})
         yield ChatEvent("message_completed", {"answer": answer})
 
     async def event_stream():
