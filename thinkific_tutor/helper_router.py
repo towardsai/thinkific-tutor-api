@@ -295,7 +295,7 @@ async def helper_chat(
     # public helper's retrieval, validation and provider configuration. Lesson
     # tutor routes continue to run the course-scoped tutor locally.
     guide = None
-    if not holiday_campaign_intent(payload.query, payload.context.url):
+    if not holiday_campaign_intent(_retrieval_query(payload), payload.context.url):
         guide = await asyncio.to_thread(
             guidance_answer, payload.query,
             [turn.content for turn in payload.history if turn.role == "user"],

@@ -378,6 +378,12 @@ def test_regular_mentorship_cancellation_returns_exact_access_terms() -> None:
     assert "keep access for life by paying only the remaining $100 fee" in selected[0]["text"]
     assert "all 5 courses" not in selected[0]["text"].lower()
     assert all(chunk["url"] != "https://towardsai.com/academy/holiday/" for chunk in selected)
+    switched = retrieve(
+        "What is the holiday sale?\nWhat about regular monthly mentorship course access?",
+        current_url="https://towardsai.com/academy/holiday/",
+    )
+    assert switched[0]["url"] == "https://towardsai.com/academy/mentorship/"
+    assert all(chunk["url"] != "https://towardsai.com/academy/holiday/" for chunk in switched)
 
 
 def test_holiday_mentorship_offer_evidence_is_distinct_from_regular_membership() -> None:

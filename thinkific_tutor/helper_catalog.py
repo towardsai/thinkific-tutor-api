@@ -657,12 +657,18 @@ def _routing_boost(query: str, chunk: dict[str, Any]) -> float:
 
 
 def holiday_campaign_intent(query: str, current_url: str) -> bool:
-    explicit = bool(re.search(r"\b(?:holiday|new year)\b", query, re.I))
+    latest = query.strip().splitlines()[-1] if query.strip() else ""
+    explicit = bool(re.search(r"\b(?:holiday|new year)\b", latest, re.I))
     regular = bool(re.search(
-        r"\b(?:regular|standard|individual|monthly|normal|ordinary|standalone)\b", query, re.I
+        r"\b(?:regular|standard|individual|monthly|normal|ordinary|standalone)\b", latest, re.I
     ))
-    return explicit or (
-        _canonical_key(current_url) == ("towardsai.com", "/academy/holiday") and not regular
+    if explicit:
+        return True
+    if regular:
+        return False
+    return (
+        _canonical_key(current_url) == ("towardsai.com", "/academy/holiday")
+        or bool(re.search(r"\b(?:holiday|new year)\b", query, re.I))
     )
 
 
@@ -680,16 +686,17 @@ def retrieve(
     current_key = _canonical_key(current_url)
     campaign_key = ("towardsai.com", "/academy/holiday")
     mentorship_key = ("towardsai.com", "/academy/mentorship")
-    explicit_campaign = bool(re.search(r"\b(?:holiday|new year)\b", query, re.I))
+    latest = query.strip().splitlines()[-1]
+    explicit_campaign = bool(re.search(r"\b(?:holiday|new year)\b", latest, re.I))
     explicit_regular = bool(re.search(
-        r"\b(?:regular|standard|individual|monthly|normal|ordinary|standalone)\b", query, re.I
+        r"\b(?:regular|standard|individual|monthly|normal|ordinary|standalone)\b", latest, re.I
     ))
     campaign_intent = holiday_campaign_intent(query, current_url)
     campaign_active = (instant or datetime.now(UTC)) < datetime(2027, 1, 11, 5, tzinfo=UTC)
     if campaign_intent and not campaign_active:
         return []
     compare = explicit_regular and explicit_campaign or bool(re.search(
-        r"\b(?:compare|difference|versus|vs)\b", query, re.I
+        r"\b(?:compare|difference|versus|vs)\b", latest, re.I
     ))
     if campaign_intent:
         allowed_keys = {campaign_key, mentorship_key} if compare else {campaign_key}

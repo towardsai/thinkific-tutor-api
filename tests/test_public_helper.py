@@ -288,7 +288,7 @@ def test_holiday_question_reaches_canonical_helper_before_expired_legacy_guide(m
     }
     def canonical(url, **kwargs):
         assert url == "https://helper.example/api/helper/chat"
-        assert kwargs["json"]["query"] == "What is the holiday sale?"
+        assert kwargs["json"]["query"] in {"What is the holiday sale?", "Are all courses discounted?"}
         return SimpleNamespace(raise_for_status=lambda: None, json=lambda: response)
 
     monkeypatch.setattr(helper_router.requests, "post", canonical)
@@ -302,6 +302,15 @@ def test_holiday_question_reaches_canonical_helper_before_expired_legacy_guide(m
     result = client.post("/api/helper/chat", json=payload, headers=HEADERS)
     assert result.status_code == 200
     assert result.json() == response
+    payload["context"]["url"] = PUBLIC_URL
+    payload["query"] = "Are all courses discounted?"
+    payload["history"].extend([
+        {"role": "user", "content": "What is the holiday sale?"},
+        {"role": "assistant", "content": "There are two current holiday offers."},
+    ])
+    followup = client.post("/api/helper/chat", json=payload, headers=HEADERS)
+    assert followup.status_code == 200
+    assert followup.json() == response
 
 
 def test_shared_helper_failure_returns_a_retryable_error(monkeypatch) -> None:
