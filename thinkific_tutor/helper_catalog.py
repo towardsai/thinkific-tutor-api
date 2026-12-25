@@ -703,6 +703,13 @@ def retrieve(
         corpus = [
             chunk for chunk in chunks()
             if _canonical_key(str(chunk.get("url", ""))) in allowed_keys
+            and not (
+                _canonical_key(str(chunk.get("url", ""))) == campaign_key
+                and re.search(
+                    r"\b(?:the holiday offers have ended|order confirmed|thank you for your order)\b",
+                    str(chunk.get("text", "")), re.I,
+                )
+            )
         ]
         if not any(_canonical_key(str(chunk.get("url", ""))) == campaign_key for chunk in corpus):
             return []

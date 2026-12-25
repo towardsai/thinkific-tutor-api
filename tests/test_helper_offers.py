@@ -402,6 +402,16 @@ def test_holiday_mentorship_offer_evidence_is_distinct_from_regular_membership()
     assert selected[0]["url"] == url
     assert any("all 5 courses" in chunk["text"].lower() for chunk in selected)
     assert all(chunk["url"] != "https://towardsai.com/academy/mentorship/" for chunk in selected)
+    # The HTML catalog also captures hidden post-expiry and order confirmation
+    # UI. Those chunks must never be treated as active offer evidence.
+    all_selected = retrieve(
+        "holiday offer course access checkout upgrade order confirmed",
+        current_url=url, instant=datetime(2026, 12, 25, tzinfo=UTC), limit=20,
+    )
+    for chunk in all_selected:
+        assert "the holiday offers have ended" not in chunk["text"].lower()
+        assert "order confirmed" not in chunk["text"].lower()
+        assert "thank you for your order" not in chunk["text"].lower()
 
 
 def test_holiday_evidence_unavailable_does_not_fall_back_to_regular_prices(monkeypatch) -> None:
