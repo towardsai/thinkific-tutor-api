@@ -405,9 +405,11 @@ def test_holiday_mentorship_offer_evidence_is_distinct_from_regular_membership()
     # The HTML catalog also captures hidden post-expiry and order confirmation
     # UI. Those chunks must never be treated as active offer evidence.
     all_selected = retrieve(
-        "holiday offer course access checkout upgrade order confirmed",
+        "holiday course upgrade pay the difference $884",
         current_url=url, instant=datetime(2026, 12, 25, tzinfo=UTC), limit=20,
     )
+    assert all_selected
+    assert any("pay only the difference: $884" in chunk["text"] for chunk in all_selected)
     for chunk in all_selected:
         assert "the holiday offers have ended" not in chunk["text"].lower()
         assert "order confirmed" not in chunk["text"].lower()

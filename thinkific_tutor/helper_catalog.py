@@ -700,17 +700,27 @@ def retrieve(
     ))
     if campaign_intent:
         allowed_keys = {campaign_key, mentorship_key} if compare else {campaign_key}
-        corpus = [
-            chunk for chunk in chunks()
-            if _canonical_key(str(chunk.get("url", ""))) in allowed_keys
-            and not (
-                _canonical_key(str(chunk.get("url", ""))) == campaign_key
-                and re.search(
-                    r"\b(?:the holiday offers have ended|order confirmed|thank you for your order)\b",
-                    str(chunk.get("text", "")), re.I,
+        corpus = []
+        for chunk in chunks():
+            key = _canonical_key(str(chunk.get("url", "")))
+            if key not in allowed_keys:
+                continue
+            if key == campaign_key:
+                text = str(chunk.get("text", ""))
+                boundary = re.search(
+                    r"\s*Towards AI Academy\s+The holiday offers have ended\b", text, re.I
                 )
-            )
-        ]
+                if boundary:
+                    text = text[:boundary.start()].strip()
+                    # The scraper's last heading belongs to the hidden success UI.
+                    # Retain only the original visible FAQ prefix, without that heading.
+                    chunk = {**chunk, "text": text, "heading": "", "headings": []}
+                if not text or re.search(
+                    r"\b(?:the holiday offers have ended|order confirmed|thank you for your order)\b",
+                    text, re.I,
+                ):
+                    continue
+            corpus.append(chunk)
         if not any(_canonical_key(str(chunk.get("url", ""))) == campaign_key for chunk in corpus):
             return []
     else:
