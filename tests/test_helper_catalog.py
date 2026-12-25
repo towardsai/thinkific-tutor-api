@@ -204,7 +204,7 @@ def test_current_mentorship_offer_replaces_stale_membership_claim() -> None:
             str(mentorship.get("text", "")),
         ]
     )
-    assert "10-Hour LLM Fundamentals" in searchable_text
+    assert "10-hour AI Engineering Fundamentals" in searchable_text
     assert "Two courses included" not in searchable_text
     chunks = mentorship.get("chunks", [])
     assert chunks
@@ -218,7 +218,7 @@ def test_current_mentorship_offer_replaces_stale_membership_claim() -> None:
     offer_table = offer_chunks[0]
     assert offer_table.count("Included from day one") == 1
     assert (
-        "10-Hour LLM Fundamentals video course Five in-depth 2-hour video "
+        "10-hour AI Engineering Fundamentals video course Five in-depth 2-hour video "
         "sessions, from a basic prompt to a full production rollout $199 "
         "Included from day one"
     ) in offer_table
@@ -226,6 +226,17 @@ def test_current_mentorship_offer_replaces_stale_membership_claim() -> None:
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
         "$399–499 each 25% off, always"
     ) in offer_table
+    cancellation_chunks = [
+        str(chunk.get("text", ""))
+        for chunk in chunks
+        if "What happens to my course access if I cancel?" in str(chunk.get("text", ""))
+    ]
+    assert len(cancellation_chunks) == 1
+    assert (
+        "While your mentorship is active, you have full access to the 10-hour "
+        "AI Engineering Fundamentals video course. If you cancel, you can "
+        "keep access for life by paying only the remaining $100 fee."
+    ) in cancellation_chunks[0]
     assert not any(
         page.get("url") == "https://towardsai.com/academy/membership/"
         for page in pages()

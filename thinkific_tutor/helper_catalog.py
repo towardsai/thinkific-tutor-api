@@ -552,11 +552,15 @@ def _routing_boost(query: str, chunk: dict[str, Any]) -> float:
         and any(term in lowered for term in ("course", "included", "include", "access"))
     ):
         evidence_text = str(chunk.get("text", "")).lower()
-        if (
-            "llm fundamentals" in evidence_text
-            and "included from day one" in evidence_text
-        ):
-            score += 30.0
+        if "ai engineering fundamentals" in evidence_text:
+            # Keep the inclusion table and the cancellation FAQ separate: active
+            # membership access is not a lifetime-course grant.
+            if "included from day one" in evidence_text:
+                score += 30.0
+            if "mentorship is active" in evidence_text and "$100" in evidence_text:
+                score += 30.0
+                if any(term in lowered for term in ("cancel", "lifetime", "for life", "keep access")):
+                    score += 25.0
 
     wants_free_preview = "free" in lowered and any(
         term in lowered for term in ("preview", "lesson")
@@ -652,14 +656,71 @@ def _routing_boost(query: str, chunk: dict[str, Any]) -> float:
     return score
 
 
+def holiday_campaign_intent(query: str, current_url: str) -> bool:
+    for turn in reversed(query.strip().splitlines()):
+        if re.search(r"\b(?:holiday|new year)\b", turn, re.I):
+            return True
+        if re.search(r"\b(?:regular|standard|individual|normal|ordinary|standalone)\b", turn, re.I):
+            return False
+    return _canonical_key(current_url) == ("towardsai.com", "/academy/holiday")
+
+
 def retrieve(
-    query: str, *, current_url: str = "", limit: int = 7
+    query: str, *, current_url: str = "", limit: int = 7,
+    instant: datetime | None = None,
 ) -> list[dict[str, Any]]:
     """Retrieve fresh evidence chunks. An empty result means the helper must abstain."""
     query_terms = _expanded_query_tokens(query)
     if not query_terms or limit <= 0:
         return []
-    corpus = list(chunks())
+    # The dated campaign is not the standard mentorship subscription. Route
+    # campaign evidence only for an explicitly named campaign or its own page.
+    # The public FAQ states January 10 at 11:59 p.m. Eastern.
+    current_key = _canonical_key(current_url)
+    campaign_key = ("towardsai.com", "/academy/holiday")
+    mentorship_key = ("towardsai.com", "/academy/mentorship")
+    latest = query.strip().splitlines()[-1]
+    explicit_campaign = bool(re.search(r"\b(?:holiday|new year)\b", latest, re.I))
+    explicit_regular = bool(re.search(
+        r"\b(?:regular|standard|individual|normal|ordinary|standalone)\b", latest, re.I
+    ))
+    campaign_intent = holiday_campaign_intent(query, current_url)
+    campaign_active = (instant or datetime.now(UTC)) < datetime(2027, 1, 11, 5, tzinfo=UTC)
+    if campaign_intent and not campaign_active:
+        return []
+    compare = explicit_regular and explicit_campaign or bool(re.search(
+        r"\b(?:compare|difference|versus|vs)\b", latest, re.I
+    ))
+    if campaign_intent:
+        allowed_keys = {campaign_key, mentorship_key} if compare else {campaign_key}
+        corpus = []
+        for chunk in chunks():
+            key = _canonical_key(str(chunk.get("url", "")))
+            if key not in allowed_keys:
+                continue
+            if key == campaign_key:
+                text = str(chunk.get("text", ""))
+                boundary = re.search(
+                    r"\s*Towards AI Academy\s+The holiday offers have ended\b", text, re.I
+                )
+                if boundary:
+                    text = text[:boundary.start()].strip()
+                    # The scraper's last heading belongs to the hidden success UI.
+                    # Retain only the original visible FAQ prefix, without that heading.
+                    chunk = {**chunk, "text": text, "heading": "", "headings": []}
+                if not text or re.search(
+                    r"\b(?:the holiday offers have ended|order confirmed|thank you for your order)\b",
+                    text, re.I,
+                ):
+                    continue
+            corpus.append(chunk)
+        if not any(_canonical_key(str(chunk.get("url", ""))) == campaign_key for chunk in corpus):
+            return []
+    else:
+        corpus = [
+            chunk for chunk in chunks()
+            if _canonical_key(str(chunk.get("url", ""))) != campaign_key
+        ]
     if not corpus:
         return []
 
@@ -675,7 +736,6 @@ def retrieve(
         for term in query_term_set - GENERIC_RETRIEVAL_TERMS
         if not term.replace(".", "", 1).isdigit()
     }
-    current_key = _canonical_key(current_url)
     scored: list[tuple[float, int, dict[str, Any]]] = []
 
     for index, (chunk, terms) in enumerate(zip(corpus, document_terms, strict=True)):

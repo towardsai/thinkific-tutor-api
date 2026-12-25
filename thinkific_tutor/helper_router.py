@@ -19,6 +19,7 @@ from .helper_catalog import (
     coupon_intent,
     forced_prompts,
     freshness,
+    holiday_campaign_intent,
     in_scope,
     page_is_allowed,
     retrieve,
@@ -168,12 +169,9 @@ def _user_history_text(payload: HelperChatRequest) -> list[str]:
 
 def _retrieval_query(payload: HelperChatRequest) -> str:
     """Build search context without treating prior assistant claims as evidence."""
-    parts = [
-        payload.selectedPrompt.strip(),
-        *_user_history_text(payload),
-        payload.query,
-    ]
-    return "\n".join(dict.fromkeys(part for part in parts if part.strip()))
+    parts = [payload.selectedPrompt.strip(), *_user_history_text(payload)]
+    prior = list(dict.fromkeys(part for part in parts if part.strip() and part != payload.query))
+    return "\n".join([*prior, payload.query])
 
 
 def validate_helper_payload(payload: HelperChatRequest) -> None:
@@ -293,7 +291,12 @@ async def helper_chat(
     # Academy embeds keep their installed API URL while sharing the canonical
     # public helper's retrieval, validation and provider configuration. Lesson
     # tutor routes continue to run the course-scoped tutor locally.
-    guide = await asyncio.to_thread(guidance_answer, payload.query, [turn.content for turn in payload.history if turn.role == "user"])
+    guide = None
+    if not holiday_campaign_intent(_retrieval_query(payload), payload.context.url):
+        guide = await asyncio.to_thread(
+            guidance_answer, payload.query,
+            [turn.content for turn in payload.history if turn.role == "user"],
+        )
     tried_upstream = bool(helper_settings.upstream_base_url and not guide)
     if tried_upstream:
         try:
