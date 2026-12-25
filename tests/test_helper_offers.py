@@ -383,21 +383,19 @@ def test_regular_mentorship_cancellation_returns_exact_access_terms() -> None:
 def test_holiday_mentorship_offer_evidence_is_distinct_from_regular_membership() -> None:
     from datetime import UTC, datetime
 
-    # The campaign is time-limited; after expiry it must not be retrieved.
-    selected = retrieve(
-        "What does the holiday $899 mentorship bundle include?",
-        current_url="https://towardsai.com/academy/holiday/",
-        instant=datetime(2026, 12, 25, tzinfo=UTC),
-    )
+    # Exercise the expiry guard deterministically. After the campaign expires,
+    # a scheduled refresh is allowed to remove the retired campaign page.
+    query = "What does the holiday $899 mentorship bundle include?"
+    url = "https://towardsai.com/academy/holiday/"
+    deadline = datetime(2027, 1, 11, 5, tzinfo=UTC)
+    assert not retrieve(query, current_url=url, instant=deadline)
+    if datetime.now(UTC) >= deadline:
+        return
 
-    assert selected[0]["url"] == "https://towardsai.com/academy/holiday/"
+    selected = retrieve(query, current_url=url, instant=datetime(2026, 12, 25, tzinfo=UTC))
+    assert selected[0]["url"] == url
     assert any("all 5 courses" in chunk["text"].lower() for chunk in selected)
     assert all(chunk["url"] != "https://towardsai.com/academy/mentorship/" for chunk in selected)
-    assert not retrieve(
-        "What does the holiday $899 mentorship bundle include?",
-        current_url="https://towardsai.com/academy/holiday/",
-        instant=datetime(2027, 1, 11, 5, tzinfo=UTC),
-    )
 
 
 def test_holiday_evidence_unavailable_does_not_fall_back_to_regular_prices(monkeypatch) -> None:
