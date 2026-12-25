@@ -161,9 +161,11 @@ def test_every_evidence_page_has_fresh_provenance_and_real_chunks() -> None:
         (
             "https://towardsai.com/academy/mentorship/",
             (
-                "10-hour llm fundamentals video course",
+                "10-hour ai engineering fundamentals video course",
                 "included from day one",
                 "25% off, always",
+                "while your mentorship is active",
+                "remaining $100 fee",
             ),
         ),
         (
@@ -334,9 +336,13 @@ def test_mentorship_incident_is_answered_only_from_exact_current_evidence() -> N
     )
 
     assert selected[0]["url"] == "https://towardsai.com/academy/mentorship/"
-    assert "Included from day one" in selected[0]["text"]
+    offer = next(
+        chunk for chunk in selected
+        if chunk["url"] == "https://towardsai.com/academy/mentorship/"
+        and "Included from day one" in chunk["text"]
+    )
     quote = (
-        "10-Hour LLM Fundamentals video course Five in-depth 2-hour video "
+        "10-hour AI Engineering Fundamentals video course Five in-depth 2-hour video "
         "sessions, from a basic prompt to a full production rollout $199 "
         "Included from day one"
     )
@@ -347,7 +353,7 @@ def test_mentorship_incident_is_answered_only_from_exact_current_evidence() -> N
             "claims": [
                 {
                     "text": claim,
-                    "chunk_id": selected[0]["chunk_id"],
+                    "chunk_id": offer["chunk_id"],
                     "quote": quote,
                 }
             ],
@@ -359,6 +365,55 @@ def test_mentorship_incident_is_answered_only_from_exact_current_evidence() -> N
     assert result.is_answered
     assert result.answer == claim
     assert "two courses" not in result.answer.lower()
+
+
+def test_regular_mentorship_cancellation_returns_exact_access_terms() -> None:
+    selected = retrieve(
+        "If I cancel mentorship can I keep the course for life or do I lose access?",
+        current_url="https://towardsai.com/academy/mentorship/",
+    )
+
+    assert selected[0]["url"] == "https://towardsai.com/academy/mentorship/"
+    assert "While your mentorship is active" in selected[0]["text"]
+    assert "keep access for life by paying only the remaining $100 fee" in selected[0]["text"]
+    assert "all 5 courses" not in selected[0]["text"].lower()
+    assert all(chunk["url"] != "https://towardsai.com/academy/holiday/" for chunk in selected)
+
+
+def test_holiday_mentorship_offer_evidence_is_distinct_from_regular_membership() -> None:
+    from datetime import UTC, datetime
+
+    # The campaign is time-limited; after expiry it must not be retrieved.
+    selected = retrieve(
+        "What does the holiday $899 mentorship bundle include?",
+        current_url="https://towardsai.com/academy/holiday/",
+        instant=datetime(2026, 12, 25, tzinfo=UTC),
+    )
+
+    assert selected[0]["url"] == "https://towardsai.com/academy/holiday/"
+    assert any("all 5 courses" in chunk["text"].lower() for chunk in selected)
+    assert all(chunk["url"] != "https://towardsai.com/academy/mentorship/" for chunk in selected)
+    assert not retrieve(
+        "What does the holiday $899 mentorship bundle include?",
+        current_url="https://towardsai.com/academy/holiday/",
+        instant=datetime(2027, 1, 11, 5, tzinfo=UTC),
+    )
+
+
+def test_holiday_evidence_unavailable_does_not_fall_back_to_regular_prices(monkeypatch) -> None:
+    from datetime import UTC, datetime
+    from thinkific_tutor import helper_catalog
+
+    regular_only = tuple(
+        chunk for chunk in helper_catalog.chunks()
+        if chunk["url"] != "https://towardsai.com/academy/holiday/"
+    )
+    monkeypatch.setattr(helper_catalog, "chunks", lambda: regular_only)
+    assert not retrieve(
+        "What does the holiday mentorship bundle include?",
+        current_url="https://towardsai.com/academy/holiday/",
+        instant=datetime(2026, 12, 25, tzinfo=UTC),
+    )
 
 
 def test_no_active_chunk_contains_the_retired_two_course_offer() -> None:

@@ -269,6 +269,41 @@ def test_shared_helper_preserves_context_and_validates_before_forwarding(monkeyp
     assert calls[0][1]["headers"]["Origin"] == "https://towardsai.com"
 
 
+def test_holiday_question_reaches_canonical_helper_before_expired_legacy_guide(monkeypatch) -> None:
+    reset_helper_limiters()
+    monkeypatch.setattr(
+        helper_router, "helper_settings",
+        replace(helper_router.helper_settings, upstream_base_url="https://helper.example"),
+    )
+    monkeypatch.setattr(
+        helper_router, "guidance_answer",
+        lambda *args: ("The Black Friday campaign has ended.", []),
+    )
+    response = {
+        "answer": "Current holiday FAQ answer.",
+        "threadId": "holiday-test",
+        "sources": [{"title": "Holiday FAQ", "url": "https://towardsai.com/academy/holiday/", "kind": "offer_faq"}],
+        "status": "answered",
+        "usage": {},
+    }
+    def canonical(url, **kwargs):
+        assert url == "https://helper.example/api/helper/chat"
+        assert kwargs["json"]["query"] == "What is the holiday sale?"
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: response)
+
+    monkeypatch.setattr(helper_router.requests, "post", canonical)
+    payload = helper_payload(
+        query="What is the holiday sale?", url="https://towardsai.com/academy/holiday/"
+    )
+    payload["history"] = [
+        {"role": "user", "content": FIRST_PROMPT},
+        {"role": "assistant", "content": "What would you like to know?"},
+    ]
+    result = client.post("/api/helper/chat", json=payload, headers=HEADERS)
+    assert result.status_code == 200
+    assert result.json() == response
+
+
 def test_shared_helper_failure_returns_a_retryable_error(monkeypatch) -> None:
     reset_helper_limiters()
     monkeypatch.setattr(
