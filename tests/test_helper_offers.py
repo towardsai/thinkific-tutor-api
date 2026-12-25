@@ -384,6 +384,12 @@ def test_regular_mentorship_cancellation_returns_exact_access_terms() -> None:
     )
     assert switched[0]["url"] == "https://towardsai.com/academy/mentorship/"
     assert all(chunk["url"] != "https://towardsai.com/academy/holiday/" for chunk in switched)
+    neutral = retrieve(
+        "What is the holiday sale?\nWhat about regular monthly mentorship course access?\nCan I cancel and keep the course?",
+        current_url="https://towardsai.com/academy/holiday/",
+    )
+    assert neutral[0]["url"] == "https://towardsai.com/academy/mentorship/"
+    assert all(chunk["url"] != "https://towardsai.com/academy/holiday/" for chunk in neutral)
 
 
 def test_holiday_mentorship_offer_evidence_is_distinct_from_regular_membership() -> None:

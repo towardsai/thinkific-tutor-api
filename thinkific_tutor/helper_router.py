@@ -169,12 +169,9 @@ def _user_history_text(payload: HelperChatRequest) -> list[str]:
 
 def _retrieval_query(payload: HelperChatRequest) -> str:
     """Build search context without treating prior assistant claims as evidence."""
-    parts = [
-        payload.selectedPrompt.strip(),
-        *_user_history_text(payload),
-        payload.query,
-    ]
-    return "\n".join(dict.fromkeys(part for part in parts if part.strip()))
+    parts = [payload.selectedPrompt.strip(), *_user_history_text(payload)]
+    prior = list(dict.fromkeys(part for part in parts if part.strip() and part != payload.query))
+    return "\n".join([*prior, payload.query])
 
 
 def validate_helper_payload(payload: HelperChatRequest) -> None:

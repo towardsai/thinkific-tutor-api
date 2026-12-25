@@ -657,19 +657,12 @@ def _routing_boost(query: str, chunk: dict[str, Any]) -> float:
 
 
 def holiday_campaign_intent(query: str, current_url: str) -> bool:
-    latest = query.strip().splitlines()[-1] if query.strip() else ""
-    explicit = bool(re.search(r"\b(?:holiday|new year)\b", latest, re.I))
-    regular = bool(re.search(
-        r"\b(?:regular|standard|individual|monthly|normal|ordinary|standalone)\b", latest, re.I
-    ))
-    if explicit:
-        return True
-    if regular:
-        return False
-    return (
-        _canonical_key(current_url) == ("towardsai.com", "/academy/holiday")
-        or bool(re.search(r"\b(?:holiday|new year)\b", query, re.I))
-    )
+    for turn in reversed(query.strip().splitlines()):
+        if re.search(r"\b(?:holiday|new year)\b", turn, re.I):
+            return True
+        if re.search(r"\b(?:regular|standard|individual|normal|ordinary|standalone)\b", turn, re.I):
+            return False
+    return _canonical_key(current_url) == ("towardsai.com", "/academy/holiday")
 
 
 def retrieve(
@@ -689,7 +682,7 @@ def retrieve(
     latest = query.strip().splitlines()[-1]
     explicit_campaign = bool(re.search(r"\b(?:holiday|new year)\b", latest, re.I))
     explicit_regular = bool(re.search(
-        r"\b(?:regular|standard|individual|monthly|normal|ordinary|standalone)\b", latest, re.I
+        r"\b(?:regular|standard|individual|normal|ordinary|standalone)\b", latest, re.I
     ))
     campaign_intent = holiday_campaign_intent(query, current_url)
     campaign_active = (instant or datetime.now(UTC)) < datetime(2027, 1, 11, 5, tzinfo=UTC)
