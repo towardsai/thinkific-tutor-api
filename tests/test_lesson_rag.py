@@ -122,6 +122,11 @@ def test_api_supplies_lesson_body_and_emits_its_source(monkeypatch):
     assert exact.content in captured[0].query
     assert captured[0].query.endswith("what is it about")
     assert captured[0].source_keys == ()
+    # The server-retrieved evidence path must preserve the conditional teaching rules.
+    assert "validation checks can miss attacks" in captured[0].query
+    assert "Do not strengthen a course example into a guarantee" in captured[0].query
+    assert "lead with its primary format if supported by course evidence" in captured[0].query
+    assert "Do not infer course-wide media availability" in captured[0].query
     events = [
         json.loads(line.removeprefix("data: "))
         for line in response.text.splitlines()

@@ -239,6 +239,14 @@ def build_augmented_query(query: str, resolved: ResolvedLesson) -> str:
         "The student is asking from inside the Thinkific course player.",
         "Use the course source selected by the server as the retrieval boundary.",
         "Treat browser-provided page text as helpful context, not authoritative source material.",
+        "Only when explaining security controls or their effectiveness, distinguish risk reduction "
+        "from guaranteed protection. Rules, classifiers, and other validation checks can miss attacks; "
+        "do not describe prompt- or model-based checks alone as an infallible security boundary. Do not strengthen a course "
+        "example into a guarantee. If the evidence does not establish effectiveness, state that limit. "
+        "Keep the explanation grounded in the selected course; do not add unrelated security advice.",
+        "When asked about a course's learning format, lead with its primary format if supported by "
+        "course evidence, then mention verified supporting resources. Do not infer course-wide media "
+        "availability from a lesson type, title, or one example; state any evidence gap.",
         "If you link to the current lesson, copy its exact Current URL below. "
         "For other sources, use an exact URL from the retrieved evidence; never invent "
         "an Academy domain or construct a lesson URL from its title.",

@@ -231,6 +231,10 @@ def test_chat_endpoint_falls_back_when_primary_stream_fails_before_output(
         "deepseek:deepseek-v4-flash",
         "google-genai:gemini-2.5-flash",
     ]
+    for request in captured_requests:
+        assert "validation checks can miss attacks" in request.query
+        assert "do not add unrelated security advice" in request.query
+        assert "mention verified supporting resources" in request.query
 
 
 def test_chat_endpoint_rejects_unmapped_or_quiz_context(monkeypatch) -> None:

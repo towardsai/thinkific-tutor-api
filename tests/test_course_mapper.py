@@ -116,3 +116,10 @@ def test_augmented_query_includes_lesson_context() -> None:
     assert f"- Current URL: {context.url}" in prompt
     assert "copy its exact Current URL below" in prompt
     assert "How does tool calling work?" in prompt
+    assert "Only when explaining security controls or their effectiveness" in prompt
+    assert "validation checks can miss attacks" in prompt
+    assert "If the evidence does not establish effectiveness, state that limit" in prompt
+    assert "do not add unrelated security advice" in prompt
+    assert "lead with its primary format if supported by course evidence" in prompt
+    assert "mention verified supporting resources" in prompt
+    assert prompt.endswith("How does tool calling work?")
