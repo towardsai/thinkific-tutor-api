@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .course_mapper import ResolvedLesson
-from .course_reference import GAP, official_evidence
+from .course_reference import GAP, official_evidence, wants_course_resource_location
 
 logger = logging.getLogger(__name__)
 
@@ -192,7 +192,7 @@ def _course_evidence(query: str, lesson: ResolvedLesson) -> LessonEvidence:
     terms = set(re.findall(r"[a-z0-9]+", query.casefold())) - {
         "what", "is", "it", "the", "this", "about", "a", "to", "and", "of",
     }
-    if re.search(r"which lesson|where (?:can|do|is|in)|which notebook|find the example", query, re.I):
+    if wants_course_resource_location(query):
         candidates = documents
     chunks = []
     for document in candidates:
@@ -242,6 +242,10 @@ def evidence_prompt(evidence: LessonEvidence) -> str:
         "The following content was retrieved from the approved course index. "
         "Use it to answer the student's question about the current lesson. "
         "Resolve 'it', 'this' and 'this lesson' to this material. Cite its source URL. "
+        "For why, how, or what-went-wrong questions, answer the substance first "
+        "using this evidence, then cite it. A notebook location alone is not an "
+        "explanation. When the evidence shows a risk or possible cause rather "
+        "than a confirmed execution error, make that distinction explicit. "
         "For a lesson overview, use two to four short sentences and one source "
         "citation at the end, unless the student requests more detail. "
         "Follow the student's requested length. "

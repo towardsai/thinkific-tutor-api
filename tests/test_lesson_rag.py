@@ -169,3 +169,38 @@ def test_lesson_24_definition_question_includes_the_exact_code_source(monkeypatc
         assert "entrypoint(checkpointer=checkpointer)" in evidence.text
     other = lesson_rag.retrieve_lesson_evidence("summarize this lesson", lesson)
     assert other.documents == (document(),)
+
+
+def test_gemini_explanation_stays_on_current_lesson(monkeypatch):
+    exact = replace(
+        document(source="full_stack_ai_engineering", title="Building Our AI Tutor System Prompt"),
+        doc_id="gemini-current",
+        url="https://academy.towardsai.net/courses/take/beginner-to-advanced-llm-dev/multimedia/59791088",
+        content="A reference-free answer about current SDKs can use an obsolete model name.",
+    )
+    unrelated = replace(
+        exact, doc_id="different-notebook", title="Another Gemini notebook",
+        url="https://example.com/unrelated", content="Gemini example failed. " * 100,
+    )
+    lesson = replace(
+        current_lesson(), source_key="full_stack_ai_engineering",
+        lesson_id="59791088", lesson_title=exact.title, current_url=exact.url,
+    )
+    monkeypatch.setattr(lesson_rag, "course_documents", lambda source: (unrelated, exact))
+    monkeypatch.setattr(lesson_rag, "official_evidence", lambda *_: "")
+    monkeypatch.delenv("COHERE_API_KEY", raising=False)
+    for question in (
+        "Why did the Gemini example fail?",
+        "Where can I understand why the Gemini example failed?",
+        "Where is the problem with the Gemini example?",
+        "Which notebook caused this Gemini error?",
+    ):
+        evidence = lesson_rag.retrieve_lesson_evidence(question, lesson)
+        assert evidence.current_lesson_found
+        assert evidence.documents == (exact,)
+        assert "obsolete model name" in evidence.text
+        assert "Another Gemini notebook" not in evidence.text
+        prompt = lesson_rag.evidence_prompt(evidence)
+        assert "answer the substance first" in prompt
+        assert "not an explanation" in prompt
+        assert "confirmed execution error" in prompt
