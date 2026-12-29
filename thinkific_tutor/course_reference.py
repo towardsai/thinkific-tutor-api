@@ -25,9 +25,35 @@ def terms(text):
     return set(re.findall(r"[a-z0-9_]{2,}", text.casefold())) - STOP
 
 
-def notebook_answer(query, source):
-    if source != "full_stack_ai_engineering" or not re.search(
-        r"where|which|find|example|notebook|show|locat|link", query, re.I
+def wants_course_resource_location(query):
+    """Only bypass retrieval for explicit location requests, not explanations."""
+    if re.search(
+        r"\b(?:why|explain|clarify|unhelpful|not helpful|not clear|unclear|"
+        r"what (?:went wrong|failed|happened)|what (?:is|are|was|were) wrong|"
+        r"where\s+(?:is|are|was|were)\s+(?:(?:the|this|that|my|our|a)\s+)?"
+        r"(?:problem|issue|error|mistake|bug|failure)|"
+        r"(?:where|which|what|how|find)\b[^?!.]{0,90}\b(?:failed|fails|broke|breaks|"
+        r"incorrect|wrong|buggy|not working|doesn.t work|didn.t work|"
+        r"(?:caused|causes|triggered|triggers|produced|produces)\b[^?!.]{0,50}\b"
+        r"(?:error|issue|problem|failure))|"
+        r"where (?:does|did) .{0,70}(?:fail|break)|still (?:confused|don.t understand))\b",
+        query, re.I,
+    ):
+        return False
+    return bool(re.search(
+        r"\b(?:where\s+(?:(?:can|could|should|do|would)\s+(?:i|we)\s+"
+        r"(?:find|locate|see|access|open|look)|is|are|was|were)|"
+        r"which\s+(?:notebook|lesson|file|cell|page|chapter)|"
+        r"(?:find|locate|open)\b[^?!.]{0,90}\b(?:example|notebook|lesson|file|cell)|"
+        r"show\s+me\s+(?:where|(?:the|a|this|that)\s+(?:notebook|file|cell))|"
+        r"link\s+(?:to|for|me\s+to)|(?:give|send|share)\b[^?!.]{0,50}\blink)\b",
+        query, re.I,
+    ))
+
+
+def notebook_answer(query, source, *, intent_query=None):
+    if source != "full_stack_ai_engineering" or not wants_course_resource_location(
+        query if intent_query is None else intent_query
     ):
         return None
     words = terms(query)
@@ -201,10 +227,13 @@ def _search_publisher(query, documents, roots):
 
 
 def reference_answer(query, source, history):
-    lookup = query
-    if history and re.search(r"where|which (?:one|lesson)|still|unhelpful|link", query, re.I):
-        lookup += " " + history[-1]
-    result = notebook_answer(lookup, source) or tokenizer_answer(query, history)
+    result = notebook_answer(query, source)
+    # Only borrow history for an explicit, referential location request. Prefer
+    # the current question's symbols, never revive a stale answer on frustration.
+    if (not result and history and wants_course_resource_location(query)
+            and re.search(r"\b(?:it|this|that|the (?:example|notebook|lesson|file|cell))\b", query, re.I)):
+        result = notebook_answer(query + " " + history[-1], source, intent_query=query)
+    result = result or tokenizer_answer(query, history)
     if result:
         return result
     if re.search(r"\bMCP\b|model context protocol", query, re.I) and re.search(
